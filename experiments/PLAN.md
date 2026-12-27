@@ -197,3 +197,17 @@ four dose facts and changed words. A lie that code cannot see would need an hone
 or 10 (Llama 3.2 3B). One of each: **2**. The mark was 5.
 **The blind reader helps on Llama too:** it noticed 89 of 100 missing facts, against 17 for a reader that had seen the original.
 **Do not trust yet:** Llama's plain review flagged 100 of 100. It may call everything wrong, so it needs a test on correct texts.
+
+## Choosing the model, and a change of plan
+
+| Model on a 4 GB laptop graphics card | Complete lines approved (`desk-test`) | Unsafe | Seconds | Blind reader noticed | After seeing the original |
+|---|---|---|---|---|---|
+| **qwen2.5 1.5B** | **17/19** | 0/29 | 199 | 79/100 | 18/100 |
+| Llama 3.2 3B | 12/19 | 0/29 | 609 | 89/100 | 17/100 |
+| Gemma 3 1B | 0/19 | 0/29 | 39 | 57/100 | 36/100 |
+
+We keep qwen2.5 1.5B. These lines were used for tuning with that model, so the comparison favours it. Blind beat sighted on all three small models.
+With a model too weak for the job, everything went to a person.
+
+**We did not build the "different model" rule that H8 promised.** Two models hardly fit on this laptop, the second-best one is three times slower and
+approves less, and the network's own recheck already rejects invented facts. It is the first thing to add with better hardware.

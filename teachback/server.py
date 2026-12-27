@@ -8,6 +8,7 @@ from pathlib import Path
 
 import uvicorn
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
@@ -106,6 +107,8 @@ class Board:
 def create_app(network: Network, workers: dict, model: Model) -> FastAPI:
     app, board = FastAPI(title="Teach-Back Network"), Board(network, workers, model)
     app.state.board = board
+    # Without this, a website could point its own name at this computer and press Release for the person.
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
 
     @app.get("/")
     def page():

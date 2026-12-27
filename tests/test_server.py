@@ -25,7 +25,7 @@ def finish(client):
 
 def dashboard(model=None):
     model = model or OfflineModel()
-    return TestClient(create_app(*build(model), model))
+    return TestClient(create_app(*build(model), model), base_url="http://127.0.0.1:8000")
 
 
 @pytest.fixture
@@ -84,3 +84,12 @@ def test_dashboard_never_shows_the_trap_reading_as_the_real_one(client):
         client.post("/api/run", json={"text": NOTE})
         item = finish(client)["items"][0]
         assert item["verified"] and item["heard"] == item["note_facts"] == item["dose"]
+
+
+def test_other_websites_cannot_press_the_buttons(client):
+    client.post("/api/run", json={"text": PRESCRIPTION})
+    finish(client)
+    rebound = client.post("/api/decide", json={"release": True}, headers={"Host": "evil.example"})
+    plain_form = client.post("/api/decide", content='{"release": true}', headers={"Content-Type": "text/plain"})
+    assert rebound.status_code == 400 and plain_form.status_code == 422
+    assert client.get("/api/state").json()["decision"] is None
