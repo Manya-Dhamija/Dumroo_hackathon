@@ -25,6 +25,8 @@ flowchart LR
     N --> H[A person releases the card]
 ```
 
+![The dashboard: three medicines were understood correctly, one is marked for the pharmacist, and a person decides](docs/dashboard.png)
+
 ## For judges
 
 | You are looking for | Try this | Code |

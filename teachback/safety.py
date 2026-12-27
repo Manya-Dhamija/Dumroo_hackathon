@@ -10,7 +10,7 @@ from teachback.medicine import FIELDS, PLAIN_AMOUNT, PLAIN_FACT, numbers, patter
 
 # Dosing that four facts cannot describe. These notes always go to a person.
 _COMPLEX = {
-    "a range instead of one number": r"\d\s*(?:-|to|or)\s*\d|\b(?:one|two|three|four|five|six)\s+(?:to|or)\s+(?:two|three|four|five|six|seven)\b",
+    "a range, or a pattern the agents cannot read": r"\d\s*(?:-|to|or)\s*\d|\b(?:one|two|three|four|five|six)\s+(?:to|or)\s+(?:two|three|four|five|six|seven)\b",
     "a medicine that is not taken every day": r"every (?:other|second|alternate|third) day|alternate days?|weekly|(?:a|per|each|every) (?:week|month)\b|monthly|\b(?:mon|tues|wednes|thurs|fri|satur|sun)days?\b|\bqod\b",
     "a medicine taken only when needed": r"(?:as|when|if|only if) (?:needed|required|necessary)|\bprn\b|\bsos\b|for pain only|\b(?:till|until)\b",
     "a dose that changes": r"\bthen\b(?! (?:see|review|visit)\b)|\bfollowed by\b|\b(?:taper|increase|reduce|decrease|loading dose|repeat)|for the first|\bstat\b|\bhs\b",
