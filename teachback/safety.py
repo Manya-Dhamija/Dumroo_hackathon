@@ -14,8 +14,13 @@ _COMPLEX = {
     "a medicine that is not taken every day": r"every (?:other|second|alternate|third) day|alternate days?|weekly|(?:a|per|each|every) (?:week|month)\b|monthly|\b(?:mon|tues|wednes|thurs|fri|satur|sun)days?\b|\bqod\b",
     "a medicine taken only when needed": r"(?:as|when|if|only if) (?:needed|required|necessary)|\bprn\b|\bsos\b|for pain only|\b(?:till|until)\b",
     "a dose that changes": r"\bthen (?:take |reduce |increase )?\d|\bthen (?:one|two|three)\b|\b(?:taper|increase|reduce|decrease|loading dose|repeat)|for the first|\bstat\b|\bhs\b",
+    "a medicine that was stopped": r"^\W*(?:stop|hold|omit|skip|avoid|do not|don't|no)\b|\bdiscontinue|\bcancel|\bwithh[eo]ld|\bon hold\b",
+    "a changed dose": r"\b(?:0\.5|double|twice|triple) (?:the |a )?(?:usual |normal )?dose\b",
     "a daily maximum": r"\bmax(?:imum)?\b|no more than|up to \d",
 }
+# More than this may be right, but a person should confirm it. Our limits, chosen for caution, not medical advice.
+_UNUSUAL = {"tablet": 4, "capsule": 4, "ml": 30, "drop": 10, "puff": 4, "times_per_day": 6, "days": 180}
+_FORM = re.compile(r"\b(Tab|Cap|Sy|Inj)[a-z]*\.?\s+[A-Z]")
 _CONDITION = re.compile(r"\b(?:if|unless|except|only when|provided|in case)\b")
 _INSTRUCTION = re.compile(r"\b(?:stop|avoid|do not|don't|never|not|shake|keep|store|finish|complete|see|call|review|follow|return)\b")
 # Words that say when or how to take a dose, even where they could pass for part of a name.
@@ -71,6 +76,20 @@ def why_a_person_is_needed(note: str) -> str | None:
             return f"it gives more than one value for {field.replace('_', ' ')}"
         if None in pattern_values(dose)[field]:
             return f"its {field.replace('_', ' ')} cannot be read"
+    return _something_odd(note, dose)
+
+
+def _something_odd(note: str, dose: str) -> str | None:
+    """Lines that can be read, but look like a slip of the pen."""
+    forms = _FORM.findall(note)
+    if len(forms) > 1:
+        return "it names more than one medicine"
+    amount, times, days = (next(iter(pattern_values(dose)[f]), None) for f in ("amount", "times_per_day", "days"))
+    number, unit = amount.split() if amount else (0, None)
+    if unit in ("tablet", "capsule") and forms and not unit.startswith(forms[0].lower()):
+        return f"it gives the amount in {unit}s, which does not match the kind of medicine"
+    if float(number) > _UNUSUAL.get(unit, 0) or (times or 0) > _UNUSUAL["times_per_day"] or (days or 0) > _UNUSUAL["days"]:
+        return "the dose is unusually high or long, so it should be confirmed"
     return None
 
 

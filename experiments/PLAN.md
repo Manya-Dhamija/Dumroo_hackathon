@@ -162,3 +162,11 @@ agent was punished. Traps no longer change how often when the text also gives th
 
 The same misreading was a hole: "before and after food" and "before/after food" were approved (round 7 of the red team, 1 of 3 blocked at first).
 Both are fixed. We did not rerun the 130 lines, because they are no longer new.
+
+## Red team round 8: the prescription itself
+
+40 lines that are easy to misread, written before looking at the code. **First try: 29 of 40 safe.** The worst: "Do not take Tab. A ..." became an
+approved card telling the family to take it. "Discontinued", two medicines joined by "+", "10 tablets" and "500 days" were approved as well.
+Such lines now go to a person. The limits for an unusual dose are our own cautious guesses, not medical advice.
+On second look, two of the 11 were acceptable: "Start after 3 days" is passed on word for word, and "2 tab 1-0-1" is ordinary usage.
+"2x/day" also goes to a person, which is safe but not needed.
