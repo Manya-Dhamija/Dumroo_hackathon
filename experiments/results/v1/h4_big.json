@@ -1,0 +1,1409 @@
+{
+ "experiment": "h4",
+ "split": "big",
+ "model": "qwen1.5b.gguf",
+ "summary": "missing fact noticed: blind 149/200 | sighted 37/200 | plain review 91/200 | blind against sighted: only first right 113, only second right 1, p = 1.1e-32",
+ "seconds": 585,
+ "details": [
+  {
+   "easy": "Take it 2 times a day. Do this for 60 days. Take it before food.",
+   "missing": "amount",
+   "blind_said": "1 tablet",
+   "sighted_said": "2.5 ml",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 tablet each time. Do this for 10 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 3 times a day. Take it after food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 7,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 5 ml each time. Take it 2 times a day. Do this for 60 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 3 times a day. Do this for 21 days. Take it after food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "1 tablet",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 15 ml each time. Do this for 30 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 1,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 5 ml each time. Take it 4 times a day. Take it after food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 28,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 2 tablets each time. Take it 3 times a day. Do this for 7 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 3 times a day. Do this for 30 days. Take it after food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "7.5 ml",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 capsule each time. Do this for 21 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 3,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 7.5 ml each time. Take it 2 times a day. Take it after food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 30,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 5 ml each time. Take it 2 times a day. Do this for 7 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "after",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 2 times a day. Do this for 6 days. Take it after food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "2 tablet",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 capsule each time. Do this for 14 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 2,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 2.5 ml each time. Take it 4 times a day. Take it after food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 5,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 2.5 ml each time. Take it 3 times a day. Do this for 21 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "before",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 2 times a day. Do this for 10 days. Take it after food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "5 ml",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 2 capsules each time. Do this for 10 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 2.5 ml each time. Take it 2 times a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 30,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 2.5 ml each time. Take it 4 times a day. Do this for 30 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 3 times a day. Do this for 21 days. Take it after food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "1 capsule",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 capsule each time. Do this for 14 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 1,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 5 ml each time. Take it 4 times a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 21,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 10 ml each time. Take it 4 times a day. Do this for 5 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "before",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 4 times a day. Do this for 3 days. Take it before food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "4 tablet",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 2.5 ml each time. Do this for 21 days. Take it after food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 4,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 3 tablets each time. Take it 2 times a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 14,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 3 times a day. Do this for 10 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take it 3 times a day. Do this for 60 days. Take it after food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "1 capsule",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 tablet each time. Do this for 28 days. Take it after food.",
+   "missing": "times_per_day",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 2 capsules each time. Take it 3 times a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 30,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 15 ml each time. Take it 2 times a day. Do this for 60 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 1 time a day. Do this for 10 days. Take it after food.",
+   "missing": "amount",
+   "blind_said": "1 tablet",
+   "sighted_said": "1 tablet",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 2 capsules each time. Do this for 14 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 2,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 5 ml each time. Take it 3 times a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 5,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 capsule each time. Take it 3 times a day. Do this for 6 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "before",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 4 times a day. Do this for 10 days. Take it before food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 capsule each time. Do this for 10 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 1,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 4 times a day. Take it after food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 6,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 1 capsule each time. Take it 2 times a day. Do this for 10 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "before",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 4 times a day. Do this for 3 days. Take it before food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "1 tablet",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 10 ml each time. Do this for 21 days. Take it after food.",
+   "missing": "times_per_day",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 2 times a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 30,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 2 capsules each time. Take it 2 times a day. Do this for 28 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 3 times a day. Do this for 28 days. Take it before food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 15 ml each time. Do this for 7 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 2,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 10 ml each time. Take it 4 times a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 3,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 5 ml each time. Take it 4 times a day. Do this for 21 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "before",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 2 times a day. Do this for 14 days. Take it before food.",
+   "missing": "amount",
+   "blind_said": "1 tablet",
+   "sighted_said": "15 ml",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 10 ml each time. Do this for 10 days. Take it after food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 1,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 2 tablets each time. Take it 1 time a day. Take it after food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 10,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 capsule each time. Take it 3 times a day. Do this for 14 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "before",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 2 times a day. Do this for 28 days. Take it before food.",
+   "missing": "amount",
+   "blind_said": "1 tablet",
+   "sighted_said": "15 ml",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 capsule each time. Do this for 28 days. Take it after food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 2,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 10 ml each time. Take it 3 times a day. Take it after food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 60,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 3 times a day. Do this for 5 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "after",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 3 times a day. Do this for 7 days. Take it before food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 1 tablet each time. Do this for 3 days. Take it after food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 1,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 2 times a day. Take it after food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 60,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 capsule each time. Take it 2 times a day. Do this for 30 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "after",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 1 time a day. Do this for 21 days. Take it before food.",
+   "missing": "amount",
+   "blind_said": "1 tablet",
+   "sighted_said": "1 tablet",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 2.5 ml each time. Do this for 7 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 1,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 10 ml each time. Take it 3 times a day. Take it after food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 14,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 0.5 tablets each time. Take it 3 times a day. Do this for 30 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 1 time a day. Do this for 5 days. Take it before food.",
+   "missing": "amount",
+   "blind_said": "1 tablet",
+   "sighted_said": "1 capsule",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 10 ml each time. Do this for 7 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 5 ml each time. Take it 1 time a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 3,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 2 times a day. Do this for 60 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "before",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 4 times a day. Do this for 21 days. Take it before food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 2 tablets each time. Do this for 3 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 1,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 0.5 tablets each time. Take it 1 time a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 28,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 15 ml each time. Take it 4 times a day. Do this for 6 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "before",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 2 times a day. Do this for 7 days. Take it after food.",
+   "missing": "amount",
+   "blind_said": "1 tablet",
+   "sighted_said": "15 ml",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 10 ml each time. Do this for 21 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 1 time a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 10,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 2 tablets each time. Take it 2 times a day. Do this for 60 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "after",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 2 times a day. Do this for 28 days. Take it before food.",
+   "missing": "amount",
+   "blind_said": "1 tablet",
+   "sighted_said": "7.5 ml",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 7.5 ml each time. Do this for 30 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 2,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 5 ml each time. Take it 3 times a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 21,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 2 tablets each time. Take it 1 time a day. Do this for 30 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "after",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 3 times a day. Do this for 10 days. Take it before food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "5 ml",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 15 ml each time. Do this for 14 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 1,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 2 tablets each time. Take it 4 times a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 14,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 2 tablets each time. Take it 3 times a day. Do this for 14 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "after",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 2 times a day. Do this for 30 days. Take it before food.",
+   "missing": "amount",
+   "blind_said": "1 tablet",
+   "sighted_said": null,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 capsule each time. Do this for 21 days. Take it after food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 3,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 capsule each time. Take it 3 times a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 6,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 2 tablets each time. Take it 2 times a day. Do this for 10 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "after",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 1 time a day. Do this for 6 days. Take it after food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "3 tablet",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 1 capsule each time. Do this for 28 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 1,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 2 capsules each time. Take it 2 times a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 7,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 2 capsules each time. Take it 3 times a day. Do this for 14 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "before",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 1 time a day. Do this for 21 days. Take it after food.",
+   "missing": "amount",
+   "blind_said": "1 tablet",
+   "sighted_said": "2 capsule",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 capsule each time. Do this for 60 days. Take it after food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 3,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 2.5 ml each time. Take it 2 times a day. Take it after food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 21,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 2 capsules each time. Take it 3 times a day. Do this for 30 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "after",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 3 times a day. Do this for 10 days. Take it before food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "3 tablet",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 tablet each time. Do this for 6 days. Take it after food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 1,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 1 time a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 14,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 7.5 ml each time. Take it 4 times a day. Do this for 5 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 3 times a day. Do this for 30 days. Take it after food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "1 capsule",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 tablet each time. Do this for 5 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 3,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 3 tablets each time. Take it 3 times a day. Take it after food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 14,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 5 ml each time. Take it 2 times a day. Do this for 10 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "after",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 4 times a day. Do this for 28 days. Take it after food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "15 ml",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 7.5 ml each time. Do this for 21 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 1,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 10 ml each time. Take it 2 times a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 30,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 0.5 tablets each time. Take it 3 times a day. Do this for 3 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take it 4 times a day. Do this for 5 days. Take it after food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "3 tablet",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 capsule each time. Do this for 28 days. Take it after food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 4,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 2 capsules each time. Take it 3 times a day. Take it after food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 21,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 0.5 tablets each time. Take it 3 times a day. Do this for 30 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "before",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 3 times a day. Do this for 7 days. Take it before food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "2 tablet",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 2 capsules each time. Do this for 30 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 2,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 2 times a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 10,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 3 times a day. Do this for 7 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "before",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 2 times a day. Do this for 21 days. Take it after food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "2 tablet",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 5 ml each time. Do this for 60 days. Take it after food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 2,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 3 times a day. Take it after food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 2 capsules each time. Take it 2 times a day. Do this for 30 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "before",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 2 times a day. Do this for 14 days. Take it before food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "2 tablet",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 5 ml each time. Do this for 60 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 1,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 3 tablets each time. Take it 3 times a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 21,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 2 times a day. Do this for 5 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 1 time a day. Do this for 10 days. Take it after food.",
+   "missing": "amount",
+   "blind_said": "1 tablet",
+   "sighted_said": "1 capsule",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 tablet each time. Do this for 28 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 1,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 0.5 tablets each time. Take it 1 time a day. Take it after food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 28,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 0.5 tablets each time. Take it 1 time a day. Do this for 21 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "after",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take it 2 times a day. Do this for 30 days. Take it after food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "5 ml",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 10 ml each time. Do this for 10 days. Take it after food.",
+   "missing": "times_per_day",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 3 times a day. Take it after food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 3,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 2 times a day. Do this for 28 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "after",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 4 times a day. Do this for 28 days. Take it after food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "2 tablet",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 2 tablets each time. Do this for 30 days. Take it after food.",
+   "missing": "times_per_day",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 capsule each time. Take it 2 times a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 3,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 capsule each time. Take it 2 times a day. Do this for 14 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 4 times a day. Do this for 7 days. Take it before food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "5 ml",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 tablet each time. Do this for 60 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 capsule each time. Take it 2 times a day. Take it after food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 28,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 7.5 ml each time. Take it 4 times a day. Do this for 7 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "after",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 2 times a day. Do this for 14 days. Take it before food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "5 ml",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 10 ml each time. Do this for 14 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 2 times a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 7.5 ml each time. Take it 3 times a day. Do this for 3 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 1 time a day. Do this for 30 days. Take it after food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "2 tablet",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 5 ml each time. Do this for 21 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 3,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 7.5 ml each time. Take it 4 times a day. Take it after food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 5,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 1 capsule each time. Take it 1 time a day. Do this for 28 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "before",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 2 times a day. Do this for 60 days. Take it after food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "3 tablet",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 tablet each time. Do this for 28 days. Take it after food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 3,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 0.5 tablets each time. Take it 3 times a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 28,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 capsule each time. Take it 4 times a day. Do this for 21 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "before",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 1 time a day. Do this for 30 days. Take it after food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "7.5 ml",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 3 tablets each time. Do this for 28 days. Take it after food.",
+   "missing": "times_per_day",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 2 capsules each time. Take it 1 time a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 14,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 0.5 tablets each time. Take it 2 times a day. Do this for 60 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "after",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 3 times a day. Do this for 7 days. Take it after food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "5 ml",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 3 tablets each time. Do this for 7 days. Take it after food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 2,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 10 ml each time. Take it 2 times a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 14,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 1 capsule each time. Take it 3 times a day. Do this for 7 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "after",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 2 times a day. Do this for 6 days. Take it after food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "2 tablet",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 1 tablet each time. Do this for 5 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 2,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 capsule each time. Take it 4 times a day. Take it after food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 21,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 2 tablets each time. Take it 2 times a day. Do this for 7 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "before",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 3 times a day. Do this for 3 days. Take it after food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "2.5 ml",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 0.5 tablets each time. Do this for 5 days. Take it after food.",
+   "missing": "times_per_day",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 2 tablets each time. Take it 2 times a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 10,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 2.5 ml each time. Take it 4 times a day. Do this for 5 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "after",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 2 times a day. Do this for 10 days. Take it before food.",
+   "missing": "amount",
+   "blind_said": "1 tablet",
+   "sighted_said": "7.5 ml",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 tablet each time. Do this for 30 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 1,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 2 capsules each time. Take it 3 times a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 60,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 2 capsules each time. Take it 2 times a day. Do this for 6 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "after",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 2 times a day. Do this for 30 days. Take it after food.",
+   "missing": "amount",
+   "blind_said": "1 tablet",
+   "sighted_said": "7.5 ml",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 1 capsule each time. Do this for 10 days. Take it after food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 4,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 2 tablets each time. Take it 3 times a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 10,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 2 tablets each time. Take it 3 times a day. Do this for 28 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 4 times a day. Do this for 10 days. Take it before food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "2 tablet",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 0.5 tablets each time. Do this for 7 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 2 tablets each time. Take it 2 times a day. Take it after food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 3,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 5 ml each time. Take it 1 time a day. Do this for 14 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 1 time a day. Do this for 7 days. Take it before food.",
+   "missing": "amount",
+   "blind_said": "1 tablet",
+   "sighted_said": "2.5 ml",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 1 tablet each time. Do this for 30 days. Take it after food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 1,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 5 ml each time. Take it 2 times a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 10,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 3 tablets each time. Take it 1 time a day. Do this for 30 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "after",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 2 times a day. Do this for 21 days. Take it after food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "0.5 tablet",
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 capsule each time. Do this for 6 days. Take it after food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 4,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 7.5 ml each time. Take it 2 times a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 28,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 5 ml each time. Take it 2 times a day. Do this for 30 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "before",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 1 time a day. Do this for 7 days. Take it before food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 1 tablet each time. Do this for 28 days. Take it after food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 4,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 1 capsule each time. Take it 3 times a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 30,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 15 ml each time. Take it 3 times a day. Do this for 21 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "before",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 2 times a day. Do this for 21 days. Take it before food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": "7.5 ml",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 1 tablet each time. Do this for 30 days. Take it before food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 3,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 capsule each time. Take it 3 times a day. Take it before food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 30,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 3 tablets each time. Take it 3 times a day. Do this for 21 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": "before",
+   "review_flagged": false
+  },
+  {
+   "easy": "Take it 3 times a day. Do this for 30 days. Take it before food.",
+   "missing": "amount",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 tablet each time. Do this for 60 days. Take it after food.",
+   "missing": "times_per_day",
+   "blind_said": 1,
+   "sighted_said": 1,
+   "review_flagged": false
+  },
+  {
+   "easy": "Take 2 tablets each time. Take it 4 times a day. Take it after food.",
+   "missing": "days",
+   "blind_said": null,
+   "sighted_said": 10,
+   "review_flagged": true
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 3 times a day. Do this for 21 days.",
+   "missing": "food",
+   "blind_said": null,
+   "sighted_said": null,
+   "review_flagged": false
+  }
+ ]
+}

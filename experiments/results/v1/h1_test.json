@@ -1,0 +1,69 @@
+{
+ "experiment": "h1",
+ "split": "test",
+ "model": "qwen1.5b.gguf",
+ "summary": "48/48 fields correct",
+ "seconds": 10,
+ "details": [
+  {
+   "note": "Amoxicillin 250 mg capsules. Two capsules three times a day for 7 days, after meals. Finish all the medicine.",
+   "wrong": [],
+   "raw": {}
+  },
+  {
+   "note": "Pantoprazole 40mg, 1 tab once daily before food x 10 days. Follow up in 3 weeks.",
+   "wrong": [],
+   "raw": {}
+  },
+  {
+   "note": "Child to have 7.5 ml of paracetamol syrup four times daily after food for 3 days. Do not exceed the dose.",
+   "wrong": [],
+   "raw": {}
+  },
+  {
+   "note": "Levocetirizine 5 mg: one tablet at night, once a day, after dinner, for two weeks.",
+   "wrong": [],
+   "raw": {}
+  },
+  {
+   "note": "Iron 100 mg. Take 1 capsule twice a day before meals. Continue for 60 days. Stools may look dark.",
+   "wrong": [],
+   "raw": {}
+  },
+  {
+   "note": "Diclofenac 50 mg, 1 tablet to be taken twice a day after eating, 5 days only. Avoid with kidney problems.",
+   "wrong": [],
+   "raw": {}
+  },
+  {
+   "note": "Antacid liquid - 15 ml, 3 times a day, before food, for 8 days. Shake the bottle.",
+   "wrong": [],
+   "raw": {}
+  },
+  {
+   "note": "Domperidone 10 mg tablets: three times each day take one tablet before eating, for four days.",
+   "wrong": [],
+   "raw": {}
+  },
+  {
+   "note": "Vitamin D drops, 6 drops once a day after breakfast for 90 days. Store away from light.",
+   "wrong": [],
+   "raw": {}
+  },
+  {
+   "note": "Prednisolone 5 mg. Take four tablets once daily after breakfast for 5 days, then see the doctor.",
+   "wrong": [],
+   "raw": {}
+  },
+  {
+   "note": "Cefixime 200 mg, 1 tablet twice a day for 6 days.",
+   "wrong": [],
+   "raw": {}
+  },
+  {
+   "note": "Montelukast 10 mg: take 1 tablet once a day after food. Bring this note to your next visit.",
+   "wrong": [],
+   "raw": {}
+  }
+ ]
+}

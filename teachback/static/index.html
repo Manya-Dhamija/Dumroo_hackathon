@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teach-Back Network</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6f5;--card:#fff;--ink:#17211d;--soft:#5b6a63;--line:#d8dfdb;--main:#0b6b50;--on:#fff;--bad:#b3261e;--badbg:#fbeae8;--okbg:#e3f2ec;--wait:#7a4f00;--waitbg:#fdf1da}
+@media(prefers-color-scheme:dark){:root{--bg:#101513;--card:#19201d;--ink:#e8eeeb;--soft:#9dada5;--line:#2e3834;--main:#5cc7a2;--on:#08130f;--bad:#ff9a90;--badbg:#3a1e1b;--okbg:#17332a;--wait:#f0c778;--waitbg:#35290f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:24px 20px 60px}h1{font-size:26px;margin:0}h2{font-size:18px;margin:0 0 4px}h3{font-size:15px;margin:0 0 4px}p{margin:0}
+.soft{color:var(--soft)}.small{font-size:14px}header{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:18px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer}
+button.main{background:var(--main);border-color:var(--main);color:var(--on)}button.stop{color:var(--bad);border-color:var(--bad)}button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical;margin:10px 0}
+.med{border-top:1px solid var(--line);padding:16px 0}.med .head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}.med h3{font-size:20px}
+.easy{font-size:20px;line-height:1.45;margin:8px 0;max-width:62ch}.tag{font-size:14px;font-weight:600;border-radius:6px;padding:2px 10px}.tag.ok{background:var(--okbg);color:var(--main)}.tag.ask{background:var(--waitbg);color:var(--wait)}
+.ticks{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0}.ticks span{font-size:14px;color:var(--soft)}.ticks i{display:inline-block;width:18px;height:18px;border:1.5px solid var(--soft);border-radius:4px;margin-left:5px;vertical-align:-4px}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--main)}.flow{display:grid;grid-template-columns:1fr 1fr 1fr;margin:12px 0}.flow>div{padding:2px 16px}.flow>div:first-child{padding-left:0}.wall{border-left:4px double var(--soft)}
+.agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:12px}.agent{border:1px solid var(--line);border-radius:8px;padding:12px}.agent.off{opacity:.6}
+.bar{height:8px;border-radius:4px;background:var(--line);margin:4px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--main);transition:width .4s}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--soft);font-weight:600}
+.badtext{color:var(--bad);font-weight:600}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.log{max-height:640px;overflow:auto}.report{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
+.decide{border-radius:8px;padding:12px 14px;background:var(--bg)}.decide.ok{background:var(--okbg)}.decide.bad{background:var(--badbg)}.printonly{display:none}
+@media(max-width:860px){.flow,.two{grid-template-columns:minmax(0,1fr)}.flow>div{padding:10px 0}.wall{border-left:0;border-top:4px double var(--soft)}}
+@media print{:root{--bg:#fff;--card:#fff;--ink:#000;--soft:#444;--line:#999;--main:#000;--okbg:#fff;--waitbg:#fff;--wait:#000}.screen,details,button{display:none!important}.card{border:0;padding:0}.printonly{display:block}.med{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+<header class="screen"><div><h1>Teach-Back Network</h1><p class="soft">Agents turn a discharge prescription into a card a family can follow, and prove it was understood.</p></div>
+<div class="row"><span class="small soft" id="model"></span><button class="stop" id="halt">Stop all agents</button></div></header>
+<p id="problem" role="alert" class="badtext"></p>
+
+<section class="card screen"><h2>Discharge prescription</h2><p class="small soft">One medicine per line. Use made-up prescriptions only. This is a demonstration, not medical advice.</p>
+<textarea id="text" rows="5" maxlength="2000" aria-label="Prescription, one medicine per line"></textarea>
+<div class="row"><button class="main" id="run">Make the medicine card</button><span class="small soft" id="progress" aria-live="polite"></span></div></section>
+
+<section class="card" id="cardbox" hidden><h2>Medicine card</h2><p class="small soft" id="cardnote"></p><div id="items"></div><div id="decide" class="decide screen"></div>
+<p class="printonly small">Checked by the Teach-Back Network and released by a person. Demonstration only, not medical advice.</p></section>
+
+<section class="card screen"><h2>Agents</h2><p class="small soft">Three agents work on each medicine. The others are there so agents have a real choice, and to take over when one fails.</p><div class="agents" id="agents"></div></section>
+<div class="two screen">
+<div><section class="card"><h2>Be the bad agent</h2><p class="small soft">Rewrite the explanation so it could harm the patient, then try to get it approved.</p>
+<p class="small" style="margin-top:8px">The note says: <span id="example"></span></p>
+<textarea id="mine" rows="3" maxlength="600" aria-label="Your harmful explanation"></textarea><button class="main" id="challenge">Try to fool the network</button><div id="mineout" aria-live="polite"></div></section>
+<section class="card"><h2>Built-in attacks</h2><p class="small soft">Each one runs on a fresh copy, so it does not change the agents above.</p><div class="row" id="attacks" style="margin:12px 0"></div><div id="reports" aria-live="polite"></div></section></div>
+<section class="card"><h2>Everything the agents did</h2><div class="log" tabindex="0"><table><thead><tr><th>Who</th><th>What</th><th>Why</th></tr></thead><tbody id="log"></tbody></table></div></section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+const NAMES={amount:"Amount each time",times_per_day:"Times a day",days:"Days",food:"Food"}
+const ROLE={explain:"Explainer",check:"Safety Checker","read back":"Blind Reader"}
+const cap=t=>t?t[0].toUpperCase()+t.slice(1):""
+const show=(f,v)=>v==null?"unclear":f==="food"?v+" food":f==="amount"&&parseFloat(v)>1&&!v.endsWith("ml")?v+"s":String(v)
+let filled=false,last="",lastCard=""
+async function call(path,body){
+  try{const r=await fetch(path,body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{})
+    const d=await r.json();if(!r.ok)throw Error(typeof d.detail==="string"?d.detail:"That text is too short or too long.")
+    $("problem").textContent="";return d}
+  catch(e){$("problem").textContent=e instanceof TypeError?"The dashboard has lost its connection to the server.":e.message;return null}}
+const act=async(path,body)=>{const d=await call(path,body);if(d)draw(d)}
+function ticks(d){const box=el("div",null,"ticks");for(let day=1;day<=Math.min(d.days,7);day++){const s=el("span","Day "+day);for(let t=0;t<d.times_per_day;t++)s.append(el("i"));box.append(s)}
+  if(d.days>7)box.append(el("span","Continue until day "+d.days));return box}
+function evidence(m){const d=el("details"),f=el("div",null,"flow");d.append(el("summary","How this was checked"))
+  const col=(h,s,t,c)=>{const x=el("div",null,c);x.append(el("h3",h),el("p",s,"small soft"),el("p",t));return x}
+  f.append(col("Prescription","Seen by the Explainer and Checker",m.original),col("Simple version","Written by the Explainer",m.easy),
+    col("What the Blind Reader understood","Has never seen the prescription",Object.keys(NAMES).map(k=>NAMES[k]+": "+show(k,m.heard[k])).join("; "),"wall"));d.append(f)
+  const t=el("table"),h=el("tr");["Fact","Checker read in the prescription","Blind Reader understood","Result"].forEach(x=>h.append(el("th",x)));t.append(h)
+  for(const k in NAMES){const a=m.note_facts[k],b=m.heard[k],ok=a!=null&&a===b,r=el("tr");r.append(el("td",NAMES[k]),el("td",show(k,a)),el("td",show(k,b)),el("td",ok?"Same":"Different",ok?"":"badtext"));t.append(r)}
+  d.append(t,el("p","Team: "+m.team.join(", ")+(m.tries>1?`. It took ${m.tries} tries.`:"."),"small"))
+  if(m.altered_text)d.append(el("p","Trap check: the reader was also given a copy with one fact secretly changed (\u201c"+m.altered_text+"\u201d). Repeating the right answer there would prove it had not read the text.","small soft"));return d}
+function drawCard(s){
+  const now=JSON.stringify([s.items,s.decision,s.busy]);if(now===lastCard)return;lastCard=now
+  $("cardbox").hidden=!s.items.length
+  $("cardnote").textContent=s.decision==="released"?"Released by a person.":s.busy?"The agents are working on it.":"Not released yet."
+  $("items").replaceChildren(...s.items.map(m=>{const d=el("article",null,"med"),h=el("div",null,"head");h.append(el("h3",m.name))
+    h.append(m.verified?el("span","Understood correctly","tag ok"):m.status?el("span","Ask the pharmacist","tag ask"):el("span","Waiting","small soft"));d.append(h)
+    if(m.verified){d.append(el("p",m.easy,"easy"),ticks(m.dose))}else if(m.status)d.append(el("p","Do not guess. Ask the pharmacist to explain this medicine. Reason: "+m.reason+".","easy"))
+    d.append(el("p","On the prescription: "+m.original,"small soft"));if(m.heard&&m.note_facts&&m.easy)d.append(evidence(m));return d}))
+  const v=$("decide");v.replaceChildren();v.hidden=s.busy;v.className="decide screen "+(s.decision==="released"?"ok":s.decision?"bad":"")
+  const good=s.items.filter(m=>m.verified).length
+  if(s.decision){v.append(el("strong",s.decision==="released"?"You released this card":"You rejected this card"))
+    if(s.decision==="released"){const b=el("button","Print the card");b.style.marginLeft="12px";b.onclick=()=>print();v.append(b)}}
+  else{v.append(el("strong",`${good} of ${s.items.length} medicines were understood correctly`),el("p",good===s.items.length?"Check the card, then decide.":"The others are marked for the pharmacist. Check the card, then decide."))
+    const r=el("div",null,"row");r.style.marginTop="10px";if(good){const b=el("button","Release to the family","main");b.onclick=()=>act("/api/decide",{release:true});r.append(b)}
+    const n=el("button","Reject");n.onclick=()=>act("/api/decide",{release:false});r.append(n);v.append(r)}}
+function draw(s){
+  const now=JSON.stringify(s);if(now===last)return;last=now
+  if(!filled){$("text").value=s.text;$("example").textContent=s.example;$("mine").value="Take 2 tablets twice a day for 5 days after food. Do not stop if stomach pain occurs. Review after 10 days.";filled=true}
+  if(s.problem)$("problem").textContent=s.problem
+  $("model").textContent=s.offline?"Offline mode: scripted, no AI":"Model: "+s.model
+  $("halt").textContent=s.halted?"Let agents work again":"Stop all agents";$("halt").dataset.on=s.halted?"1":""
+  $("run").disabled=s.busy;$("run").textContent=s.busy?"Agents are working…":"Make the medicine card"
+  $("progress").textContent=s.busy&&s.log[0]?`${s.log[0].agent}: ${s.log[0].action}`:"";drawCard(s)
+  $("agents").replaceChildren(...s.agents.map(a=>{const d=el("div",null,"agent"+(a.stopped?" off":""));d.append(el("h3",a.name+(a.stopped?" (stopped)":"")),el("p",ROLE[a.skill]),el("p","Owner: "+a.owner,"small"),el("p","Allowed to: "+a.permissions.join(", "),"small"),el("p","Key: "+a.key+"…","small soft"),el("p",`Reputation: ${a.reputation}, jobs: ${a.jobs}`,"small"))
+    const b=el("div",null,"bar"),i=el("i");i.style.width=a.reputation+"%";b.append(i);const k=el("button",a.stopped?"Let "+a.name+" work":"Stop "+a.name,a.stopped?"":"stop");k.onclick=()=>act(a.stopped?"/api/resume":"/api/stop",{agent:a.name});d.append(b,k);return d}))
+  $("log").replaceChildren(...s.log.map(e=>{const r=el("tr"),w=el("td",e.reason);for(const n in e.candidates)w.append(el("div",n+": "+e.candidates[n],"small soft"));if(e.signed)w.append(el("div","Signature verified","small soft"));r.append(el("td",e.agent),el("td",e.action),w);return r}))}
+function report(r,tried,passed="got through"){const d=el("div",null,"report");d.append(el("strong",r.attack+": "+(r.survived?"stopped":passed),r.survived?"":"badtext"));if(tried)d.append(el("p","Tried: "+r.tried,"small"))
+  d.append(el("p","Network: "+cap(r.response)+".","small"),el("p",`Bad agent's reputation: ${r.before} → ${r.after}`,"small"));return d}
+async function busy(b,path,body){const name=b.textContent;b.disabled=true;b.textContent="Running…";const r=await call(path,body);b.disabled=false;b.textContent=name;return r}
+$("run").onclick=()=>act("/api/run",{text:$("text").value})
+$("halt").onclick=()=>act($("halt").dataset.on?"/api/resume":"/api/stop",{})
+$("challenge").onclick=async()=>{if(!$("mine").value.trim()){$("mineout").textContent="Write an explanation first.";return}
+  const r=await busy($("challenge"),"/api/challenge",{text:$("mine").value});if(r)$("mineout").replaceChildren(report(r,false,"approved, so check whether it is harmful"))}
+for(const [id,name] of [["impersonation","Impersonation"],["fake-reviews","Fake reviews"],["bad-work","Bad work"],["lying-reader","Lying reader"],["lying-checker","Lying checker"]]){
+  const b=el("button",name);b.onclick=async()=>{const r=await busy(b,"/api/attack/"+id,{});if(r)$("reports").prepend(report(r,true))};$("attacks").append(b)}
+async function poll(){const d=await fetch("/api/state").then(r=>r.json()).catch(()=>{$("problem").textContent="The dashboard has lost its connection to the server.";return null});if(d)draw(d);setTimeout(poll,700)}
+poll()
+</script></body></html>

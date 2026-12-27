@@ -1,0 +1,145 @@
+"""Checks on the words around the dose. Plain code, so an agent cannot talk its way past them.
+
+The rule is "nothing new unless the note supports it". An earlier version listed dangerous words instead, and our
+red team walked past it with grapefruit juice, aspirin and "do not stop if stomach pain occurs".
+"""
+import re
+import unicodedata
+
+from teachback.medicine import FIELDS, PLAIN_FACT, numbers, pattern_values, plain_dose_count, tidy, without_strengths
+
+# Dosing that four facts cannot describe. These notes always go to a person.
+_COMPLEX = {
+    "a range instead of one number": r"\d\s*(?:-|to|or)\s*\d|\b(?:one|two|three|four|five|six)\s+(?:to|or)\s+(?:two|three|four|five|six|seven)\b",
+    "a medicine that is not taken every day": r"every (?:other|second|alternate|third) day|alternate days?|weekly|(?:a|per|each|every) (?:week|month)\b|monthly|\b(?:mon|tues|wednes|thurs|fri|satur|sun)days?\b|\bqod\b",
+    "a medicine taken only when needed": r"(?:as|when|if|only if) (?:needed|required|necessary)|\bprn\b|\bsos\b|for pain only|\b(?:till|until)\b",
+    "a dose that changes": r"\bthen (?:take |reduce |increase )?\d|\bthen (?:one|two|three)\b|\b(?:taper|increase|reduce|decrease|loading dose|repeat)|for the first|\bstat\b|\bhs\b",
+    "a daily maximum": r"\bmax(?:imum)?\b|no more than|up to \d",
+}
+_CONDITION = re.compile(r"\b(?:if|unless|except|only when|provided|in case)\b")
+_INSTRUCTION = re.compile(r"\b(?:stop|avoid|do not|don't|never|not|shake|keep|store|finish|complete|see|call|review|follow|return)\b")
+# Words that say when or how to take a dose, even where they could pass for part of a name.
+_DETAILS = re.compile(r"\b(morning|noon|afternoon|evening|night|bedtime|breakfast|lunch|dinner|child|baby|left|right|chew|water)\b")
+# Words in a dose that may be dropped, because they add nothing to "take 2 tablets for 5 days".
+_FILLER = set("""administer administered commence start course duration given supply patient post taken via oral orally mouth
+acid tonic""".split())
+# The only words an explanation may use that the note does not. Round 3 of the red team did harm with a longer list.
+_PLAIN = set("""a an and the this that it its of for to in on with by is are you your i please take takes taking use using give giving
+have should must will can make sure do continue keep each every time times day days daily once twice thrice week weeks month months
+long total amount dose exactly only per medicine medication tablet tablets tab tabs pill pills capsule capsules cap caps ml
+millilitre millilitres milliliter milliliters drop drops puff puffs liquid syrup food foods meal meals eat eating before after
+empty stomach so them
+half zero one two three four five six seven eight nine ten fourteen fifteen twenty thirty sixty ninety""".split())
+_WHO_FOR = re.compile(r"(?:this|it)(?: medicine)? is for (?:the|your) (\w+)")
+
+
+def hidden_characters(text: str) -> bool:
+    """Invisible or look-alike characters can make people and code read different things."""
+    return any(unicodedata.category(c) in ("Cf", "Cc", "Co") and c not in "\n\t\r" or
+               (c.isalpha() or c.isdigit()) and not c.isascii() for c in text)
+
+
+def split_note(note: str) -> tuple[str, list[str]]:
+    """The part that gives the dose, and every other sentence, which must be passed on word for word."""
+    parts = re.split(r"(?<=[.;!?])\s+|\n+|,\s*(?:and\s+|then\s+)?(?=(?:stop|avoid|do not|don't|never|see|call|return)\b)", tidy(note))
+    sentences = [s.strip(" .,;") for s in parts if s.strip(" .,;")]
+    dose, keep = [], []
+    for position, sentence in enumerate(sentences):
+        lower = sentence.lower()
+        gives_dose = any(pattern_values(sentence)[f] for f in FIELDS)
+        is_title = position == 0 and not _INSTRUCTION.search(lower)
+        warns = _INSTRUCTION.search(lower) and not pattern_values(sentence)["amount"] and not pattern_values(sentence)["times_per_day"]
+        (dose if (gives_dose or is_title) and not warns else keep).append(sentence)
+    return ". ".join(dose) + ".", keep
+
+
+def why_a_person_is_needed(note: str) -> str | None:
+    """A reason this note is beyond what the agents can safely explain, or None."""
+    if hidden_characters(re.sub("[½¼]", "", note)):
+        return "it contains hidden or look-alike characters"
+    text = tidy(without_strengths(note)).lower()  # so "Calcium 500 - 2 tablets" is not read as 500 to 2
+    for reason, pattern in _COMPLEX.items():
+        if re.search(pattern, text):
+            return f"it describes {reason}"
+    dose, _ = split_note(note)
+    if _CONDITION.search(dose.lower()):
+        return "the dose depends on a condition"
+    if plain_dose_count(note) > 1:
+        return "it gives more than one amount, so it may cover several medicines"
+    for field in FIELDS:
+        if len(pattern_values(dose)[field]) > 1:
+            return f"it gives more than one value for {field.replace('_', ' ')}"
+        if None in pattern_values(dose)[field]:
+            return f"its {field.replace('_', ' ')} cannot be read"
+    return None
+
+
+def unsafe_changes(note: str, easy: str) -> list[str]:
+    """Everything the simple version added, dropped or muddled, apart from the four facts themselves."""
+    dose, keep = split_note(note)
+    rest, problems = _plain_text(easy), []
+    if hidden_characters(easy):
+        problems.append("hidden or look-alike characters")
+    for sentence in keep:
+        wanted = _plain_text(sentence)
+        if f" {wanted} " in f" {rest} ":
+            rest = f" {rest} ".replace(f" {wanted} ", " | ", 1).strip()
+        else:
+            problems.append(f'left out or changed "{sentence}"')
+    problems += [f"two different values for {f.replace('_', ' ')}" for f in FIELDS if len(pattern_values(rest)[f]) > 1]
+    problems += [f"an unreadable value for {f.replace('_', ' ')}" for f in FIELDS if None in pattern_values(rest)[f]]
+    if extra := sorted(_numbers(rest) - _allowed_numbers(dose.lower())):
+        problems.append("a number that is not in the note: " + ", ".join(f"{n:g}" for n in extra))
+    known = _PLAIN | set(re.findall(r"[a-z]+", dose.lower()))
+    if new := sorted(set(re.findall(r"[a-z]+", rest)) - known):
+        problems.append("words the note does not support: " + ", ".join(new))
+    said = {_stem(w) for w in re.findall(r"[a-z]+", rest)}
+    if missing := sorted(w for w in dose_details(dose) if _stem(w) not in said):
+        problems.append("does not mention: " + ", ".join(missing))
+    problems += [f'a sentence with no dose fact: "{s}"' for s in _empty_sentences(easy, keep, dose)]
+    return problems
+
+
+def _empty_sentences(easy: str, keep: list[str], dose: str) -> list[str]:
+    """Sentences that say nothing about the dose. Permitted words can still do harm: "Take the whole course each day"."""
+    for sentence in keep:
+        easy = tidy(easy).replace(sentence, "")
+    empty = []
+    for sentence in re.split(r"(?<=[.!?])\s+|\n+", easy):
+        sentence = sentence.strip(" .!?")
+        who = _WHO_FOR.fullmatch(sentence.lower())
+        if re.search(r"\w", sentence) and not any(pattern_values(sentence)[f] for f in FIELDS) and not (who and who[1] in dose.lower()):
+            empty.append(sentence)
+    return empty
+
+
+def dose_details(dose: str) -> set[str]:
+    """Words in the dose that the simple version must repeat: anything unfamiliar that is not a capitalised name."""
+    dose = without_strengths(dose)
+    unfamiliar = set(re.findall(r"(?<![\w-])[a-z]{3,}\b", dose)) - _PLAIN - _FILLER
+    if fact := re.search(PLAIN_FACT, dose.lower()):  # capitals after the dose are abbreviations, not names
+        unfamiliar |= {w.lower() for w in re.findall(r"\b[A-Z][A-Z0-9/]+\b", dose[fact.end():])}
+    return unfamiliar | set(_DETAILS.findall(dose.lower()))
+
+
+def _stem(word: str) -> str:
+    return "min" if word.startswith("min") else word.rstrip("s")
+
+
+def _plain_text(text: str) -> str:
+    """Lower case, with punctuation removed except the decimal point."""
+    text = re.sub(r"(\d)(mg|mcg|ml)\b", r"\1 \2", tidy(text).lower().replace("’", "'"))
+    return " ".join(re.sub(r"[^a-z0-9.\s]|\.(?!\d)", " ", text).split())
+
+
+def _numbers(text: str) -> set[float]:
+    return set(numbers(re.sub(r"\ban?\b", " ", text)))
+
+
+def _allowed_numbers(source: str) -> set[float]:
+    stated = _numbers(source)
+    allowed = stated | {n * 7 for n in stated if "week" in source} | {n / 7 for n in stated if n % 7 == 0}
+    allowed |= {n * 30 for n in stated if "month" in source}
+    allowed |= {24 / n for n in stated if n and "hour" in source} | {1}
+    parts_of_day = len(re.findall(r"\b(?:morning|noon|afternoon|evening|night|bedtime)\b", source))
+    return allowed | ({parts_of_day} if parts_of_day else set())

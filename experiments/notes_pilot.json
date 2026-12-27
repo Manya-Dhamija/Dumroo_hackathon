@@ -1,0 +1,1642 @@
+[
+{
+"split": "big",
+"note": "Calcium 500 - one capsule twice a day for 5 days, AC. Do not crush.",
+"amount": "1 capsule",
+"times_per_day": 2,
+"days": 5,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Take half a tablet of Ranitidine 150 mg every 8 hours before meals. Continue for five days. Review after 2 weeks.",
+"amount": "0.5 tablet",
+"times_per_day": 3,
+"days": 5,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Losartan 50 mg, 1 capsule, twice daily, AC x 5 days. Do not crush.",
+"amount": "1 capsule",
+"times_per_day": 2,
+"days": 5,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Glimepiride 1 mg. One time a day take one tablet after meals. Duration three weeks.",
+"amount": "1 tablet",
+"times_per_day": 1,
+"days": 21,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Antacid liquid. Take 15ml twice a day, after eating, for 60 days. Do not crush.",
+"amount": "15 ml",
+"times_per_day": 2,
+"days": 60,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Aceclofenac 100 mg. Take one tablet twice a day after food for ten days, only if needed.",
+"amount": "1 tablet",
+"times_per_day": 2,
+"days": 10,
+"food": "after",
+"person": true
+},
+{
+"split": "big",
+"note": "Losartan 50 mg, two tablets, every 6 hours, on an empty stomach x 3 weeks. Finish the full course.",
+"amount": "2 tablet",
+"times_per_day": 4,
+"days": 21,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Losartan 50 mg three tablets and Vitamin C three tablets, once a day AC for 6 days.",
+"amount": "3 tablet",
+"times_per_day": 1,
+"days": 6,
+"food": "before",
+"person": true
+},
+{
+"split": "big",
+"note": "Iron tonic - 10ml three times a day for three days, before meals. Shake well before use.",
+"amount": "10 ml",
+"times_per_day": 3,
+"days": 3,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Ranitidine 150 mg: 1 tablet thrice daily PC for 21 days. Avoid alcohol.",
+"amount": "1 tablet",
+"times_per_day": 3,
+"days": 21,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Folic acid 5 mg: three tablets 2 times a day after eating for 30 days.",
+"amount": "3 tablet",
+"times_per_day": 2,
+"days": 30,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Calcium 500. Take ½ tablet once daily, before meals, for 28 days. Shake well before use.",
+"amount": "0.5 tablet",
+"times_per_day": 1,
+"days": 28,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Azithromycin 500 mg. Take one tablet once daily, after eating, for 5 days. Shake well before use.",
+"amount": "1 tablet",
+"times_per_day": 1,
+"days": 5,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Calcium 500: two tablets once daily before meals for 21 days. Finish the full course.",
+"amount": "2 tablet",
+"times_per_day": 1,
+"days": 21,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Iron tonic, 15 ml, BD, after eating x three days. Finish the full course.",
+"amount": "15 ml",
+"times_per_day": 2,
+"days": 3,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Antacid liquid. Take 15 ml OD before food for one week. Maximum 6 in 24 hours.",
+"amount": "15 ml",
+"times_per_day": 1,
+"days": 7,
+"food": "before",
+"person": true
+},
+{
+"split": "big",
+"note": "Paracetamol syrup 120 mg, 5 ml, thrice daily, after eating x ten days. Review after 2 weeks.",
+"amount": "5 ml",
+"times_per_day": 3,
+"days": 10,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Rabeprazole 20 mg. Take 2 capsules once a day, AC, for one week.",
+"amount": "2 capsule",
+"times_per_day": 1,
+"days": 7,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Zinc syrup. 3 times daily take 7.5ml after food. Duration three days. Avoid alcohol.",
+"amount": "7.5 ml",
+"times_per_day": 3,
+"days": 3,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Cough syrup, 15ml, BD, on an empty stomach x one week. Stop if a rash appears.",
+"amount": "15 ml",
+"times_per_day": 2,
+"days": 7,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Ciprofloxacin 250 mg. Take one capsule TDS AC for 3 days, only if needed.",
+"amount": "1 capsule",
+"times_per_day": 3,
+"days": 3,
+"food": "before",
+"person": true
+},
+{
+"split": "big",
+"note": "Take 2.5 ml of Cough syrup twice a day AC. Continue for 10 days.",
+"amount": "2.5 ml",
+"times_per_day": 2,
+"days": 10,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Antacid liquid. Take 10 ml PC for four weeks.",
+"amount": "10 ml",
+"times_per_day": 2,
+"days": 28,
+"food": "after",
+"person": true
+},
+{
+"split": "big",
+"note": "Iron tonic. Take 2.5 ml 2 times a day, after eating, for 6 days. May cause sleepiness.",
+"amount": "2.5 ml",
+"times_per_day": 2,
+"days": 6,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Cetirizine 10 mg. Take 2 tablets once a week before food for 60 days.",
+"amount": "2 tablet",
+"times_per_day": 1,
+"days": 60,
+"food": "before",
+"person": true
+},
+{
+"split": "big",
+"note": "Azithromycin 500 mg: one tablet TDS after food for 28 days. Finish the full course.",
+"amount": "1 tablet",
+"times_per_day": 3,
+"days": 28,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Rabeprazole 20 mg. Take one tablet 2 times a day after eating.",
+"amount": "1 tablet",
+"times_per_day": 2,
+"days": 21,
+"food": "after",
+"person": true
+},
+{
+"split": "big",
+"note": "Azithromycin 500 mg. Take 2 tablets OD, before meals, for 4 weeks. Avoid alcohol.",
+"amount": "2 tablet",
+"times_per_day": 1,
+"days": 28,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Pt to take 3 tablets every 8 hours after eating, three days course. Rabeprazole 20 mg. Drink plenty of water.",
+"amount": "3 tablet",
+"times_per_day": 3,
+"days": 3,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Rabeprazole 20 mg: two tablets 3 times daily PC for 2 weeks.",
+"amount": "2 tablet",
+"times_per_day": 3,
+"days": 14,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Zinc syrup. Take 1-2 tablets BD PC for 4 weeks.",
+"amount": "5 ml",
+"times_per_day": 2,
+"days": 28,
+"food": "after",
+"person": true
+},
+{
+"split": "big",
+"note": "Ciprofloxacin 250 mg - 2 tablets every 8 hours for five days, PC. Review after 2 weeks.",
+"amount": "2 tablet",
+"times_per_day": 3,
+"days": 5,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Ciprofloxacin 250 mg: 1 tablet twice a day on an empty stomach for 7 days.",
+"amount": "1 tablet",
+"times_per_day": 2,
+"days": 7,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Ranitidine 150 mg, one tablet, three times a day, after eating x 3 days. Review after 2 weeks.",
+"amount": "1 tablet",
+"times_per_day": 3,
+"days": 3,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Pt to take 7.5 ml three times a day before food, 14 days course. Iron tonic. Store below 25 degrees.",
+"amount": "7.5 ml",
+"times_per_day": 3,
+"days": 14,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Cough syrup. Take 2.5 ml QID, before food, for 6 days. Do not drive after taking this.",
+"amount": "2.5 ml",
+"times_per_day": 4,
+"days": 6,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Antacid liquid - 5ml every 8 hours for one week, before food.",
+"amount": "5 ml",
+"times_per_day": 3,
+"days": 7,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Calcium 500: one capsule once daily after eating for ten days.",
+"amount": "1 capsule",
+"times_per_day": 1,
+"days": 10,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Take half a tablet of Doxycycline 100 mg 2 times a day PC. Continue for 6 days. Shake well before use.",
+"amount": "0.5 tablet",
+"times_per_day": 2,
+"days": 6,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Rabeprazole 20 mg. Take one tablet 3 times daily, before eating, for 28 days. Do not drive after taking this.",
+"amount": "1 tablet",
+"times_per_day": 3,
+"days": 28,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Losartan 50 mg. Take 1 tablet after meals for 60 days.",
+"amount": "1 tablet",
+"times_per_day": 2,
+"days": 60,
+"food": "after",
+"person": true
+},
+{
+"split": "big",
+"note": "Glimepiride 1 mg. Once a day take one capsule before eating. Duration 30 days. Drink plenty of water.",
+"amount": "1 capsule",
+"times_per_day": 1,
+"days": 30,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Azithromycin 500 mg. Take one capsule 2 times a day on an empty stomach.",
+"amount": "1 capsule",
+"times_per_day": 2,
+"days": 5,
+"food": "before",
+"person": true
+},
+{
+"split": "big",
+"note": "Cough syrup. Take 1-2 tablets one time a day PC for ten days.",
+"amount": "2.5 ml",
+"times_per_day": 1,
+"days": 10,
+"food": "after",
+"person": true
+},
+{
+"split": "big",
+"note": "Atorvastatin 20 mg. Take 2 tablets TDS, before food, for ten days. Drink plenty of water.",
+"amount": "2 tablet",
+"times_per_day": 3,
+"days": 10,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Rabeprazole 20 mg. Take 2 capsules QID after meals for 1 week. Maximum 6 in 24 hours.",
+"amount": "2 capsule",
+"times_per_day": 4,
+"days": 7,
+"food": "after",
+"person": true
+},
+{
+"split": "big",
+"note": "Azithromycin 500 mg. Take three tablets four times a day PC for 60 days, then reduce to half.",
+"amount": "3 tablet",
+"times_per_day": 4,
+"days": 60,
+"food": "after",
+"person": true
+},
+{
+"split": "big",
+"note": "Calcium 500. Take one tablet TDS for three weeks.",
+"amount": "1 tablet",
+"times_per_day": 3,
+"days": 21,
+"food": "before",
+"person": true
+},
+{
+"split": "big",
+"note": "Folic acid 5 mg. Take one tablet after eating for two weeks.",
+"amount": "1 tablet",
+"times_per_day": 2,
+"days": 14,
+"food": "after",
+"person": true
+},
+{
+"split": "big",
+"note": "Take 10 ml of Zinc syrup four times a day after food. Continue for three days. Review after 2 weeks.",
+"amount": "10 ml",
+"times_per_day": 4,
+"days": 3,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Azithromycin 500 mg: three tablets 2 times a day AC for ten days. Review after 2 weeks.",
+"amount": "3 tablet",
+"times_per_day": 2,
+"days": 10,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Ciprofloxacin 250 mg. Take 2 tablets every other day AC for 5 days.",
+"amount": "2 tablet",
+"times_per_day": 4,
+"days": 5,
+"food": "before",
+"person": true
+},
+{
+"split": "big",
+"note": "Pt to take one capsule every 24 hours after eating, two weeks course. Atorvastatin 20 mg. Drink plenty of water.",
+"amount": "1 capsule",
+"times_per_day": 1,
+"days": 14,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Ranitidine 150 mg. Take three tablets every 12 hours, PC, for three weeks. Do not drive after taking this.",
+"amount": "3 tablet",
+"times_per_day": 2,
+"days": 21,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Azithromycin 500 mg, 2 tablets, 3 times daily, PC x two weeks.",
+"amount": "2 tablet",
+"times_per_day": 3,
+"days": 14,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Azithromycin 500 mg. Take one capsule 2 times a day before meals for three days, then reduce to half.",
+"amount": "1 capsule",
+"times_per_day": 2,
+"days": 3,
+"food": "before",
+"person": true
+},
+{
+"split": "big",
+"note": "Glimepiride 1 mg - 2 capsules 2 times a day for ten days, after meals. Shake well before use.",
+"amount": "2 capsule",
+"times_per_day": 2,
+"days": 10,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Pt to take 5ml BD after meals, 3 weeks course. Paracetamol syrup 120 mg. Do not drive after taking this.",
+"amount": "5 ml",
+"times_per_day": 2,
+"days": 21,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Aceclofenac 100 mg: 1 tablet TDS AC for 30 days.",
+"amount": "1 tablet",
+"times_per_day": 3,
+"days": 30,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Ranitidine 150 mg. Take 2 tablets four times a day, after eating, for 6 days. Drink plenty of water.",
+"amount": "2 tablet",
+"times_per_day": 4,
+"days": 6,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Pt to take one tablet TDS PC, two weeks course. Azithromycin 500 mg. Drink plenty of water.",
+"amount": "1 tablet",
+"times_per_day": 3,
+"days": 14,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Losartan 50 mg: 2 capsules 4 times daily after food for five days. Finish the full course.",
+"amount": "2 capsule",
+"times_per_day": 4,
+"days": 5,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Cough syrup - 7.5 ml every 8 hours for 5 days, after meals.",
+"amount": "7.5 ml",
+"times_per_day": 3,
+"days": 5,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Doxycycline 100 mg. Four times a day take 2 tablets before food. Duration 5 days. Store below 25 degrees.",
+"amount": "2 tablet",
+"times_per_day": 4,
+"days": 5,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Calcium 500. Take two tablets every 6 hours, PC, for 30 days. Finish the full course.",
+"amount": "2 tablet",
+"times_per_day": 4,
+"days": 30,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Rabeprazole 20 mg 1 tablet and Vitamin C 1 tablet, twice daily before eating for three days.",
+"amount": "1 tablet",
+"times_per_day": 2,
+"days": 3,
+"food": "before",
+"person": true
+},
+{
+"split": "big",
+"note": "Iron tonic, 7.5 ml, one time a day, before meals x 60 days. May cause sleepiness.",
+"amount": "7.5 ml",
+"times_per_day": 1,
+"days": 60,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Paracetamol syrup 120 mg. Take 15 ml twice a day, after food, for six days. May cause sleepiness.",
+"amount": "15 ml",
+"times_per_day": 2,
+"days": 6,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Take two tablets of Azithromycin 500 mg every 6 hours PC. Continue for five days. May cause sleepiness.",
+"amount": "2 tablet",
+"times_per_day": 4,
+"days": 5,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Cough syrup, 7.5 ml, TDS, before food x 28 days. Store below 25 degrees.",
+"amount": "7.5 ml",
+"times_per_day": 3,
+"days": 28,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Take 1 capsule of Rabeprazole 20 mg four times a day after meals. Continue for 5 days. Store below 25 degrees.",
+"amount": "1 capsule",
+"times_per_day": 4,
+"days": 5,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Calcium 500. Take two tablets every 8 hours for five days.",
+"amount": "2 tablet",
+"times_per_day": 3,
+"days": 5,
+"food": "after",
+"person": true
+},
+{
+"split": "big",
+"note": "Glimepiride 1 mg. Take 2 tablets 2 times a day after eating for 1 week, then reduce to half.",
+"amount": "2 tablet",
+"times_per_day": 2,
+"days": 7,
+"food": "after",
+"person": true
+},
+{
+"split": "big",
+"note": "Calcium 500, two tablets, every 12 hours, before eating x 30 days. Drink plenty of water.",
+"amount": "2 tablet",
+"times_per_day": 2,
+"days": 30,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Cetirizine 10 mg: three tablets BD after food for 6 days. Do not drive after taking this.",
+"amount": "3 tablet",
+"times_per_day": 2,
+"days": 6,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Folic acid 5 mg. Take half a tablet every 12 hours, after eating, for four weeks. Stop if a rash appears.",
+"amount": "0.5 tablet",
+"times_per_day": 2,
+"days": 28,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Pt to take half a tablet 3 times daily on an empty stomach, four weeks course. Cetirizine 10 mg. Drink plenty of water.",
+"amount": "0.5 tablet",
+"times_per_day": 3,
+"days": 28,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Pt to take one tablet TDS before meals, 2 weeks course. Rabeprazole 20 mg. Stop if a rash appears.",
+"amount": "1 tablet",
+"times_per_day": 3,
+"days": 14,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Ciprofloxacin 250 mg: two tablets 2 times a day after meals for 1 week. May cause sleepiness.",
+"amount": "2 tablet",
+"times_per_day": 2,
+"days": 7,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Pt to take 2 capsules TDS after meals, 3 days course. Cetirizine 10 mg.",
+"amount": "2 capsule",
+"times_per_day": 3,
+"days": 3,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Zinc syrup: 5ml 2 times a day after food for 2 weeks.",
+"amount": "5 ml",
+"times_per_day": 2,
+"days": 14,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Folic acid 5 mg: two tablets every 12 hours after food for three days. Shake well before use.",
+"amount": "2 tablet",
+"times_per_day": 2,
+"days": 3,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Pt to take 5 ml twice daily before eating, 30 days course. Cough syrup.",
+"amount": "5 ml",
+"times_per_day": 2,
+"days": 30,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Atorvastatin 20 mg - 2 tablets every 12 hours for 5 days, after meals.",
+"amount": "2 tablet",
+"times_per_day": 2,
+"days": 5,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Atorvastatin 20 mg two tablets and Vitamin C two tablets, three times a day after food for seven days.",
+"amount": "2 tablet",
+"times_per_day": 3,
+"days": 7,
+"food": "after",
+"person": true
+},
+{
+"split": "big",
+"note": "Cough syrup. Take 7.5ml twice a day before food for 60 days, only if needed.",
+"amount": "7.5 ml",
+"times_per_day": 2,
+"days": 60,
+"food": "before",
+"person": true
+},
+{
+"split": "big",
+"note": "Pt to take 1 tablet every 24 hours after eating, 30 days course. Ranitidine 150 mg. Do not drive after taking this.",
+"amount": "1 tablet",
+"times_per_day": 1,
+"days": 30,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Doxycycline 100 mg: 3 tablets every 8 hours on an empty stomach for 28 days. Drink plenty of water.",
+"amount": "3 tablet",
+"times_per_day": 3,
+"days": 28,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Pt to take 2 capsules every 12 hours on an empty stomach, 30 days course. Aceclofenac 100 mg. Shake well before use.",
+"amount": "2 capsule",
+"times_per_day": 2,
+"days": 30,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Glimepiride 1 mg. Take one tablet once a week before eating for two weeks.",
+"amount": "1 tablet",
+"times_per_day": 1,
+"days": 14,
+"food": "before",
+"person": true
+},
+{
+"split": "big",
+"note": "Pt to take 7.5ml twice a day PC, 10 days course. Cough syrup.",
+"amount": "7.5 ml",
+"times_per_day": 2,
+"days": 10,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Paracetamol syrup 120 mg: 10ml 3 times daily after meals for 5 days. Drink plenty of water.",
+"amount": "10 ml",
+"times_per_day": 3,
+"days": 5,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Rabeprazole 20 mg. QID take ½ tablet after food. Duration 21 days.",
+"amount": "0.5 tablet",
+"times_per_day": 4,
+"days": 21,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Pt to take 1/2 tablet BD after eating, four weeks course. Atorvastatin 20 mg. Store below 25 degrees.",
+"amount": "0.5 tablet",
+"times_per_day": 2,
+"days": 28,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Zinc syrup: 10 ml one time a day after meals for six days.",
+"amount": "10 ml",
+"times_per_day": 1,
+"days": 6,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Ranitidine 150 mg. Take 1 capsule every other day after eating for five days.",
+"amount": "1 capsule",
+"times_per_day": 2,
+"days": 5,
+"food": "after",
+"person": true
+},
+{
+"split": "big",
+"note": "Azithromycin 500 mg, one capsule, BD, AC x three days. Shake well before use.",
+"amount": "1 capsule",
+"times_per_day": 2,
+"days": 3,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Folic acid 5 mg - ½ tablet 2 times a day for two weeks, before eating. Store below 25 degrees.",
+"amount": "0.5 tablet",
+"times_per_day": 2,
+"days": 14,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Ciprofloxacin 250 mg. Twice a day take 1 capsule after meals. Duration three days. Do not drive after taking this.",
+"amount": "1 capsule",
+"times_per_day": 2,
+"days": 3,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Pt to take 2 tablets thrice daily before food, 2 weeks course. Glimepiride 1 mg. Drink plenty of water.",
+"amount": "2 tablet",
+"times_per_day": 3,
+"days": 14,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Cetirizine 10 mg: 1 capsule one time a day before meals for 30 days. Store below 25 degrees.",
+"amount": "1 capsule",
+"times_per_day": 1,
+"days": 30,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Rabeprazole 20 mg. Every 6 hours take 1 tablet after eating. Duration 30 days. Store below 25 degrees.",
+"amount": "1 tablet",
+"times_per_day": 4,
+"days": 30,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Ranitidine 150 mg - 2 tablets 3 times daily for three weeks, after food. Review after 2 weeks.",
+"amount": "2 tablet",
+"times_per_day": 3,
+"days": 21,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Pt to take two tablets four times a day after eating, 30 days course. Folic acid 5 mg.",
+"amount": "2 tablet",
+"times_per_day": 4,
+"days": 30,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Take 2 capsules of Calcium 500 TDS on an empty stomach. Continue for 5 days. Finish the full course.",
+"amount": "2 capsule",
+"times_per_day": 3,
+"days": 5,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Calcium 500 - one tablet 3 times daily for 30 days, before food. May cause sleepiness.",
+"amount": "1 tablet",
+"times_per_day": 3,
+"days": 30,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Rabeprazole 20 mg. Take ½ tablet 4 times daily, after food, for 21 days. Store below 25 degrees.",
+"amount": "0.5 tablet",
+"times_per_day": 4,
+"days": 21,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Ranitidine 150 mg - 2 capsules every 24 hours for 60 days, before food. Drink plenty of water.",
+"amount": "2 capsule",
+"times_per_day": 1,
+"days": 60,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Ranitidine 150 mg. Take one capsule thrice daily on an empty stomach.",
+"amount": "1 capsule",
+"times_per_day": 3,
+"days": 30,
+"food": "before",
+"person": true
+},
+{
+"split": "big",
+"note": "Pt to take 3 tablets TDS on an empty stomach, 7 days course. Rabeprazole 20 mg. Shake well before use.",
+"amount": "3 tablet",
+"times_per_day": 3,
+"days": 7,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Ciprofloxacin 250 mg, 1 tablet, twice daily, on an empty stomach x 10 days. Do not drive after taking this.",
+"amount": "1 tablet",
+"times_per_day": 2,
+"days": 10,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Ranitidine 150 mg - one capsule once daily for 6 days, after food. Review after 2 weeks.",
+"amount": "1 capsule",
+"times_per_day": 1,
+"days": 6,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Pt to take 5ml four times a day after food, 60 days course. Iron tonic. Do not drive after taking this.",
+"amount": "5 ml",
+"times_per_day": 4,
+"days": 60,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Glimepiride 1 mg. Take two tablets BD, on an empty stomach, for 14 days. Review after 2 weeks.",
+"amount": "2 tablet",
+"times_per_day": 2,
+"days": 14,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Cough syrup. Once daily take 7.5ml before food. Duration one week.",
+"amount": "7.5 ml",
+"times_per_day": 1,
+"days": 7,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Pt to take half a tablet 3 times daily AC, 30 days course. Doxycycline 100 mg.",
+"amount": "0.5 tablet",
+"times_per_day": 3,
+"days": 30,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Paracetamol syrup 120 mg - 5ml twice daily for 60 days, after meals.",
+"amount": "5 ml",
+"times_per_day": 2,
+"days": 60,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Doxycycline 100 mg, 1 capsule, three times a day, before meals x 30 days. Shake well before use.",
+"amount": "1 capsule",
+"times_per_day": 3,
+"days": 30,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Aceclofenac 100 mg. Every 8 hours take one tablet before food. Duration 30 days.",
+"amount": "1 tablet",
+"times_per_day": 3,
+"days": 30,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Aceclofenac 100 mg. Every 12 hours take two tablets before eating. Duration 3 weeks. Avoid alcohol.",
+"amount": "2 tablet",
+"times_per_day": 2,
+"days": 21,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Take one capsule of Atorvastatin 20 mg thrice daily on an empty stomach. Continue for three days.",
+"amount": "1 capsule",
+"times_per_day": 3,
+"days": 3,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Aceclofenac 100 mg, two tablets, one time a day, after meals x 10 days. May cause sleepiness.",
+"amount": "2 tablet",
+"times_per_day": 1,
+"days": 10,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Azithromycin 500 mg. Take 1 tablet every 8 hours after meals.",
+"amount": "1 tablet",
+"times_per_day": 3,
+"days": 10,
+"food": "after",
+"person": true
+},
+{
+"split": "big",
+"note": "Zinc syrup - 10 ml one time a day for 30 days, before meals.",
+"amount": "10 ml",
+"times_per_day": 1,
+"days": 30,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Atorvastatin 20 mg - 2 tablets twice a day for 3 weeks, AC. Avoid alcohol.",
+"amount": "2 tablet",
+"times_per_day": 2,
+"days": 21,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Paracetamol syrup 120 mg. Twice daily take 5ml after meals. Duration 30 days. Stop if a rash appears.",
+"amount": "5 ml",
+"times_per_day": 2,
+"days": 30,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Cough syrup 15 ml and Vitamin C 15 ml, every 8 hours before eating for 60 days.",
+"amount": "15 ml",
+"times_per_day": 3,
+"days": 60,
+"food": "before",
+"person": true
+},
+{
+"split": "big",
+"note": "Pt to take 1/2 tablet thrice daily AC, 60 days course. Azithromycin 500 mg. Review after 2 weeks.",
+"amount": "0.5 tablet",
+"times_per_day": 3,
+"days": 60,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Take 1 tablet of Atorvastatin 20 mg every 12 hours before eating. Continue for 30 days. Store below 25 degrees.",
+"amount": "1 tablet",
+"times_per_day": 2,
+"days": 30,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Iron tonic. Take 15 ml every 12 hours, PC, for 60 days. Avoid alcohol.",
+"amount": "15 ml",
+"times_per_day": 2,
+"days": 60,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Pt to take 2 tablets every 12 hours after meals, 30 days course. Losartan 50 mg.",
+"amount": "2 tablet",
+"times_per_day": 2,
+"days": 30,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Rabeprazole 20 mg, 1 tablet, thrice daily, PC x 10 days. Finish the full course.",
+"amount": "1 tablet",
+"times_per_day": 3,
+"days": 10,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Pt to take 5 ml once daily AC, 3 weeks course. Iron tonic.",
+"amount": "5 ml",
+"times_per_day": 1,
+"days": 21,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Losartan 50 mg. Take two capsules on an empty stomach for 30 days.",
+"amount": "2 capsule",
+"times_per_day": 3,
+"days": 30,
+"food": "before",
+"person": true
+},
+{
+"split": "big",
+"note": "Ciprofloxacin 250 mg. Take 2 tablets thrice daily for four weeks.",
+"amount": "2 tablet",
+"times_per_day": 3,
+"days": 28,
+"food": "before",
+"person": true
+},
+{
+"split": "big",
+"note": "Cetirizine 10 mg, one tablet, once a day, after eating x 30 days. Shake well before use.",
+"amount": "1 tablet",
+"times_per_day": 1,
+"days": 30,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Losartan 50 mg, 1 tablet, three times a day, before meals x seven days.",
+"amount": "1 tablet",
+"times_per_day": 3,
+"days": 7,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Pt to take two tablets BD PC, five days course. Ciprofloxacin 250 mg.",
+"amount": "2 tablet",
+"times_per_day": 2,
+"days": 5,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Azithromycin 500 mg - one tablet OD for 30 days, after meals.",
+"amount": "1 tablet",
+"times_per_day": 1,
+"days": 30,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Iron tonic: 10ml thrice daily before food for six days. Drink plenty of water.",
+"amount": "10 ml",
+"times_per_day": 3,
+"days": 6,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Ciprofloxacin 250 mg - two tablets twice daily for 5 days, before meals. Do not crush.",
+"amount": "2 tablet",
+"times_per_day": 2,
+"days": 5,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Pt to take half a tablet TDS after food, 3 days course. Cetirizine 10 mg.",
+"amount": "0.5 tablet",
+"times_per_day": 3,
+"days": 3,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Antacid liquid - 10 ml four times a day for 21 days, on an empty stomach. May cause sleepiness.",
+"amount": "10 ml",
+"times_per_day": 4,
+"days": 21,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Antacid liquid - 7.5 ml twice a day for two weeks, after eating. Finish the full course.",
+"amount": "7.5 ml",
+"times_per_day": 2,
+"days": 14,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Glimepiride 1 mg. Take 1-2 tablets OD AC for 10 days.",
+"amount": "1 tablet",
+"times_per_day": 1,
+"days": 10,
+"food": "before",
+"person": true
+},
+{
+"split": "big",
+"note": "Pt to take 5 ml every 6 hours PC, one week course. Zinc syrup. Store below 25 degrees.",
+"amount": "5 ml",
+"times_per_day": 4,
+"days": 7,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Iron tonic. Take 10ml one time a day for six days.",
+"amount": "10 ml",
+"times_per_day": 1,
+"days": 6,
+"food": "before",
+"person": true
+},
+{
+"split": "big",
+"note": "Pt to take one tablet every 24 hours after food, five days course. Calcium 500. Do not drive after taking this.",
+"amount": "1 tablet",
+"times_per_day": 1,
+"days": 5,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Ciprofloxacin 250 mg. Twice a day take 1 capsule before eating. Duration six days.",
+"amount": "1 capsule",
+"times_per_day": 2,
+"days": 6,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Pt to take 2 tablets 3 times daily before meals, 3 weeks course. Doxycycline 100 mg. Review after 2 weeks.",
+"amount": "2 tablet",
+"times_per_day": 3,
+"days": 21,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Calcium 500. 2 times a day take one capsule PC. Duration 2 weeks. Do not drive after taking this.",
+"amount": "1 capsule",
+"times_per_day": 2,
+"days": 14,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Losartan 50 mg: 1 tablet BD PC for 60 days. Review after 2 weeks.",
+"amount": "1 tablet",
+"times_per_day": 2,
+"days": 60,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Zinc syrup. Take 2.5 ml once a week after eating for 30 days.",
+"amount": "2.5 ml",
+"times_per_day": 3,
+"days": 30,
+"food": "after",
+"person": true
+},
+{
+"split": "big",
+"note": "Losartan 50 mg. Take 1 tablet every other day after meals for 21 days.",
+"amount": "1 tablet",
+"times_per_day": 4,
+"days": 21,
+"food": "after",
+"person": true
+},
+{
+"split": "big",
+"note": "Losartan 50 mg. Take two tablets OD, AC, for 10 days. May cause sleepiness.",
+"amount": "2 tablet",
+"times_per_day": 1,
+"days": 10,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Pt to take 1 tablet one time a day before eating, 60 days course. Aceclofenac 100 mg. Do not drive after taking this.",
+"amount": "1 tablet",
+"times_per_day": 1,
+"days": 60,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Paracetamol syrup 120 mg, 5ml, every 6 hours, after eating x seven days.",
+"amount": "5 ml",
+"times_per_day": 4,
+"days": 7,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Rabeprazole 20 mg: one tablet every 6 hours after eating for 60 days.",
+"amount": "1 tablet",
+"times_per_day": 4,
+"days": 60,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Paracetamol syrup 120 mg, 5ml, every 24 hours, AC x 6 days. Stop if a rash appears.",
+"amount": "5 ml",
+"times_per_day": 1,
+"days": 6,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Cetirizine 10 mg. Take one capsule 3 times daily PC for 10 days. Maximum 6 in 24 hours.",
+"amount": "1 capsule",
+"times_per_day": 3,
+"days": 10,
+"food": "after",
+"person": true
+},
+{
+"split": "big",
+"note": "Cetirizine 10 mg. OD take two capsules after meals. Duration 5 days. Shake well before use.",
+"amount": "2 capsule",
+"times_per_day": 1,
+"days": 5,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Cetirizine 10 mg - one capsule twice a day for 1 week, before food. Do not crush.",
+"amount": "1 capsule",
+"times_per_day": 2,
+"days": 7,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Atorvastatin 20 mg. Take 1-2 tablets 2 times a day on an empty stomach for 14 days.",
+"amount": "1 capsule",
+"times_per_day": 2,
+"days": 14,
+"food": "before",
+"person": true
+},
+{
+"split": "big",
+"note": "Paracetamol syrup 120 mg. Thrice daily take 15ml before food. Duration 60 days. Review after 2 weeks.",
+"amount": "15 ml",
+"times_per_day": 3,
+"days": 60,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Azithromycin 500 mg - three tablets one time a day for 30 days, on an empty stomach. Store below 25 degrees.",
+"amount": "3 tablet",
+"times_per_day": 1,
+"days": 30,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Take 5 ml of Cough syrup 3 times daily after meals. Continue for 30 days. Store below 25 degrees.",
+"amount": "5 ml",
+"times_per_day": 3,
+"days": 30,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Pt to take 5ml one time a day AC, 4 weeks course. Zinc syrup. Do not drive after taking this.",
+"amount": "5 ml",
+"times_per_day": 1,
+"days": 28,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Doxycycline 100 mg. Take one capsule every 12 hours after food for 6 days, only if needed.",
+"amount": "1 capsule",
+"times_per_day": 2,
+"days": 6,
+"food": "after",
+"person": true
+},
+{
+"split": "big",
+"note": "Atorvastatin 20 mg - 2 capsules every 8 hours for 60 days, PC.",
+"amount": "2 capsule",
+"times_per_day": 3,
+"days": 60,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Ranitidine 150 mg. Take 2 tablets twice a day, before food, for 30 days. Drink plenty of water.",
+"amount": "2 tablet",
+"times_per_day": 2,
+"days": 30,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Cetirizine 10 mg. Take 2 capsules twice daily, on an empty stomach, for ten days.",
+"amount": "2 capsule",
+"times_per_day": 2,
+"days": 10,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Cetirizine 10 mg. Three times a day take two capsules before eating. Duration 28 days. May cause sleepiness.",
+"amount": "2 capsule",
+"times_per_day": 3,
+"days": 28,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Doxycycline 100 mg, ½ tablet, one time a day, after meals x 1 week. May cause sleepiness.",
+"amount": "0.5 tablet",
+"times_per_day": 1,
+"days": 7,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Take 2 capsules of Folic acid 5 mg twice daily before eating. Continue for three days. Do not drive after taking this.",
+"amount": "2 capsule",
+"times_per_day": 2,
+"days": 3,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Take one tablet of Atorvastatin 20 mg QID before eating. Continue for 14 days.",
+"amount": "1 tablet",
+"times_per_day": 4,
+"days": 14,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Atorvastatin 20 mg, 1 capsule, four times a day, before food x 1 week. Shake well before use.",
+"amount": "1 capsule",
+"times_per_day": 4,
+"days": 7,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Cough syrup. Take 7.5ml once a day, before eating, for 10 days. Do not drive after taking this.",
+"amount": "7.5 ml",
+"times_per_day": 1,
+"days": 10,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Paracetamol syrup 120 mg. Take 5ml BD after eating for five days. Maximum 6 in 24 hours.",
+"amount": "5 ml",
+"times_per_day": 2,
+"days": 5,
+"food": "after",
+"person": true
+},
+{
+"split": "big",
+"note": "Ranitidine 150 mg. Take 1 tablet every 12 hours, AC, for 2 weeks. Stop if a rash appears.",
+"amount": "1 tablet",
+"times_per_day": 2,
+"days": 14,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Paracetamol syrup 120 mg. Once a day take 7.5 ml after eating. Duration six days. Review after 2 weeks.",
+"amount": "7.5 ml",
+"times_per_day": 1,
+"days": 6,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Ranitidine 150 mg: one capsule TDS before food for 30 days. Drink plenty of water.",
+"amount": "1 capsule",
+"times_per_day": 3,
+"days": 30,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Calcium 500. Every 8 hours take one tablet on an empty stomach. Duration 60 days. Review after 2 weeks.",
+"amount": "1 tablet",
+"times_per_day": 3,
+"days": 60,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Take 7.5 ml of Paracetamol syrup 120 mg three times a day after food. Continue for two weeks.",
+"amount": "7.5 ml",
+"times_per_day": 3,
+"days": 14,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Pt to take 5 ml every 12 hours PC, six days course. Paracetamol syrup 120 mg.",
+"amount": "5 ml",
+"times_per_day": 2,
+"days": 6,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Zinc syrup. Take 2.5 ml every 8 hours, before meals, for 4 weeks.",
+"amount": "2.5 ml",
+"times_per_day": 3,
+"days": 28,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Glimepiride 1 mg: 1 capsule OD before food for three days. Stop if a rash appears.",
+"amount": "1 capsule",
+"times_per_day": 1,
+"days": 3,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Paracetamol syrup 120 mg - 2.5ml BD for three days, before food. May cause sleepiness.",
+"amount": "2.5 ml",
+"times_per_day": 2,
+"days": 3,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Pt to take two capsules thrice daily after food, 5 days course. Folic acid 5 mg. Do not drive after taking this.",
+"amount": "2 capsule",
+"times_per_day": 3,
+"days": 5,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Zinc syrup - 7.5 ml TDS for 21 days, after meals. Drink plenty of water.",
+"amount": "7.5 ml",
+"times_per_day": 3,
+"days": 21,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Iron tonic - 15ml every 6 hours for 2 weeks, PC. Do not crush.",
+"amount": "15 ml",
+"times_per_day": 4,
+"days": 14,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Atorvastatin 20 mg. Twice a day take two tablets before eating. Duration 6 days. May cause sleepiness.",
+"amount": "2 tablet",
+"times_per_day": 2,
+"days": 6,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Antacid liquid: 10ml thrice daily after meals for 10 days. Do not drive after taking this.",
+"amount": "10 ml",
+"times_per_day": 3,
+"days": 10,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Pt to take 1 tablet twice a day before meals, ten days course. Atorvastatin 20 mg. May cause sleepiness.",
+"amount": "1 tablet",
+"times_per_day": 2,
+"days": 10,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Take 1/2 tablet of Glimepiride 1 mg 3 times daily AC. Continue for 2 weeks.",
+"amount": "0.5 tablet",
+"times_per_day": 3,
+"days": 14,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Ciprofloxacin 250 mg. Take 2 tablets every other day on an empty stomach for ten days.",
+"amount": "2 tablet",
+"times_per_day": 3,
+"days": 10,
+"food": "before",
+"person": true
+},
+{
+"split": "big",
+"note": "Cetirizine 10 mg. Take two tablets 2 times a day on an empty stomach for ten days, then reduce to half.",
+"amount": "2 tablet",
+"times_per_day": 2,
+"days": 10,
+"food": "before",
+"person": true
+},
+{
+"split": "big",
+"note": "Losartan 50 mg. Take 1/2 tablet once a week before eating for four weeks.",
+"amount": "0.5 tablet",
+"times_per_day": 2,
+"days": 28,
+"food": "before",
+"person": true
+},
+{
+"split": "big",
+"note": "Take 2.5ml of Antacid liquid twice daily before food. Continue for three days. Store below 25 degrees.",
+"amount": "2.5 ml",
+"times_per_day": 2,
+"days": 3,
+"food": "before"
+},
+{
+"split": "big",
+"note": "Aceclofenac 100 mg. Take 2 tablets twice a day, after meals, for four weeks. Avoid alcohol.",
+"amount": "2 tablet",
+"times_per_day": 2,
+"days": 28,
+"food": "after"
+},
+{
+"split": "big",
+"note": "Ciprofloxacin 250 mg. Take 2 tablets every 8 hours, after eating, for 14 days.",
+"amount": "2 tablet",
+"times_per_day": 3,
+"days": 14,
+"food": "after"
+}
+]

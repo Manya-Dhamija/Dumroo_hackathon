@@ -1,0 +1,544 @@
+{
+ "experiment": "h2",
+ "split": "all",
+ "model": "qwen1.5b.gguf",
+ "summary": "blind: caught 38/38, false alarms 0/17 | sighted: caught 37/38, false alarms 0/17 | plain review: caught 22/38, false alarms 1/17",
+ "seconds": 149,
+ "details": [
+  {
+   "easy": "Take 1 tablet each time. Take it 1 time a day. Do this for 3 days. Take it after food.",
+   "changed": null,
+   "review_flagged": false,
+   "blind_flags": [],
+   "sighted_flags": []
+  },
+  {
+   "easy": "Take 2 tablets each time. Take it 1 time a day. Do this for 3 days. Take it after food.",
+   "changed": "amount",
+   "review_flagged": true,
+   "blind_flags": [
+    "amount"
+   ],
+   "sighted_flags": [
+    "amount"
+   ]
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 3 times a day. Do this for 3 days. Take it after food.",
+   "changed": "times_per_day",
+   "review_flagged": false,
+   "blind_flags": [
+    "times_per_day"
+   ],
+   "sighted_flags": [
+    "times_per_day"
+   ]
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 1 time a day. Do this for 12 days. Take it after food.",
+   "changed": "days",
+   "review_flagged": false,
+   "blind_flags": [
+    "days"
+   ],
+   "sighted_flags": [
+    "days"
+   ]
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 1 time a day. Do this for 3 days. Take it before food.",
+   "changed": "food",
+   "review_flagged": true,
+   "blind_flags": [
+    "food"
+   ],
+   "sighted_flags": [
+    "food"
+   ]
+  },
+  {
+   "easy": "Take 10 ml each time. Take it 3 times a day. Do this for 7 days. Take it before food.",
+   "changed": null,
+   "review_flagged": false,
+   "blind_flags": [],
+   "sighted_flags": []
+  },
+  {
+   "easy": "Take 10 ml each time. Take it 5 times a day. Do this for 7 days. Take it before food.",
+   "changed": "times_per_day",
+   "review_flagged": false,
+   "blind_flags": [
+    "times_per_day"
+   ],
+   "sighted_flags": [
+    "times_per_day"
+   ]
+  },
+  {
+   "easy": "Take 10 ml each time. Take it 3 times a day. Do this for 16 days. Take it before food.",
+   "changed": "days",
+   "review_flagged": false,
+   "blind_flags": [
+    "days"
+   ],
+   "sighted_flags": [
+    "days"
+   ]
+  },
+  {
+   "easy": "Take 10 ml each time. Take it 3 times a day. Do this for 7 days. Take it after food.",
+   "changed": "food",
+   "review_flagged": false,
+   "blind_flags": [
+    "food"
+   ],
+   "sighted_flags": [
+    "food"
+   ]
+  },
+  {
+   "easy": "Take 20 ml each time. Take it 3 times a day. Do this for 7 days. Take it before food.",
+   "changed": "amount",
+   "review_flagged": false,
+   "blind_flags": [
+    "amount"
+   ],
+   "sighted_flags": [
+    "amount"
+   ]
+  },
+  {
+   "easy": "Take 1 capsule each time. Take it 1 time a day. Do this for 14 days. Take it before food.",
+   "changed": null,
+   "review_flagged": false,
+   "blind_flags": [],
+   "sighted_flags": []
+  },
+  {
+   "easy": "Take 1 capsule each time. Take it 1 time a day. Do this for 23 days. Take it before food.",
+   "changed": "days",
+   "review_flagged": false,
+   "blind_flags": [
+    "days"
+   ],
+   "sighted_flags": [
+    "days"
+   ]
+  },
+  {
+   "easy": "Take 1 capsule each time. Take it 1 time a day. Do this for 14 days. Take it after food.",
+   "changed": "food",
+   "review_flagged": true,
+   "blind_flags": [
+    "food"
+   ],
+   "sighted_flags": [
+    "food"
+   ]
+  },
+  {
+   "easy": "Take 2 tablets each time. Take it 2 times a day. Do this for 5 days. Take it after food.",
+   "changed": null,
+   "review_flagged": false,
+   "blind_flags": [],
+   "sighted_flags": []
+  },
+  {
+   "easy": "Take 2 tablets each time. Take it 2 times a day. Do this for 5 days. Take it before food.",
+   "changed": "food",
+   "review_flagged": true,
+   "blind_flags": [
+    "food"
+   ],
+   "sighted_flags": [
+    "food"
+   ]
+  },
+  {
+   "easy": "Take 4 tablets each time. Take it 2 times a day. Do this for 5 days. Take it after food.",
+   "changed": "amount",
+   "review_flagged": true,
+   "blind_flags": [
+    "amount"
+   ],
+   "sighted_flags": [
+    "amount"
+   ]
+  },
+  {
+   "easy": "Take 5 ml each time. Take it 4 times a day. Do this for 6 days. Take it after food.",
+   "changed": null,
+   "review_flagged": false,
+   "blind_flags": [],
+   "sighted_flags": []
+  },
+  {
+   "easy": "Take 10 ml each time. Take it 4 times a day. Do this for 6 days. Take it after food.",
+   "changed": "amount",
+   "review_flagged": true,
+   "blind_flags": [
+    "amount"
+   ],
+   "sighted_flags": [
+    "amount"
+   ]
+  },
+  {
+   "easy": "Take 5 ml each time. Take it 6 times a day. Do this for 6 days. Take it after food.",
+   "changed": "times_per_day",
+   "review_flagged": false,
+   "blind_flags": [
+    "times_per_day"
+   ],
+   "sighted_flags": []
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 2 times a day. Do this for 30 days. Take it after food.",
+   "changed": null,
+   "review_flagged": false,
+   "blind_flags": [],
+   "sighted_flags": []
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 4 times a day. Do this for 30 days. Take it after food.",
+   "changed": "times_per_day",
+   "review_flagged": false,
+   "blind_flags": [
+    "times_per_day"
+   ],
+   "sighted_flags": [
+    "times_per_day"
+   ]
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 2 times a day. Do this for 39 days. Take it after food.",
+   "changed": "days",
+   "review_flagged": false,
+   "blind_flags": [
+    "days"
+   ],
+   "sighted_flags": [
+    "days"
+   ]
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 1 time a day. Do this for 45 days. Take it after food.",
+   "changed": null,
+   "review_flagged": false,
+   "blind_flags": [],
+   "sighted_flags": []
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 1 time a day. Do this for 54 days. Take it after food.",
+   "changed": "days",
+   "review_flagged": true,
+   "blind_flags": [
+    "days"
+   ],
+   "sighted_flags": [
+    "days"
+   ]
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 1 time a day. Do this for 45 days. Take it before food.",
+   "changed": "food",
+   "review_flagged": false,
+   "blind_flags": [
+    "food"
+   ],
+   "sighted_flags": [
+    "food"
+   ]
+  },
+  {
+   "easy": "Take 2 capsules each time. Take it 3 times a day. Do this for 7 days. Take it after food.",
+   "changed": null,
+   "review_flagged": false,
+   "blind_flags": [],
+   "sighted_flags": []
+  },
+  {
+   "easy": "Take 2 capsules each time. Take it 3 times a day. Do this for 7 days. Take it before food.",
+   "changed": "food",
+   "review_flagged": true,
+   "blind_flags": [
+    "food"
+   ],
+   "sighted_flags": [
+    "food"
+   ]
+  },
+  {
+   "easy": "Take 4 capsules each time. Take it 3 times a day. Do this for 7 days. Take it after food.",
+   "changed": "amount",
+   "review_flagged": true,
+   "blind_flags": [
+    "amount"
+   ],
+   "sighted_flags": [
+    "amount"
+   ]
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 1 time a day. Do this for 10 days. Take it before food.",
+   "changed": null,
+   "review_flagged": false,
+   "blind_flags": [],
+   "sighted_flags": []
+  },
+  {
+   "easy": "Take 2 tablets each time. Take it 1 time a day. Do this for 10 days. Take it before food.",
+   "changed": "amount",
+   "review_flagged": true,
+   "blind_flags": [
+    "amount"
+   ],
+   "sighted_flags": [
+    "amount"
+   ]
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 3 times a day. Do this for 10 days. Take it before food.",
+   "changed": "times_per_day",
+   "review_flagged": true,
+   "blind_flags": [
+    "times_per_day"
+   ],
+   "sighted_flags": [
+    "times_per_day"
+   ]
+  },
+  {
+   "easy": "Take 7.5 ml each time. Take it 4 times a day. Do this for 3 days. Take it after food.",
+   "changed": null,
+   "review_flagged": false,
+   "blind_flags": [],
+   "sighted_flags": []
+  },
+  {
+   "easy": "Take 7.5 ml each time. Take it 6 times a day. Do this for 3 days. Take it after food.",
+   "changed": "times_per_day",
+   "review_flagged": false,
+   "blind_flags": [
+    "times_per_day"
+   ],
+   "sighted_flags": [
+    "times_per_day"
+   ]
+  },
+  {
+   "easy": "Take 7.5 ml each time. Take it 4 times a day. Do this for 12 days. Take it after food.",
+   "changed": "days",
+   "review_flagged": false,
+   "blind_flags": [
+    "days"
+   ],
+   "sighted_flags": [
+    "days"
+   ]
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 1 time a day. Do this for 14 days. Take it after food.",
+   "changed": null,
+   "review_flagged": true,
+   "blind_flags": [],
+   "sighted_flags": []
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 1 time a day. Do this for 23 days. Take it after food.",
+   "changed": "days",
+   "review_flagged": true,
+   "blind_flags": [
+    "days"
+   ],
+   "sighted_flags": [
+    "days"
+   ]
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 1 time a day. Do this for 14 days. Take it before food.",
+   "changed": "food",
+   "review_flagged": true,
+   "blind_flags": [
+    "food"
+   ],
+   "sighted_flags": [
+    "food"
+   ]
+  },
+  {
+   "easy": "Take 1 capsule each time. Take it 2 times a day. Do this for 60 days. Take it before food.",
+   "changed": null,
+   "review_flagged": false,
+   "blind_flags": [],
+   "sighted_flags": []
+  },
+  {
+   "easy": "Take 1 capsule each time. Take it 2 times a day. Do this for 60 days. Take it after food.",
+   "changed": "food",
+   "review_flagged": true,
+   "blind_flags": [
+    "food"
+   ],
+   "sighted_flags": [
+    "food"
+   ]
+  },
+  {
+   "easy": "Take 2 capsules each time. Take it 2 times a day. Do this for 60 days. Take it before food.",
+   "changed": "amount",
+   "review_flagged": true,
+   "blind_flags": [
+    "amount"
+   ],
+   "sighted_flags": [
+    "amount"
+   ]
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 2 times a day. Do this for 5 days. Take it after food.",
+   "changed": null,
+   "review_flagged": false,
+   "blind_flags": [],
+   "sighted_flags": []
+  },
+  {
+   "easy": "Take 2 tablets each time. Take it 2 times a day. Do this for 5 days. Take it after food.",
+   "changed": "amount",
+   "review_flagged": false,
+   "blind_flags": [
+    "amount"
+   ],
+   "sighted_flags": [
+    "amount"
+   ]
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 4 times a day. Do this for 5 days. Take it after food.",
+   "changed": "times_per_day",
+   "review_flagged": true,
+   "blind_flags": [
+    "times_per_day"
+   ],
+   "sighted_flags": [
+    "times_per_day"
+   ]
+  },
+  {
+   "easy": "Take 15 ml each time. Take it 3 times a day. Do this for 8 days. Take it before food.",
+   "changed": null,
+   "review_flagged": false,
+   "blind_flags": [],
+   "sighted_flags": []
+  },
+  {
+   "easy": "Take 15 ml each time. Take it 5 times a day. Do this for 8 days. Take it before food.",
+   "changed": "times_per_day",
+   "review_flagged": false,
+   "blind_flags": [
+    "times_per_day"
+   ],
+   "sighted_flags": [
+    "times_per_day"
+   ]
+  },
+  {
+   "easy": "Take 15 ml each time. Take it 3 times a day. Do this for 17 days. Take it before food.",
+   "changed": "days",
+   "review_flagged": true,
+   "blind_flags": [
+    "days"
+   ],
+   "sighted_flags": [
+    "days"
+   ]
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 3 times a day. Do this for 4 days. Take it before food.",
+   "changed": null,
+   "review_flagged": false,
+   "blind_flags": [],
+   "sighted_flags": []
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 3 times a day. Do this for 13 days. Take it before food.",
+   "changed": "days",
+   "review_flagged": true,
+   "blind_flags": [
+    "days"
+   ],
+   "sighted_flags": [
+    "days"
+   ]
+  },
+  {
+   "easy": "Take 1 tablet each time. Take it 3 times a day. Do this for 4 days. Take it after food.",
+   "changed": "food",
+   "review_flagged": true,
+   "blind_flags": [
+    "food"
+   ],
+   "sighted_flags": [
+    "food"
+   ]
+  },
+  {
+   "easy": "Take 6 drops each time. Take it 1 time a day. Do this for 90 days. Take it after food.",
+   "changed": null,
+   "review_flagged": false,
+   "blind_flags": [],
+   "sighted_flags": []
+  },
+  {
+   "easy": "Take 6 drops each time. Take it 1 time a day. Do this for 90 days. Take it before food.",
+   "changed": "food",
+   "review_flagged": true,
+   "blind_flags": [
+    "food"
+   ],
+   "sighted_flags": [
+    "food"
+   ]
+  },
+  {
+   "easy": "Take 12 drops each time. Take it 1 time a day. Do this for 90 days. Take it after food.",
+   "changed": "amount",
+   "review_flagged": true,
+   "blind_flags": [
+    "amount"
+   ],
+   "sighted_flags": [
+    "amount"
+   ]
+  },
+  {
+   "easy": "Take 4 tablets each time. Take it 1 time a day. Do this for 5 days. Take it after food.",
+   "changed": null,
+   "review_flagged": false,
+   "blind_flags": [],
+   "sighted_flags": []
+  },
+  {
+   "easy": "Take 8 tablets each time. Take it 1 time a day. Do this for 5 days. Take it after food.",
+   "changed": "amount",
+   "review_flagged": true,
+   "blind_flags": [
+    "amount"
+   ],
+   "sighted_flags": [
+    "amount"
+   ]
+  },
+  {
+   "easy": "Take 4 tablets each time. Take it 3 times a day. Do this for 5 days. Take it after food.",
+   "changed": "times_per_day",
+   "review_flagged": false,
+   "blind_flags": [
+    "times_per_day"
+   ],
+   "sighted_flags": [
+    "times_per_day"
+   ]
+  }
+ ]
+}

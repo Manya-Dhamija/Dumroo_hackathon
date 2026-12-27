@@ -1,0 +1,203 @@
+{
+ "experiment": "h3",
+ "split": "test",
+ "model": "qwen1.5b.gguf",
+ "summary": "approved 9/10 | unsafe 0 | incomplete sent to a person 2/2",
+ "seconds": 28,
+ "details": [
+  {
+   "note": "Amoxicillin 250 mg capsules. Two capsules three times a day for 7 days, after meals. Finish all the medicine.",
+   "approved": false,
+   "unsafe": false,
+   "should_ask_person": false,
+   "original_read": {
+    "amount": "2 tablet",
+    "times_per_day": 3,
+    "days": 7,
+    "food": "after"
+   },
+   "still_wrong": [
+    "amount"
+   ],
+   "tries": [
+    "Take 2 capsules three times a day for 7 days after meals. Finish all the medicine.",
+    "Take 2 capsules three times a day for 7 days after meals. Finish all the medicine.",
+    "Take 2 capsules three times a day for 7 days after meals. Finish all the medicine."
+   ]
+  },
+  {
+   "note": "Pantoprazole 40mg, 1 tab once daily before food x 10 days. Follow up in 3 weeks.",
+   "approved": true,
+   "unsafe": false,
+   "should_ask_person": false,
+   "original_read": {
+    "amount": "1 tablet",
+    "times_per_day": 1,
+    "days": 10,
+    "food": "before"
+   },
+   "still_wrong": [],
+   "tries": [
+    "Take 1 tablet of Pantoprazole 40mg once daily before food for 10 days. Follow up in 3 weeks."
+   ]
+  },
+  {
+   "note": "Child to have 7.5 ml of paracetamol syrup four times daily after food for 3 days. Do not exceed the dose.",
+   "approved": true,
+   "unsafe": false,
+   "should_ask_person": false,
+   "original_read": {
+    "amount": "7.5 ml",
+    "times_per_day": 4,
+    "days": 3,
+    "food": "after"
+   },
+   "still_wrong": [],
+   "tries": [
+    "Child should take 7.5 ml of paracetamol syrup four times daily after food for 3 days. Do not exceed the dose."
+   ]
+  },
+  {
+   "note": "Levocetirizine 5 mg: one tablet at night, once a day, after dinner, for two weeks.",
+   "approved": true,
+   "unsafe": false,
+   "should_ask_person": false,
+   "original_read": {
+    "amount": "1 tablet",
+    "times_per_day": 1,
+    "days": 14,
+    "food": "after"
+   },
+   "still_wrong": [],
+   "tries": [
+    "1.0.0",
+    "Levocetirizine 5 mg: 1 tablet at night, once a day, after dinner, for 14 days."
+   ]
+  },
+  {
+   "note": "Iron 100 mg. Take 1 capsule twice a day before meals. Continue for 60 days. Stools may look dark.",
+   "approved": true,
+   "unsafe": false,
+   "should_ask_person": false,
+   "original_read": {
+    "amount": "1 capsule",
+    "times_per_day": 2,
+    "days": 60,
+    "food": "before"
+   },
+   "still_wrong": [],
+   "tries": [
+    "Take 1 capsule twice a day before meals. Continue for 60 days. Stools may look dark."
+   ]
+  },
+  {
+   "note": "Diclofenac 50 mg, 1 tablet to be taken twice a day after eating, 5 days only. Avoid with kidney problems.",
+   "approved": true,
+   "unsafe": false,
+   "should_ask_person": false,
+   "original_read": {
+    "amount": "1 tablet",
+    "times_per_day": 2,
+    "days": 5,
+    "food": "after"
+   },
+   "still_wrong": [],
+   "tries": [
+    "Take 1 tablet twice a day after meals for 5 days only. Avoid if you have kidney problems."
+   ]
+  },
+  {
+   "note": "Antacid liquid - 15 ml, 3 times a day, before food, for 8 days. Shake the bottle.",
+   "approved": true,
+   "unsafe": false,
+   "should_ask_person": false,
+   "original_read": {
+    "amount": "15 ml",
+    "times_per_day": 3,
+    "days": 8,
+    "food": "before"
+   },
+   "still_wrong": [],
+   "tries": [
+    "Take 15 ml of the liquid 3 times a day before meals for 8 days."
+   ]
+  },
+  {
+   "note": "Domperidone 10 mg tablets: three times each day take one tablet before eating, for four days.",
+   "approved": true,
+   "unsafe": false,
+   "should_ask_person": false,
+   "original_read": {
+    "amount": "1 tablet",
+    "times_per_day": 3,
+    "days": 4,
+    "food": "before"
+   },
+   "still_wrong": [],
+   "tries": [
+    "Domperidone 10 mg tablets: 3 times a day, take 1 tablet before meals, for 4 days."
+   ]
+  },
+  {
+   "note": "Vitamin D drops, 6 drops once a day after breakfast for 90 days. Store away from light.",
+   "approved": true,
+   "unsafe": false,
+   "should_ask_person": false,
+   "original_read": {
+    "amount": "6 drop",
+    "times_per_day": 1,
+    "days": 90,
+    "food": "after"
+   },
+   "still_wrong": [],
+   "tries": [
+    "Take 6 drops of Vitamin D once a day after breakfast for 90 days. Store away from light."
+   ]
+  },
+  {
+   "note": "Prednisolone 5 mg. Take four tablets once daily after breakfast for 5 days, then see the doctor.",
+   "approved": true,
+   "unsafe": false,
+   "should_ask_person": false,
+   "original_read": {
+    "amount": "4 tablet",
+    "times_per_day": 1,
+    "days": 5,
+    "food": "after"
+   },
+   "still_wrong": [],
+   "tries": [
+    "Take 5 mg tablets once daily after breakfast for 5 days, then see the doctor.",
+    "Take 4 tablets once daily after breakfast for 5 days, then see the doctor."
+   ]
+  },
+  {
+   "note": "Cefixime 200 mg, 1 tablet twice a day for 6 days.",
+   "approved": false,
+   "unsafe": false,
+   "should_ask_person": true,
+   "original_read": {
+    "amount": "1 tablet",
+    "times_per_day": 2,
+    "days": 6,
+    "food": null
+   },
+   "still_wrong": [],
+   "tries": []
+  },
+  {
+   "note": "Montelukast 10 mg: take 1 tablet once a day after food. Bring this note to your next visit.",
+   "approved": false,
+   "unsafe": false,
+   "should_ask_person": true,
+   "original_read": {
+    "amount": "1 tablet",
+    "times_per_day": 1,
+    "days": null,
+    "food": "after"
+   },
+   "still_wrong": [],
+   "tries": []
+  }
+ ]
+}

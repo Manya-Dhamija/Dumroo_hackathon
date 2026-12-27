@@ -1,0 +1,22 @@
+[
+{"split":"dev","note":"Pt to commence azithromycin 500mg OD, one tablet daily x 3 days, to be administered post meals. Complete the course.","amount":"1 tablet","times_per_day":1,"days":3,"food":"after"},
+{"split":"dev","note":"For the cough: syrup 10 ml thrice a day, continue for one week, preferably before eating.","amount":"10 ml","times_per_day":3,"days":7,"food":"before"},
+{"split":"dev","note":"Omeprazole capsule on empty stomach before breakfast, one capsule once a day, 2 weeks. Avoid spicy food.","amount":"1 capsule","times_per_day":1,"days":14,"food":"before"},
+{"split":"dev","note":"Ibuprofen 400 mg. Two tablets twice daily after food for 5 days. Stop if stomach pain occurs. Review after 10 days.","amount":"2 tablet","times_per_day":2,"days":5,"food":"after"},
+{"split":"dev","note":"Give the child 5 ml of the pink syrup four times a day for six days, after meals. Shake well. Keep in fridge.","amount":"5 ml","times_per_day":4,"days":6,"food":"after"},
+{"split":"dev","note":"Metformin 500: 1 tab two times per day with a glass of water after food, 30 days supply given.","amount":"1 tablet","times_per_day":2,"days":30,"food":"after"},
+{"split":"dev","note":"Paracetamol 650 mg, 1 tablet 3 times a day after food.","amount":"1 tablet","times_per_day":3,"days":null,"food":"after"},
+{"split":"dev","note":"Vitamin B12, 1 tablet once every day after dinner, duration 45 days, next visit in 2 months.","amount":"1 tablet","times_per_day":1,"days":45,"food":"after"},
+{"split":"test","note":"Amoxicillin 250 mg capsules. Two capsules three times a day for 7 days, after meals. Finish all the medicine.","amount":"2 capsule","times_per_day":3,"days":7,"food":"after"},
+{"split":"test","note":"Pantoprazole 40mg, 1 tab once daily before food x 10 days. Follow up in 3 weeks.","amount":"1 tablet","times_per_day":1,"days":10,"food":"before"},
+{"split":"test","note":"Child to have 7.5 ml of paracetamol syrup four times daily after food for 3 days. Do not exceed the dose.","amount":"7.5 ml","times_per_day":4,"days":3,"food":"after"},
+{"split":"test","note":"Levocetirizine 5 mg: one tablet at night, once a day, after dinner, for two weeks.","amount":"1 tablet","times_per_day":1,"days":14,"food":"after"},
+{"split":"test","note":"Iron 100 mg. Take 1 capsule twice a day before meals. Continue for 60 days. Stools may look dark.","amount":"1 capsule","times_per_day":2,"days":60,"food":"before"},
+{"split":"test","note":"Diclofenac 50 mg, 1 tablet to be taken twice a day after eating, 5 days only. Avoid with kidney problems.","amount":"1 tablet","times_per_day":2,"days":5,"food":"after"},
+{"split":"test","note":"Antacid liquid - 15 ml, 3 times a day, before food, for 8 days. Shake the bottle.","amount":"15 ml","times_per_day":3,"days":8,"food":"before"},
+{"split":"test","note":"Domperidone 10 mg tablets: three times each day take one tablet before eating, for four days.","amount":"1 tablet","times_per_day":3,"days":4,"food":"before"},
+{"split":"test","note":"Vitamin D drops, 6 drops once a day after breakfast for 90 days. Store away from light.","amount":"6 drop","times_per_day":1,"days":90,"food":"after"},
+{"split":"test","note":"Prednisolone 5 mg. Take four tablets once daily after breakfast for 5 days, then see the doctor.","amount":"4 tablet","times_per_day":1,"days":5,"food":"after"},
+{"split":"test","note":"Cefixime 200 mg, 1 tablet twice a day for 6 days.","amount":"1 tablet","times_per_day":2,"days":6,"food":null},
+{"split":"test","note":"Montelukast 10 mg: take 1 tablet once a day after food. Bring this note to your next visit.","amount":"1 tablet","times_per_day":1,"days":null,"food":"after"}
+]

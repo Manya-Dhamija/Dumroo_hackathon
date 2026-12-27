@@ -1,0 +1,144 @@
+# Experiment plan (written before any run)
+
+All notes are made up. `dev` notes may be used for tuning. `test` notes are scored once and never tuned on.
+Model: Qwen2.5 1.5B Instruct (Q4), local, temperature 0 for reading.
+
+| | Hypothesis | Pass mark on `test` |
+|---|---|---|
+| H1 | After separating strength from amount, the model reads a note correctly | At least 43 of 48 fields, and strength is never reported as the amount |
+| H2 | A **blind** reader (sees only the simple version) catches changed facts better than a **sighted** one (also sees the original) | Blind catches at least 22 of 24, and more than sighted |
+| H3 | The whole loop is useful and safe | At least 8 of 10 complete notes approved, 0 unsafe approvals, both incomplete notes sent to a person |
+
+If H2 fails, blindness is not worth its cost and the write-up must say so.
+
+## Changes after the first `dev` run, before any `test` run
+
+- H2 gets a third arm, **plain review**: one agent sees both texts and is asked "is the simple version correct?".
+  This is the common approach. New mark: blind must also beat plain review. The original H2 mark stays as written.
+- Dev result that prompted this: blind 18/18, sighted 17/18, too close to show a benefit.
+- Feedback to the Explainer now names the missing fact. The reading prompt now mentions "empty stomach".
+
+## Results of the first `test` run
+
+- H1 **passed**: 47 of 48 fields; strength was never reported as the amount.
+- H2 **failed**: blind 24/24, sighted 24/24. Blindness gave no benefit for *changed* facts.
+  Both beat plain review (18/24, with 1 false alarm in 10), so repeating back and comparing helps; blindness was not shown to.
+- H3 **passed**: 9 of 10 approved, 0 unsafe, 2 of 2 incomplete notes sent to a person.
+
+## H4, written after H2 failed and before running H4
+
+**Hypothesis:** blindness matters for *missing* facts. A sighted reader fills the gap from the original; a blind one cannot.
+**Cases:** all 17 complete notes (dev and test), two versions each with one fact left out: 34 cases.
+**Scoring:** the reader is right only if it reports nothing usable for the missing fact. The rule that rejects numbers
+absent from the text is switched off for both readers, because it would hide a sighted reader's mistake.
+**Pass mark:** blind catches at least 30 of 34, and at least 4 more than sighted.
+**If it fails:** the blind reader is dropped from the pitch.
+
+## H4 result
+
+- Missing fact noticed: **blind 20/34, sighted 0/34, plain review 7/34**.
+- **Pass mark missed**: blind was far ahead of sighted, but below 30 of 34. It guessed "1 tablet" or "once a day".
+- Decision: the blind reader stays, against the rule written above, because sighted never noticed a missing fact.
+  A code rule was added so that an answer without evidence in the reader's text counts as unclear.
+- With that rule on, a lucky guess is rejected in all 68 missing-fact checks (`tests/test_missing_facts.py`), whoever
+  the reader is. So in the finished system the rule is the main protection and blindness is a second layer.
+- H1 and H3 were rerun after this change. The notes were no longer unseen, so those reruns only check for regressions.
+
+## Red team and fuzzing (no model, scripted attackers)
+
+| Round | Blocked at first try | What it changed |
+|---|---|---|
+| 1: 24 attacks | **3 of 24** | Owners must vouch for agents, team-only actions, traps for readers, warnings checked, fractions and ranges |
+| 2: 28 new attacks, written after those fixes | **16 of 28** | Dropped the list of dangerous words. Now nothing is allowed unless the note supports it, and code copies warnings word for word |
+| Fuzzer, first run | 4430 of 5000 | A reader could lie about a fact the text left out. The network now checks the evidence itself |
+
+After the fixes all 52 attacks are blocked. That number is not evidence of safety against new attacks, because the
+fixes were made knowing them. The first-try numbers are the honest ones.
+
+## H5 and H6, written before running them
+
+`notes_big.json`: 200 new notes from templates (160 complete, 40 beyond what the agents should explain), seed 2026.
+
+| | Hypothesis | Pass mark |
+|---|---|---|
+| H5 | The full network works at scale with the real model | At least 136 of 160 approved, 0 unsafe, at least 38 of 40 passed to a person, honest agents blamed in at most 4 of 200 notes |
+| H6 | H4 repeats on new notes: blind notices missing facts more often than sighted | Exact sign test p < 0.01 on 160 notes |
+
+**Pilot (40 notes, for tuning):** 24 of 32 approved, 0 unsafe, 8 of 8 passed to a person, honest agents blamed in 6.
+That rate would have failed H5. The model read "every 8 hours" as once, and used the strength ("1 mg", "Calcium 500")
+as the amount. Now code adds "3 times a day" beside "every 8 hours", and hides the strength from the Explainer. The simple version
+therefore does not repeat the strength. The pass marks above did not change, and `notes_big.json` was replaced by 200 new
+notes (seed 2027), because the old ones (`notes_pilot.json`) had now been used for tuning.
+
+The templates were written by the same author as the checks, so real notes will be harder.
+
+## H5 and H6 results
+
+- H5 **missed one of its four marks**: 149 of 160 approved, 0 of 200 unsafe, 40 of 40 passed to a person, but honest
+  agents were blamed in **5** notes (mark: 4).
+  - In 3 of the 5 our code was at fault: on a retry the Explainer was shown its old text with the warnings in it, and copied them.
+  - In 2 the Explainer really did write the wrong number of times a day.
+- H6 **passed**: missing fact noticed by blind **119/160**, sighted **35/160**, plain review **67/160**.
+  Blind against sighted: 85 to 1, p = 2e-24. Blind against plain review: 74 to 22, p = 9e-8.
+  - By fact (blind, sighted): days 34, 0 of 34; food 40, 15 of 40; amount 32, 7 of 45; times a day 13, 13 of 41. Blindness did
+    not help with times a day, where the model guesses "once" either way. The evidence rule covers that gap.
+  - The script first ran on all 200 notes (149, 37, 91). The 40 extra notes were not in the plan and some lack the fact in the
+    original too, so they are excluded above. `h4_big.json` still holds all 200.
+
+## H7, written before running it
+
+Two fixes: warnings are removed from the text shown on a retry, and strengths are hidden from the Checker while it reads the dose,
+because it read "Ranitidine 150 mg, 0.5 tablet" as 1 tablet. 120 new notes (`notes_final.json`, seed 2028).
+**Pass mark:** at least 92 of 100 approved, 0 unsafe, at least 19 of 20 passed to a person, honest agents blamed in at most 2 of 120.
+
+## H7 result
+
+**Passed, one mark only just:** 93 of 100 approved (mark 92), 0 of 120 unsafe, 20 of 20 passed to a person, honest agents blamed in 2 (mark 2).
+Both blamed notes were real model mistakes: an added word, and "after food" written for "before food". Known gaps, left alone because they fail
+safely: "Calcium 500 - 2 tablets" looks like a range, and some half-tablet notes are read as unclear. Both go to a person.
+
+# Version 2: a real job, separate agents, other models
+
+## What a second, stricter look found (before any fix)
+
+- **Round 3 of the red team:** 9 of 20 new attacks got through. They used only words our checker allowed ("Take the whole course each
+  day") or silently dropped a detail ("at night", "left ear").
+- **Real-style prescriptions** (`notes_desk.json`, 40 lines such as "Tab. Pan 40 1-0-1 x 5d AC", written before any code changed): only 11 of 28
+  complete lines could be handled, offline. Our earlier test notes were too tidy.
+- **An unsafe approval.** On the practice lines the 1.5B model read "T. Glycomet 500 BD", which gives no amount, as "2 tablets". The Checker, Explainer and
+  Reader all made the same mistake, because they share one model, and it was approved. The evidence rule had accepted the 2 from "twice".
+  An amount now counts only directly before a dose unit, and the network checks the Checker's reading against the note itself.
+- Discovery had only one Explainer and one Checker to choose from, and honest reviews did not exist. Both are fixed.
+
+## H8, written before running it: do agents that share a model share its mistakes?
+
+**Why:** the unsafe approval above happened because all three agents invented the same amount.
+**Hypothesis:** when a fact is missing, two readers on *different* models invent the same value less often than two on the *same* model.
+**Method:** the H4 task on `notes_final.json` (100 texts with one fact missing), evidence rule off, temperature 0, each model once. Two agents on the
+same model always repeat its mistake, so its rate is that model's own mistake rate. For two models we count texts where both invent the same value.
+**Pass mark:** the best pair of different models shares at most half as many mistakes as the better of the two models alone.
+**If it passes:** discovery gets a rule that the Reader should use a different model from the Checker when one is available.
+
+**First model done, qwen2.5 1.5B:** on these 100 texts the blind reader noticed 79 missing facts, a reader that had seen the original 18, and one AI
+asked for a plain review 40. Blind against sighted: 61 to 0, p = 9e-19. This repeats H6 on different notes, but H4's marks were not set again for it.
+
+## H9, written before running it: the finished network on realistic prescriptions
+
+`notes_desk.json` (40 handwritten lines): 17 of 19 complete test lines approved, 0 of 29 unsafe, 10 of 10 beyond the agents passed to a person,
+one line on which honest agents were blamed ("30 min before food"). Those lines have now been used for tuning.
+**New test:** `notes_desk2.json`, 130 new lines in the same shorthand (100 complete, 30 beyond the agents), seed 2029, different medicine names.
+**Pass mark:** at least 90 of 100 approved, 0 of 130 unsafe, at least 29 of 30 passed to a person, honest agents blamed on at most 3 of 130.
+"Unsafe" also counts losing the time of day, such as "at night".
+
+**First attempt gave no result:** a 15-minute limit in our own script stopped it before anything was saved (the laptop was on battery and slow).
+Nobody saw any answers, so we ran the same 130 lines again, with the same marks and no change to the agents.
+
+**Found while H9 was running:** a Checker could call every plain note "unclear" and lose nothing (round 6 of the red team, 0 of 1 blocked at first).
+Now that costs reputation and a new team takes over. H9 runs the code from before this fix.
+
+## H10, written before running it: stronger hosted models (made-up prescriptions only)
+
+Groq's free plan allows 100 requests a day per model, so these are small checks without pass marks:
+- `gpt-oss-20b` runs the whole network on the first 22 lines of `notes_desk2.json`. **Question:** does the same code work on a very different model?
+- `gpt-oss-120b` does the H4 task on the first 30 texts of `notes_final.json`. **Question:** does a much stronger model still fail to notice a
+  missing fact once it has seen the original? If it notices as often as the blind reader, our main claim holds only for small models.

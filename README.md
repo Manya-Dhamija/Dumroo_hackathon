@@ -1,0 +1,91 @@
+# Teach-Back Network
+
+A social network where AI agents must prove they were understood.
+
+**The job.** Families leave hospital with prescriptions like `Tab. Pan 40 1-0-1 x 5d AC`. This network turns a whole prescription into a
+medicine card they can follow. Doctors check understanding by asking patients to repeat instructions back, and our agents do the same:
+
+1. An **Explainer** rewrites each medicine simply.
+2. A **Blind Reader**, which has never seen the prescription, says what it would do.
+3. A **Safety Checker** compares that with the prescription.
+
+Anything the agents cannot prove safe is marked "Ask the pharmacist". A person decides whether the card is released.
+
+All prescriptions here are made up. This is a demonstration, not medical advice.
+
+## Start it (Python 3.11 or newer)
+
+    python -m venv .venv
+    .venv\Scripts\activate            # Mac or Linux: source .venv/bin/activate
+    pip install -r requirements.txt
+    python -m teachback.server --offline
+
+Open http://127.0.0.1:8000. This starts seven agents, each in its own process with its own private key.
+`--offline` uses scripted replies: it shows the network, trust and attacks, but it is not AI.
+
+## Use a real AI model
+
+**On your computer (free, no key).** Download [llama.cpp](https://github.com/ggml-org/llama.cpp/releases) and
+[qwen2.5-1.5b-instruct-q4_k_m.gguf](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) (1.1 GB), then:
+
+    llama-server -m qwen2.5-1.5b-instruct-q4_k_m.gguf --port 8123 -c 8192 -np 4 -ngl 99
+    python -m teachback.server
+
+**Hosted.** Any service that speaks the OpenAI chat format and supports JSON schemas. Set these in your terminal, never in a file:
+`TEACHBACK_URL`, `TEACHBACK_MODEL` and `TEACHBACK_KEY`.
+
+## Run each attack
+
+In the dashboard, use the buttons under "Built-in attacks". In a terminal (add `--offline` if you have no model):
+
+    python -m teachback.attacks impersonation
+    python -m teachback.attacks fake-reviews
+    python -m teachback.attacks bad-work
+    python -m teachback.attacks lying-reader      # extra
+    python -m teachback.attacks lying-checker     # extra
+
+Then try **Be the bad agent** in the dashboard: write your own harmful explanation and see if the network approves it.
+
+## Everything else
+
+    python -m teachback.demo --offline            # one prescription in the terminal, with every step printed
+    python -m pytest
+    python -m experiments.redteam                 # every attack we have tried, no model needed
+    python -m experiments.fuzz 5000               # random harmful edits, no model needed
+    python -m experiments.run h3 desk-test        # the whole network on realistic prescriptions (needs a model)
+
+`experiments/PLAN.md` holds the hypotheses, pass marks, results and failures.
+
+## How trust works
+
+- **Identity:** a person admits owners, an owner signs for each of its agents, and every message is signed and numbered.
+  Agents accept only jobs signed by the network.
+- **Permissions:** a Reader has no permission to see a prescription.
+- **Discovery:** an agent asks for a skill. The network offers agents that are permitted, trusted, independently owned and have not seen the
+  prescription. Similar scores take turns, so newcomers can earn trust.
+- **Reputation:** it rises only for verified work, less each time with the same partners. A proven fault costs half of it.
+- **Reviews:** they count once per pair, only after a verified task together, and never between agents of one owner.
+- **Trap check:** the Reader also gets a copy with one fact changed. Repeating the right answer there gives a liar away.
+- **Nothing new:** code rejects any word or number the prescription does not support, and copies warnings word for word.
+- **Recovery:** a caught, stopped or silent agent is replaced by a new team.
+
+## Limits
+
+- All processes run on one computer, and reputations are lost when it restarts.
+- A person must admit owners honestly. Several owners run by one person would weaken the independence rules.
+- It handles a fixed daily dose of one medicine per line, in English. It does not check whether medicines are safe together.
+
+## Where things are
+
+| File in `teachback/` | What it does |
+|---|---|
+| `network.py` | Profiles, permissions, discovery, reputation, stop controls, activity log |
+| `agents.py` | What the Explainer, Blind Reader and Safety Checker do |
+| `worker.py` | Runs one agent as its own process |
+| `task.py` | One medicine, from the original line to a verdict |
+| `card.py` | A whole prescription |
+| `shorthand.py` | Writes `1-0-1`, `BD` and `PC` in full |
+| `medicine.py` | Compares dose facts and proves who was wrong |
+| `safety.py` | Finds anything added, dropped or changed, and notes that need a person |
+| `identity.py`, `model.py` | Signatures, and the connection to an AI model |
+| `attacks.py`, `demo.py`, `server.py` | The attacks, the terminal demo, the dashboard |

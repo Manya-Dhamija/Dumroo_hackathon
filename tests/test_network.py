@@ -1,0 +1,165 @@
+import pytest
+
+from teachback.agents import Agent
+from teachback.attacks import infiltrate
+from teachback.demo import NOTE, build
+from teachback.identity import Identity
+from teachback.medicine import Dose, parse_dose, strengths
+from teachback.model import OfflineModel
+from teachback.network import FRONT_DESK, GAIN, MIN_LOSS, REVIEW_GAIN, START_REPUTATION, Refused
+from teachback.task import explain_medicine
+
+INCOMPLETE = "Paracetamol 650 mg, 1 tablet 3 times a day after food."
+
+
+@pytest.fixture
+def world():
+    return build(OfflineModel())
+
+
+def did(network, action):
+    return [e.agent for e in network.log if e.action == action]
+
+
+def changes(network):
+    return {n: p.reputation - START_REPUTATION for n, p in network.profiles.items() if p.reputation != START_REPUTATION}
+
+
+def test_three_agents_complete_a_task(world):
+    network, workers = world
+    result = explain_medicine(network, workers, NOTE)
+    assert result.status == "ready for approval" and result.tries == 1
+    explainer, checker, reader = did(network, "explain")[0], did(network, "check")[0], did(network, "read back")[0]
+    assert changes(network) == {explainer: GAIN + REVIEW_GAIN, checker: GAIN, reader: GAIN}
+    assert len({network.profiles[n].owner for n in (explainer, checker, reader)}) == 3
+
+
+def test_work_is_shared_between_equally_trusted_agents(world):
+    network, workers = world
+    for _ in range(6):
+        explain_medicine(network, workers, NOTE)
+    assert {p.jobs for p in network.profiles.values() if p.skill == "explain"} == {3}
+
+
+def test_a_reader_never_shares_an_owner_with_the_explainer(world):
+    network, workers = world
+    for _ in range(12):
+        explain_medicine(network, workers, NOTE)
+    pairs = zip(did(network, "explain"), did(network, "read back")[::2])
+    assert ("Asha", "Bharat") not in set(pairs)
+
+
+def test_a_reader_may_not_see_the_note(world):
+    network, _ = world
+    with pytest.raises(Refused, match="not allowed"):
+        network.give(NOTE, "Bela")
+
+
+def test_discovery_prefers_reputation(world):
+    network, workers = world
+    infiltrate(network, workers, Agent("Dev", "read back", OfflineModel()), reputation=90)
+    explain_medicine(network, workers, NOTE)
+    assert set(did(network, "read back")) == {"Dev"}
+
+
+def test_forged_and_replayed_messages_are_refused(world):
+    network, workers = world
+    task = network.new_task()
+    name = network.discover(task, FRONT_DESK, "explain").name
+    message = workers[name].do({"task": task, "action": "find partner", "inputs": {}})
+    unsigned = {k: v for k, v in message.items() if k != "signature"}
+    with pytest.raises(Refused, match="signature"):
+        network.submit({**unsigned, "signature": Identity().sign(unsigned)})
+    network.submit(message)
+    with pytest.raises(Refused, match="replayed"):
+        network.submit(message)
+    with pytest.raises(Refused, match="signature"):  # changing the number breaks the signature
+        network.submit({**message, "number": 2})
+
+
+def test_agent_cannot_act_outside_its_permissions(world):
+    network, workers = world
+    task = network.new_task()
+    name = network.discover(task, FRONT_DESK, "explain").name
+    with pytest.raises(Refused, match="not allowed"):
+        network.submit(workers[name].do({"task": task, "action": "review", "inputs": {"about": "Bela", "tries": 1}}))
+
+
+def test_stopping_everything_ends_the_work(world):
+    network, workers = world
+    network.stop_all("Person")
+    assert explain_medicine(network, workers, NOTE).status == "stopped"
+    network.resume("Person")
+    assert explain_medicine(network, workers, NOTE).status == "ready for approval"
+
+
+@pytest.mark.parametrize("name", ["Arjun", "Charu", "Bela"])
+def test_a_stopped_agent_is_replaced(world, name):
+    network, workers = world
+    network.stop(name, "Person")
+    assert explain_medicine(network, workers, NOTE).status == "ready for approval"
+    assert not any(e.agent == name and e.signature for e in network.log)
+
+
+@pytest.mark.parametrize("action", ["explain", "check", "read back"])
+def test_an_agent_stopped_in_the_middle_of_its_job_is_replaced(world, action):
+    network, workers = world
+    stopped = []
+
+    def stop_first(agent, original):
+        def do(job):
+            message = original(job)
+            if job["action"] == action and not stopped:
+                stopped.append(agent)
+                network.stop(agent, "Person")
+            return message
+        return do
+
+    for worker in workers.values():
+        worker.do = stop_first(worker.name, worker.do)
+    assert explain_medicine(network, workers, NOTE).status == "ready for approval"
+    assert network.profiles[stopped[0]].reputation == START_REPUTATION  # being stopped is not a fault
+
+
+def test_a_silent_agent_is_replaced_without_blame(world):
+    network, workers = world
+
+    def silent(job):
+        raise TimeoutError
+    workers["Arjun"].do = silent
+    assert explain_medicine(network, workers, NOTE).status == "ready for approval"
+    assert network.profiles["Arjun"].reputation == START_REPUTATION
+
+
+def test_the_job_fails_safely_when_everyone_is_silent(world):
+    network, workers = world
+
+    def silent(job):
+        raise ConnectionError
+    for worker in workers.values():
+        worker.do = silent
+    assert explain_medicine(network, workers, NOTE).status == "stopped" and changes(network) == {}
+
+
+def test_incomplete_note_goes_to_a_person(world):
+    network, workers = world
+    result = explain_medicine(network, workers, INCOMPLETE)
+    assert result.status == "needs a person" and "days" in result.reason and changes(network) == {}
+
+
+def test_a_proven_fault_costs_the_owner_too(world):
+    network, _ = world
+    network.fault(None, "Asha", "proof")
+    assert network.profiles["Asha"].reputation == START_REPUTATION - max(MIN_LOSS, START_REPUTATION // 2)
+    assert network.profiles["Bharat"].reputation < START_REPUTATION  # same owner
+
+
+def test_strength_is_not_mistaken_for_amount():
+    assert parse_dose({"amount": "400 mg"}, NOTE).amount is None
+    assert parse_dose({"amount": "400 mg, two tablets"}, NOTE).amount == "2 tablet"
+    assert strengths(NOTE) == {"400 mg"}
+
+
+def test_unclear_never_counts_as_a_match():
+    blank = Dose(None, 2, 5, "after")
+    assert blank.differences(blank) == ["amount"]

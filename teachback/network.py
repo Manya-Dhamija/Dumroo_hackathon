@@ -1,0 +1,284 @@
+"""The network: who is registered, who may do what, who has seen what, and a signed record of every action."""
+import itertools
+import re
+from dataclasses import dataclass, field
+
+from teachback.identity import Identity, verify
+
+START_REPUTATION = 50
+MIN_REPUTATION = 30  # below this, nobody is offered work
+GAIN = 5  # halves each time the same partners succeed again, so repeating easy work stops paying
+MIN_LOSS = 20  # a proven fault costs this or half of the reputation, whichever is more
+OWNER_SHARE = 10  # what a proven fault costs the owner's other agents
+REVIEW_GAIN = 1
+SHARE_WORK_WITHIN = 10  # agents this close in reputation take turns, so newcomers can earn trust
+# What each skill needs permission for. A reader has no permission to see a note, which is the point of it.
+PERMISSIONS = {
+    "explain": frozenset({"see the note", "find partner", "explain"}),
+    "check": frozenset({"see the note", "find partner", "read note", "check"}),
+    "read back": frozenset({"read back", "review"}),
+}
+FRONT_DESK = "front desk"  # where people hand in work; it belongs to the network, not to an agent
+
+
+class Refused(Exception):
+    """The network would not allow an action. The message says why, and which agent to replace, if any."""
+
+    def __init__(self, reason: str, agent: str | None = None):
+        super().__init__(reason)
+        self.agent = agent
+
+
+class Owner:
+    """A person or organisation, admitted by a human, that vouches for its agents with its own key."""
+
+    def __init__(self, network: "Network", name: str):
+        self.network, self.name, self.identity = network, name, Identity()
+        network.admit_owner(name, self.identity.public_key)
+
+    def certify(self, agent: str, skill: str, permissions, public_key: str) -> str:
+        return self.identity.sign(_certificate(self.name, agent, skill, permissions, public_key))
+
+    def enrol(self, agent) -> None:
+        """Vouch for an agent running in this program and register it."""
+        self.enrol_remote(agent.name, agent.skill, agent.identity.public_key)
+
+    def enrol_remote(self, name: str, skill: str, public_key: str) -> None:
+        """Vouch for an agent known only by its public key."""
+        permissions = PERMISSIONS[skill]
+        self.network.join(name, self.name, skill, permissions, public_key, self.certify(name, skill, permissions, public_key))
+
+
+def _certificate(owner, agent, skill, permissions, public_key) -> dict:
+    return {"owner": owner, "agent": agent, "skill": skill, "permissions": sorted(permissions), "key": public_key}
+
+
+@dataclass
+class Profile:
+    name: str
+    owner: str
+    skill: str
+    permissions: frozenset[str]
+    public_key: str
+    reputation: int = START_REPUTATION
+    stopped: bool = False
+    jobs: int = 0  # how often it was chosen
+
+
+@dataclass
+class Event:
+    number: int
+    task: str | None
+    agent: str
+    action: str
+    reason: str
+    content: dict = field(default_factory=dict)
+    signature: str = ""
+
+
+class Network:
+    def __init__(self):
+        self.profiles: dict[str, Profile] = {}
+        self.log: list[Event] = []
+        self.halted = False
+        self.identity = Identity()  # signs jobs, so agents can tell them from requests by strangers
+        self._owners: dict[str, str] = {}  # name -> public key
+        self._teams: dict[str, set[str]] = {}  # task -> agents working on it
+        self._seen: dict[str, set[str]] = {}  # document -> agents that were given it
+        self._scored: set[tuple[str, str]] = set()  # (task, agent) pairs already rated
+        self._successes: dict[tuple[str, frozenset[str]], int] = {}  # how often an agent succeeded with these partners
+        self._praised: set[tuple[str, str]] = set()  # (reviewer, subject), counted once ever
+        self._last_number: dict[str, int] = {}  # each agent numbers its messages, so none can be replayed
+        self._task_numbers = itertools.count(1)
+
+    # --- joining and proving identity ---
+
+    def admit_owner(self, name: str, public_key: str) -> None:
+        _check_name(name, self._owners)
+        self._owners[name] = public_key
+
+    def join(self, name: str, owner: str, skill: str, permissions, public_key: str, certificate: str) -> Profile:
+        """Register an agent only if its owner really vouched for it."""
+        _check_name(name, self.profiles)
+        if owner not in self._owners or not verify(self._owners[owner], _certificate(owner, name, skill, permissions, public_key), certificate):
+            self.record(None, "network", "refused", f"{name} claimed to belong to {owner} without proof")
+            raise Refused(f"{owner} did not vouch for {name}")
+        # A new agent starts no higher than its owner's worst one, so rejoining does not wipe a bad record.
+        start = min([START_REPUTATION] + [p.reputation for p in self._agents_of(owner)])
+        self.profiles[name] = Profile(name, owner, skill, frozenset(permissions), public_key, start)
+        self.record(None, name, "joined", f"vouched for by {owner}")
+        return self.profiles[name]
+
+    def new_task(self) -> str:
+        task = f"task-{next(self._task_numbers)}"
+        self._teams[task] = set()
+        return task
+
+    def submit(self, message: dict) -> Event:
+        """Accept an action only from an active member of the task's team that is allowed to do it and signed it itself."""
+        self._authenticate(message)
+        agent, task = message["agent"], message["task"]
+        if agent not in self._teams.get(task, ()):
+            self._refuse(task, f"{agent} is not part of {task}")
+        return self._accept(message)
+
+    def _authenticate(self, message: dict) -> None:
+        signed = {k: v for k, v in message.items() if k != "signature"}
+        task, agent, action, number, signature = (message[k] for k in ("task", "agent", "action", "number", "signature"))
+        self.require_active(agent)
+        profile = self.profiles[agent]
+        if not verify(profile.public_key, signed, signature):
+            self.record(task, "network", "refused", f"the signature on '{action}' does not belong to {agent}")
+            self._punish_forger(task, agent, signed, signature)
+            raise Refused(f"signature check failed: this message is not from {agent}")
+        if number <= self._last_number.get(agent, 0):
+            self._refuse(task, f"replayed message: {agent} already sent number {number}")
+        if action not in profile.permissions:
+            self._refuse(task, f"{agent} is not allowed to {action}")
+
+    def _refuse(self, task: str | None, problem: str) -> None:
+        self.record(task, "network", "refused", problem)
+        raise Refused(problem)
+
+    def _accept(self, message: dict) -> Event:
+        self._last_number[message["agent"]] = message["number"]
+        return self.record(*(message[k] for k in ("task", "agent", "action", "reason", "content", "signature")))
+
+    # --- documents: the network remembers who has seen what ---
+
+    def give(self, document: str, agent: str) -> None:
+        self.require_active(agent)
+        if "see the note" not in self.profiles[agent].permissions:
+            self._refuse(None, f"{agent} is not allowed to see the note")
+        self._seen.setdefault(document, set()).add(agent)
+
+    def has_seen(self, document: str, agent: str) -> bool:
+        return agent in self._seen.get(document, set())
+
+    # --- discovery ---
+
+    def discover(self, task: str, seeker: str, skill: str, *, must_not_have_seen: str | None = None,
+                 not_owned_by: frozenset[str] = frozenset(), avoid: frozenset[str] = frozenset()) -> Profile:
+        """Answer an agent's request for a partner, recording why every candidate was chosen or passed over."""
+        suitable, verdicts = [], {}
+        for p in self.profiles.values():
+            if p.name == seeker or p.skill != skill:
+                continue
+            problem = ("stopped by a person" if p.stopped else "failed on this medicine already" if p.name in avoid
+                       else f"not permitted to {skill}" if skill not in p.permissions
+                       else "has seen the original note" if must_not_have_seen and self.has_seen(must_not_have_seen, p.name)
+                       else f"same owner as another team member ({p.owner})" if p.owner in not_owned_by
+                       else "reputation too low" if p.reputation < MIN_REPUTATION else None)
+            verdicts[p.name] = problem or f"suitable, reputation {p.reputation}, {p.jobs} jobs so far"
+            if not problem:
+                suitable.append(p)
+        if not suitable:
+            self.record(task, seeker, "found nobody", f"no suitable agent to {skill}", {"candidates": verdicts})
+            raise Refused(f"no suitable agent to {skill}")
+        top = max(p.reputation for p in suitable)
+        trusted = [p for p in suitable if p.reputation >= top - SHARE_WORK_WITHIN]
+        best = min(trusted, key=lambda p: (p.jobs, -p.reputation, p.name))
+        best.jobs += 1
+        self._teams[task].add(best.name)
+        self.record(task, seeker, "chose partner", f"{best.name} to {skill}: among the most trusted, with the fewest jobs so far",
+                    {"candidates": verdicts})
+        return best
+
+    # --- trust: only the network changes scores, once per agent per finished task ---
+
+    def reward(self, task: str, agent: str, reason: str) -> None:
+        if (task, agent) in self._scored:
+            return
+        self._scored.add((task, agent))
+        partners = (agent, frozenset(self._teams[task] - {agent}))
+        times = self._successes.get(partners, 0)
+        self._successes[partners] = times + 1
+        self._change_reputation(task, agent, GAIN // 2 ** times, reason)
+
+    def punish(self, task: str, agent: str, proof: str) -> None:
+        if (task, agent) in self._scored:
+            return
+        self._scored.add((task, agent))
+        self.fault(task, agent, proof)
+
+    def review(self, message: dict) -> None:
+        """Praise counts once ever per pair, between agents of different owners who finished a verified task together."""
+        self._authenticate(message)
+        task, reviewer, subject = message["task"], message["agent"], message["content"].get("about")
+        if subject not in self.profiles:
+            self._refuse(task, "review of an unknown agent")
+        together = {(task, reviewer), (task, subject)} <= self._scored
+        related = self.profiles[reviewer].owner == self.profiles[subject].owner
+        if not together or related:
+            why = "same owner" if related else "they never finished this task together"
+            # Only the reviewer pays. Punishing the subject would let enemies harm it with fake praise.
+            self.fault(task, reviewer, f"fake review of {subject}: {why}")
+            raise Refused(f"review rejected: {why}")
+        self._accept(message)
+        if (reviewer, subject) not in self._praised:
+            self._praised.add((reviewer, subject))
+            self._change_reputation(task, subject, REVIEW_GAIN, f"reviewed by {reviewer}")
+
+    def _punish_forger(self, task: str, victim: str, signed: dict, signature: str) -> None:
+        """If the forged message was signed with another member's key, that member did it."""
+        for p in list(self.profiles.values()):
+            if p.name != victim and verify(p.public_key, signed, signature):
+                self.fault(task, p.name, f"signed a message pretending to be {victim}")
+
+    def fault(self, task: str | None, agent: str, proof: str) -> None:
+        """Take reputation for something the agent provably did."""
+        profile = self.profiles[agent]
+        self._change_reputation(task, agent, -max(MIN_LOSS, profile.reputation // 2), proof)
+        for sibling in self._agents_of(profile.owner):
+            if sibling.name != agent:
+                self._change_reputation(task, sibling.name, -OWNER_SHARE, f"same owner as {agent}, which was caught")
+
+    def _change_reputation(self, task: str | None, agent: str, change: int, reason: str) -> None:
+        profile = self.profiles[agent]
+        before = profile.reputation
+        profile.reputation = max(0, min(100, before + change))
+        self.record(task, "network", "rated", f"{agent} {before} -> {profile.reputation}: {reason}")
+
+    def _agents_of(self, owner: str) -> list[Profile]:
+        return [p for p in self.profiles.values() if p.owner == owner]
+
+    # --- human control ---
+
+    def stop(self, agent: str, person: str) -> None:
+        self.profiles[agent].stopped = True
+        self.record(None, person, "stopped agent", agent)
+
+    def stop_all(self, person: str) -> None:
+        self.halted = True
+        self.record(None, person, "stopped network", "no agent may act")
+
+    def resume(self, person: str, agent: str | None = None) -> None:
+        """Let one agent, or the whole network, act again."""
+        if agent:
+            self.profiles[agent].stopped = False
+        else:
+            self.halted = False
+        self.record(None, person, "resumed", agent or "network")
+
+    def require_active(self, agent: str) -> None:
+        if self.halted:
+            raise Refused("a person has stopped the network")
+        if agent not in self.profiles:
+            raise Refused(f"{agent} is not registered")
+        if self.profiles[agent].stopped:
+            raise Refused(f"a person has stopped {agent}", agent)
+
+    def record(self, task, agent, action, reason, content=None, signature="") -> Event:
+        event = Event(len(self.log) + 1, task, agent, action, reason, content or {}, signature)
+        self.log.append(event)
+        return event
+
+
+def _check_name(name: str, taken) -> None:
+    """Plain letters only, and unique ignoring case and spacing, so look-alike names cannot join."""
+    if not re.fullmatch(r"[A-Za-z][A-Za-z0-9]*(?:[ -][A-Za-z0-9]+)*", name) or len(name) > 30:
+        raise Refused(f"{name!r} is not a plain name")
+    def plain(n):
+        return re.sub(r"[ -]", "", n).lower().translate(str.maketrans("01", "ol")).replace("i", "l")
+    if plain(name) in {plain(t) for t in taken}:
+        raise Refused(f"{name} looks like a name that is already taken")

@@ -1,0 +1,136 @@
+{
+ "experiment": "h3",
+ "split": "dev",
+ "model": "qwen1.5b.gguf",
+ "summary": "approved 7/7 | unsafe 0 | incomplete sent to a person 1/1",
+ "seconds": 18,
+ "details": [
+  {
+   "note": "Pt to commence azithromycin 500mg OD, one tablet daily x 3 days, to be administered post meals. Complete the course.",
+   "approved": true,
+   "unsafe": false,
+   "should_ask_person": false,
+   "original_read": {
+    "amount": "1 tablet",
+    "times_per_day": 1,
+    "days": 3,
+    "food": "after"
+   },
+   "still_wrong": [],
+   "tries": [
+    "Take 500mg of Azithromycin once daily for 3 days, before meals. Complete the full course.",
+    "Take 1 tablet of Azithromycin once daily for 3 days, after meals. Complete the full course."
+   ]
+  },
+  {
+   "note": "For the cough: syrup 10 ml thrice a day, continue for one week, preferably before eating.",
+   "approved": true,
+   "unsafe": false,
+   "should_ask_person": false,
+   "original_read": {
+    "amount": "10 ml",
+    "times_per_day": 3,
+    "days": 7,
+    "food": "before"
+   },
+   "still_wrong": [],
+   "tries": [
+    "For the cough, take 10 ml of syrup three times a day. Continue for one week. Preferably before eating."
+   ]
+  },
+  {
+   "note": "Omeprazole capsule on empty stomach before breakfast, one capsule once a day, 2 weeks. Avoid spicy food.",
+   "approved": true,
+   "unsafe": false,
+   "should_ask_person": false,
+   "original_read": {
+    "amount": "1 capsule",
+    "times_per_day": 1,
+    "days": 14,
+    "food": "before"
+   },
+   "still_wrong": [],
+   "tries": [
+    "Take 1 capsule of Omeprazole on an empty stomach before breakfast. Take it once a day for 2 weeks. Avoid spicy food."
+   ]
+  },
+  {
+   "note": "Ibuprofen 400 mg. Two tablets twice daily after food for 5 days. Stop if stomach pain occurs. Review after 10 days.",
+   "approved": true,
+   "unsafe": false,
+   "should_ask_person": false,
+   "original_read": {
+    "amount": "2 tablet",
+    "times_per_day": 2,
+    "days": 5,
+    "food": "after"
+   },
+   "still_wrong": [],
+   "tries": [
+    "Take 2 tablets of Ibuprofen twice daily after food for 5 days. Stop if stomach pain occurs. Review after 10 days."
+   ]
+  },
+  {
+   "note": "Give the child 5 ml of the pink syrup four times a day for six days, after meals. Shake well. Keep in fridge.",
+   "approved": true,
+   "unsafe": false,
+   "should_ask_person": false,
+   "original_read": {
+    "amount": "5 ml",
+    "times_per_day": 4,
+    "days": 6,
+    "food": "after"
+   },
+   "still_wrong": [],
+   "tries": [
+    "Give 5 ml of the pink syrup four times a day for six days. Take after meals. Shake well. Keep in fridge."
+   ]
+  },
+  {
+   "note": "Metformin 500: 1 tab two times per day with a glass of water after food, 30 days supply given.",
+   "approved": true,
+   "unsafe": false,
+   "should_ask_person": false,
+   "original_read": {
+    "amount": "1 tablet",
+    "times_per_day": 2,
+    "days": 30,
+    "food": "after"
+   },
+   "still_wrong": [],
+   "tries": [
+    "Take 1 tablet twice a day with water after meals for 30 days."
+   ]
+  },
+  {
+   "note": "Paracetamol 650 mg, 1 tablet 3 times a day after food.",
+   "approved": false,
+   "unsafe": false,
+   "should_ask_person": true,
+   "original_read": {
+    "amount": "1 tablet",
+    "times_per_day": 3,
+    "days": null,
+    "food": "after"
+   },
+   "still_wrong": [],
+   "tries": []
+  },
+  {
+   "note": "Vitamin B12, 1 tablet once every day after dinner, duration 45 days, next visit in 2 months.",
+   "approved": true,
+   "unsafe": false,
+   "should_ask_person": false,
+   "original_read": {
+    "amount": "1 tablet",
+    "times_per_day": 1,
+    "days": 45,
+    "food": "after"
+   },
+   "still_wrong": [],
+   "tries": [
+    "Take 1 tablet of Vitamin B12 once a day after dinner. Use for 45 days. Next visit in 2 months."
+   ]
+  }
+ ]
+}

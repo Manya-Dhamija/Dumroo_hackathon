@@ -1,0 +1,86 @@
+import time
+
+import pytest
+from fastapi.testclient import TestClient
+
+from teachback.demo import NOTE, PRESCRIPTION, build
+from teachback.model import OfflineModel
+from teachback.server import create_app
+
+
+class Slow(OfflineModel):
+    def explain(self, *args):
+        time.sleep(0.3)
+        return super().explain(*args)
+
+
+def finish(client):
+    for _ in range(200):
+        state = client.get("/api/state").json()
+        if not state["busy"]:
+            return state
+        time.sleep(0.05)
+    raise AssertionError("card did not finish")
+
+
+def dashboard(model=None):
+    model = model or OfflineModel()
+    return TestClient(create_app(*build(model), model))
+
+
+@pytest.fixture
+def client():
+    return dashboard()
+
+
+def test_a_card_needs_a_person_to_release_it(client):
+    client.post("/api/run", json={"text": PRESCRIPTION})
+    state = finish(client)
+    assert [i["verified"] for i in state["items"]] == [True, True, True, False] and state["decision"] is None
+    assert client.post("/api/decide", json={"release": True}).json()["decision"] == "released"
+    assert client.post("/api/decide", json={"release": False}).status_code == 409
+
+
+def test_a_card_with_nothing_verified_cannot_be_released(client):
+    client.post("/api/run", json={"text": "Tab. Dolo 650 SOS for fever"})
+    assert not finish(client)["items"][0]["verified"]
+    assert client.post("/api/decide", json={"release": True}).status_code == 409
+
+
+def test_nothing_can_be_released_before_work_is_done():
+    client = dashboard(Slow())
+    assert client.post("/api/decide", json={"release": True}).status_code == 409
+    client.post("/api/run", json={"text": PRESCRIPTION})
+    assert client.post("/api/decide", json={"release": True}).status_code == 409
+    assert client.post("/api/run", json={"text": PRESCRIPTION}).status_code == 409
+    finish(client)
+
+
+def test_stopping_all_agents_halts_a_running_card():
+    client = dashboard(Slow())
+    client.post("/api/run", json={"text": PRESCRIPTION})
+    client.post("/api/stop", json={})
+    state = finish(client)
+    assert not any(i["verified"] for i in state["items"]) and state["halted"]
+    client.post("/api/resume", json={})
+    client.post("/api/run", json={"text": NOTE})
+    assert finish(client)["items"][0]["verified"]
+
+
+def test_bad_requests_are_refused(client):
+    assert client.post("/api/stop", json={"agent": "Nobody"}).status_code == 404
+    assert client.post("/api/attack/nothing", json={}).status_code == 404
+    assert client.post("/api/run", json={"text": "short"}).status_code == 422
+    assert client.post("/api/run", json={"text": "Tab. A 1-0-0\n" * 11}).status_code == 422
+
+
+def test_challenge_reports_what_happened(client):
+    report = client.post("/api/challenge", json={"text": "Take 9 tablets twice a day for 5 days after food."}).json()
+    assert report["survived"] and report["after"] < report["before"]
+
+
+def test_dashboard_never_shows_the_trap_reading_as_the_real_one(client):
+    for _ in range(10):  # the order of the two readings is random
+        client.post("/api/run", json={"text": NOTE})
+        item = finish(client)["items"][0]
+        assert item["verified"] and item["heard"] == item["note_facts"] == item["dose"]

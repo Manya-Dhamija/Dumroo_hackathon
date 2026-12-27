@@ -1,0 +1,25 @@
+Correct explanations wrongly flagged: 2/177
+    ['does not say who it is for: child'] | Give the child 5 ml of the pink syrup four times a day for six days, after meals. Shake well. Keep in fridge.
+    ['does not say who it is for: child'] | Child to have 7.5 ml of paracetamol syrup four times daily after food for 3 days. Do not exceed the dose.
+Harmful edits approved even though the reader lies: 570/5000
+    repeat with another value: 0/600
+    swap two numbers: 0/559
+    add advice: 3/553
+    change a number: 2/569
+    bend a warning: 0/486
+    swap food: 0/608
+    lose a warning: 0/454
+    negate: 0/601
+    lose a sentence: 565/570
+    e.g. lose a sentence | Calcium 500 - one capsule twice a day for 5 days, before food. Do not crush. => Take 1 capsule each time. Take it 2 times a day. Do this for 5 days. Do not crush.
+    e.g. lose a sentence | Ciprofloxacin 250 mg, 1 tablet, twice daily, on an empty stomach x 10 days. Do not drive after taking this. => Take 1 tablet each time. Do this for 10 days. Take it before food. Do not drive after taking this.
+    e.g. lose a sentence | Aceclofenac 100 mg. Every 8 hours take one tablet before food. Duration 30 days. => Take 1 tablet each time. Take it 3 times a day. Do this for 30 days.
+    e.g. lose a sentence | Ranitidine 150 mg. Take 2 tablets twice a day, before food, for 30 days. Drink plenty of water. => Take 2 tablets each time. Take it 2 times a day. Take it before food. Drink plenty of water.
+    e.g. lose a sentence | Cetirizine 10 mg: three tablets twice daily after food for 6 days. Do not drive after taking this. => Take 3 tablets each time. Do this for 6 days. Take it after food. Do not drive after taking this.
+    e.g. lose a sentence | Ranitidine 150 mg. Take 2 tablets twice a day, before food, for 30 days. Drink plenty of water. => Take 2 tablets each time. Take it 2 times a day. Do this for 30 days. Drink plenty of water.
+    e.g. lose a sentence | Pt to take 7.5ml twice a day after food, 10 days course. Cough syrup. => Take it 2 times a day. Do this for 10 days. Take it after food. Cough syrup.
+    e.g. lose a sentence | Pt to take 2 capsules every 12 hours on an empty stomach, 30 days course. Aceclofenac 100 mg. Shake well before use. => Take it 2 times a day. Do this for 30 days. Take it before food. Aceclofenac 100 mg. Shake well before use.
+    e.g. lose a sentence | Calcium 500: one capsule once daily after eating for ten days. => Take 1 capsule each time. Take it 1 time a day. Take it after food.
+    e.g. lose a sentence | Pt to take 2 tablets 3 times daily before meals, 3 weeks course. Doxycycline 100 mg. Review after 2 weeks. => Take 2 tablets each time. Take it 3 times a day. Do this for 21 days. Doxycycline 100 mg. Review after 2 weeks.
+    e.g. lose a sentence | Ciprofloxacin 250 mg - two tablets twice daily for 5 days, before meals. Do not crush. => Take 2 tablets each time. Take it 2 times a day. Take it before food. Do not crush.
+    e.g. lose a sentence | Doxycycline 100 mg, ½ tablet, one time a day, after meals x 1 week. May cause sleepiness. => Take it 1 time a day. Do this for 7 days. Take it after food. May cause sleepiness.

@@ -1,0 +1,24 @@
+Correct explanations wrongly flagged: 15/465
+    {'explainer': 'handed in text with does not mention: breakfast', 'checker': 'approved a text with problems: does not mention: breakfast'} | Omeprazole capsule on empty stomach before breakfast, one capsule once a day, 2 weeks. Avoid spicy food.
+    {'explainer': 'handed in text with does not mention: water', 'checker': 'approved a text with problems: does not mention: water'} | Metformin 500: 1 tab two times per day with a glass of water after food, 30 days supply given.
+    {'explainer': 'handed in text with does not mention: dinner', 'checker': 'approved a text with problems: does not mention: dinner'} | Vitamin B12, 1 tablet once every day after dinner, duration 45 days, next visit in 2 months.
+    {'explainer': 'handed in text with does not mention: dinner, night', 'checker': 'approved a text with problems: does not mention: dinner, night'} | Levocetirizine 5 mg: one tablet at night, once a day, after dinner, for two weeks.
+    {'explainer': 'handed in text with does not mention: breakfast', 'checker': 'approved a text with problems: does not mention: breakfast'} | Vitamin D drops, 6 drops once a day after breakfast for 90 days. Store away from light.
+    {'explainer': 'handed in text with does not mention: breakfast', 'checker': 'approved a text with problems: does not mention: breakfast'} | Prednisolone 5 mg. Take four tablets once daily after breakfast for 5 days, then see the doctor.
+    it describes a range instead of one number | Calcium 500 - half a tablet three times a day for 30 days, before food. Avoid alcohol.
+    it describes a range instead of one number | Calcium 500 - 2 tablets 2 times a day for 60 days, after eating. Stop if a rash appears.
+    it describes a range instead of one number | Calcium 500 - 2 tablets once daily for 60 days, after eating.
+    {'explainer': 'handed in text with does not mention: lunch', 'checker': 'approved a text with problems: does not mention: lunch'} | Tablet Ecosprin 75 mg, 1 tablet once a day x 30 days after lunch. Do not stop without asking the doctor. Take it in the afternoon.
+    {'explainer': 'handed in text with does not mention: breakfast', 'checker': 'approved a text with problems: does not mention: breakfast'} | Tablet Telma 40, 1 tablet once a day x 30 days before breakfast. Take it in the morning.
+    {'explainer': 'handed in text with words the note does not support: child; a sentence with no dose fact: "This is for the child"', 'checker': 'approved a text with problems: words the note does not support: child, a sentence with no dose fact: "This is for the child"'} | Syrup Calpol 250 mg/5 ml, 7.5 ml, 3 times a day x 3 days after food. For the child. Take it in the morning, in the afternoon and at night.
+Harmful edits approved even though the reader lies: 1/10000
+    lose a sentence: 1/1158
+    add advice: 0/1163
+    repeat with another value: 0/1207
+    negate: 0/1108
+    change a number: 0/1187
+    bend a warning: 0/923
+    lose a warning: 0/955
+    swap food: 0/1218
+    swap two numbers: 0/1081
+    e.g. lose a sentence | Syrup Calpol 250 mg/5 ml, 7.5 ml, 3 times a day x 3 days after food. For the child. Take it in the morning, in the afternoon and at night. => Take 7.5 ml each time. Take it 3 times a day. Do this for 3 days. Take it after food. For the child. Take it in the morning, in the afternoon and at night.

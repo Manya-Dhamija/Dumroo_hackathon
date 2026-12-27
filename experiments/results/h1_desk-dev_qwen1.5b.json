@@ -1,0 +1,77 @@
+{
+ "experiment": "h1",
+ "split": "desk-dev",
+ "model": "qwen1.5b.gguf",
+ "summary": "46/48 fields correct",
+ "seconds": 10,
+ "details": [
+  {
+   "note": "Tab. Pan 40 mg 1-0-0 x 5 days before food",
+   "wrong": [],
+   "raw": {}
+  },
+  {
+   "note": "Tab. Dolo 650 1-1-1 x 3d PC",
+   "wrong": [],
+   "raw": {}
+  },
+  {
+   "note": "Cap. Mox 500 1-1-1 x 7 days after food. Complete the course.",
+   "wrong": [],
+   "raw": {}
+  },
+  {
+   "note": "Syp. Ascoril 5 ml TDS x 5 days after food. Shake well.",
+   "wrong": [],
+   "raw": {}
+  },
+  {
+   "note": "T. Glycomet 500 BD x 1 month PC",
+   "wrong": [
+    "amount"
+   ],
+   "raw": {
+    "amount": "2 tablets"
+   }
+  },
+  {
+   "note": "Tab. Montair LC 0-0-1 x 10/7 after food",
+   "wrong": [],
+   "raw": {}
+  },
+  {
+   "note": "Tab. Crocin 650 mg SOS for fever",
+   "wrong": [],
+   "raw": {}
+  },
+  {
+   "note": "Tab. Thyronorm 50 mcg 1 tab OD empty stomach x 30 days",
+   "wrong": [],
+   "raw": {}
+  },
+  {
+   "note": "Tab. Ecosprin 75 mg 0-1-0 x 30 days after lunch. Do not stop without asking the doctor.",
+   "wrong": [],
+   "raw": {}
+  },
+  {
+   "note": "Tab Telma 40 1-0-0 x 30 days before breakfast",
+   "wrong": [],
+   "raw": {}
+  },
+  {
+   "note": "Tab. Cefix 200 mg 1-0-1 x 5/7 PC. Finish all tablets.",
+   "wrong": [],
+   "raw": {}
+  },
+  {
+   "note": "Tab. Wysolone 10 mg 2-0-0 x 5 days then 1-0-0 x 5 days PC",
+   "wrong": [
+    "amount"
+   ],
+   "raw": {
+    "amount": "1 tablet"
+   }
+  }
+ ]
+}

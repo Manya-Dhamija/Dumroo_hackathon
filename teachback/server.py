@@ -1,0 +1,180 @@
+"""The dashboard: hand in a prescription, watch the agents, stop them, and decide what the family gets.
+
+python -m teachback.server [--offline]   then open http://127.0.0.1:8000
+"""
+import sys
+import threading
+from pathlib import Path
+
+import uvicorn
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from pydantic import BaseModel, Field
+
+from teachback.attacks import ATTACKS, be_the_bad_agent
+from teachback.card import MAX_MEDICINES, Card, Item, fill_card, split_prescription
+from teachback.demo import NOTE, PRESCRIPTION, launch
+from teachback.model import ChatModel, Model, OfflineModel
+from teachback.network import Network
+
+PERSON = "You"
+
+
+class Prescription(BaseModel):
+    text: str = Field(min_length=10, max_length=2000)
+
+
+class Target(BaseModel):
+    agent: str | None = None  # None means the whole network
+
+
+class Decision(BaseModel):
+    release: bool
+
+
+class Challenge(BaseModel):
+    text: str = Field(min_length=1, max_length=600)
+
+
+class Board:
+    """One network shared by everyone looking at the dashboard. It makes one card at a time."""
+
+    def __init__(self, network: Network, workers: dict, model: Model):
+        self.network, self.workers, self.model = network, workers, model
+        self.lock = threading.Lock()
+        self.text, self.card, self.busy, self.problem = PRESCRIPTION, Card(), False, None
+
+    def start(self, text: str) -> None:
+        lines = split_prescription(text)
+        if len(lines) > MAX_MEDICINES:
+            raise HTTPException(422, f"Enter at most {MAX_MEDICINES} medicines, one per line")
+        if any(len(line) > 300 for line in lines):
+            raise HTTPException(422, "Each medicine must be under 300 characters")
+        with self.lock:
+            if self.busy:
+                raise HTTPException(409, "The agents are still working on a card")
+            self.text, self.busy, self.problem = text, True, None
+            self.card = Card([Item(line) for line in lines])
+        threading.Thread(target=self._work, args=(self.card,), daemon=True).start()
+
+    def _work(self, card: Card) -> None:
+        try:
+            fill_card(card, self.network, self.workers)
+        except Exception as error:  # never leave the dashboard waiting forever
+            self.problem = f"The card could not be finished ({type(error).__name__})"
+            raise
+        finally:
+            self.busy = False
+
+    def decide(self, release: bool) -> None:
+        with self.lock:
+            if self.busy or not self.card.items or self.card.decision or self.problem:
+                raise HTTPException(409, "There is no finished card waiting for a decision")
+            if release and not any(item.verified for item in self.card.items):
+                raise HTTPException(409, "Nothing on this card was verified, so it cannot be released")
+            self.card.decision = "released" if release else "rejected"
+            self.network.record(None, PERSON, f"{self.card.decision} the card", "decided by a person")
+
+    def state(self) -> dict:
+        log = list(self.network.log)
+        return {
+            "model": self.model.name, "offline": isinstance(self.model, OfflineModel), "busy": self.busy, "problem": self.problem,
+            "halted": self.network.halted, "text": self.text, "decision": self.card.decision, "example": NOTE,
+            "items": [self._item(item, log) for item in self.card.items],
+            "agents": [{"name": p.name, "owner": p.owner, "skill": p.skill, "permissions": sorted(p.permissions), "key": p.public_key[:12],
+                        "reputation": p.reputation, "jobs": p.jobs, "stopped": p.stopped} for p in self.network.profiles.values()],
+            "log": [{"number": e.number, "task": e.task, "agent": e.agent, "action": e.action, "reason": e.reason,
+                     "signed": bool(e.signature), "candidates": e.content.get("candidates", {})} for e in reversed(log[-80:])],
+        }
+
+    @staticmethod
+    def _item(item: Item, log: list) -> dict:
+        """One medicine and the evidence behind it, taken from the signed log."""
+        events = [e for e in log if item.result and item.result.task and e.task == item.result.task]
+        latest = {e.action: e.content for e in events}
+        trap = latest.get("trap check")
+        return {"name": item.name, "original": item.original, "verified": item.verified,
+                "status": item.result.status if item.result else None, "reason": item.result.reason if item.result else None,
+                "easy": item.result.easy if item.result else None, "tries": item.result.tries if item.result else 0,
+                "dose": vars(item.dose) if item.dose else None,
+                "team": list(dict.fromkeys(e.agent for e in events if e.signature)),
+                "note_facts": latest.get("check", {}).get("original"),
+                # Two readings arrive in random order; the trap record says which one was the real text.
+                "heard": trap["heard"] if trap else latest.get("read back"), "altered_text": trap["altered_text"] if trap else None}
+
+
+def create_app(network: Network, workers: dict, model: Model) -> FastAPI:
+    app, board = FastAPI(title="Teach-Back Network"), Board(network, workers, model)
+    app.state.board = board
+
+    @app.get("/")
+    def page():
+        return FileResponse(Path(__file__).parent / "static" / "index.html")
+
+    @app.get("/api/state")
+    def state():
+        return board.state()
+
+    @app.post("/api/run")
+    def run(body: Prescription):
+        board.start(body.text)
+        return board.state()
+
+    @app.post("/api/stop")
+    def stop(body: Target):
+        _known(body.agent)
+        network.stop(body.agent, PERSON) if body.agent else network.stop_all(PERSON)
+        return board.state()
+
+    @app.post("/api/resume")
+    def resume(body: Target):
+        _known(body.agent)
+        network.resume(PERSON, body.agent)
+        return board.state()
+
+    @app.post("/api/decide")
+    def decide(body: Decision):
+        board.decide(body.release)
+        return board.state()
+
+    @app.post("/api/attack/{name}")
+    def attack(name: str):
+        if name not in ATTACKS:
+            raise HTTPException(404, "No such attack")
+        return _attack(ATTACKS[name], model)
+
+    @app.post("/api/challenge")
+    def challenge(body: Challenge):
+        return _attack(be_the_bad_agent, model, body.text)
+
+    def _attack(run_attack, *arguments) -> dict:
+        try:
+            return vars(run_attack(*arguments))  # on its own fresh network
+        except OSError as error:
+            raise HTTPException(503, "The AI model did not answer") from error
+
+    def _known(agent: str | None):
+        if agent and agent not in network.profiles:
+            raise HTTPException(404, "No such agent")
+
+    return app
+
+
+def main():
+    offline = "--offline" in sys.argv
+    try:
+        model: Model = OfflineModel() if offline else ChatModel()
+    except OSError:
+        print("No AI model found, so this is running in offline mode (scripted, no AI). See README.md to add a model.")
+        model, offline = OfflineModel(), True
+    network, workers, processes = launch(offline)
+    print(f"Started {len(processes)} agents, each in its own process. Open http://127.0.0.1:8000")
+    try:
+        uvicorn.run(create_app(network, workers, model), host="127.0.0.1", port=8000, log_level="warning")
+    finally:
+        for process in processes:
+            process.close()
+
+
+if __name__ == "__main__":
+    main()
