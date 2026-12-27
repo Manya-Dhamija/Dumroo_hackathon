@@ -278,3 +278,7 @@ H11 was already running when this changed. It affects who is chosen and what the
 - "OD" on eye drops can mean the right eye, so it is never written out as "once daily" there.
 
 These changes came after H11, so its numbers describe the version before them. Apart from the capitals, `od`, `ac` and `pc`, they only make the network stricter or blame less.
+
+**Repeat after round 15** (same 130 lines, so no longer unseen; `h3_desk3_qwen1.5b_rerun.json`): 98 of 100 approved, 0 of 130 unsafe, 30 of 30 to a person, an honest
+agent blamed on 3 lines. The code changes broke nothing. The model varies between runs, so 98 is not evidence of an improvement over 96. In two of the three
+blamed lines the Explainer wrote a truly wrong dose ("2 drops" and "4 ml" for 5 ml). Both were caught, and a new team finished the job.
