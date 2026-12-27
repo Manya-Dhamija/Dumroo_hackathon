@@ -76,3 +76,10 @@ def test_trap_copy_never_contradicts_itself(extra):
     from teachback.medicine import change_one_fact
     changed = {change_one_fact(f"Take 1 tablet twice a day for 5 days after food. {extra}", random.Random(n).choice)[1] for n in range(60)}
     assert changed == {"amount", "days", "food"}
+
+
+@pytest.mark.parametrize("words, values", [("before or after food", {"before", "after"}), ("before/after meals", {"before", "after"}),
+                                           ("30 minutes before your meal", {"before"}), ("after each meal", {"after"})])
+def test_food_wording(words, values):
+    from teachback.medicine import pattern_values
+    assert set(pattern_values(f"Take 1 tablet {words}.")["food"]) == values

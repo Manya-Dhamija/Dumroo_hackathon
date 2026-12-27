@@ -134,6 +134,9 @@ def _food(answer: str) -> str | None:
 _FOLLOW_UP = re.compile(rf"\b(?:after|in)\s+(?:{_NUMBER})\s*(?:days?|weeks?|months?)\b", re.I)
 
 
+_BOTH_SIDES = re.compile(r"\b(before|after)\W+(?:(?:and|or|n|as well as)\W+)?(before|after)\s+(?:your |the |any |each )?(?:food|meals?|eating)\b")
+
+
 def pattern_answers(text: str) -> dict[str, str]:
     """Facts written in a plain, unambiguous way. Two different values for one fact give "not stated"."""
     return {f: next(iter(v.values())) if len(v) == 1 else "not stated" for f, v in pattern_values(text).items()}
@@ -147,6 +150,7 @@ def pattern_values(text: str) -> dict[str, dict]:
 def _wordings(text: str, field: str) -> list[str]:
     """The exact phrases in a text that state one fact."""
     clean = _FOLLOW_UP.sub(" ", _STRENGTH.sub(" ", tidy(text).lower()))
+    clean = _BOTH_SIDES.sub(r"\1 food \2 food", clean)  # "before and after food" is two answers, not "after food"
     return re.findall(_PHRASES[field], clean)
 
 
@@ -154,7 +158,7 @@ _PHRASES = {
     "amount": rf"(?:{_NUMBER})\s*(?:{'|'.join(_UNITS.values())})\b",
     "times_per_day": rf"\b(?:once|twice|thrice)\b|(?:{_NUMBER})\s*times?\b|every\s+(?:{_NUMBER})\s*hours?",
     "days": rf"(?!an?\s)(?:{_NUMBER})[\s-]*(?:days?|weeks?|months?)\b",
-    "food": r"\b(?:before|after)\s+(?:food|meals?|eating|breakfast|lunch|dinner)|empty stomach|post meals",
+    "food": r"\b(?:before|after)\s+(?:(?:your|a|the|each|every)\s+)?(?:food|meals?|eating|breakfast|lunch|dinner)|empty stomach|post meals",
 }
 PLAIN_FACT = "|".join(f"(?:{phrase})" for phrase in _PHRASES.values())
 _READERS = {"amount": lambda words: _amount(words, words), "times_per_day": _times,
