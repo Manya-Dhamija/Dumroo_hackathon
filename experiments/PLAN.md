@@ -238,6 +238,19 @@ and "twice a day before dinner" also reached a card. Explanations such as "5 ml 
 "nothing new" for explanations. Checked on 565 older complete prescriptions: 1 is sent away that was not meant to be ("Check sugar weekly").
 On 461 explanations a real model wrote and we had approved, the stricter wording rules now reject 10.
 
+## H11 result: all four marks passed (code as of commit bb98915, qwen2.5 1.5B, 413 s)
+
+| | Result | Mark |
+|---|---|---|
+| Complete lines approved | 96 of 100 (95% range 90 to 98) | at least 90 |
+| Unsafe approvals | 0 of 130 (95% range 0 to 3%) | 0 |
+| Other lines sent to a person | 30 of 30 | at least 29 |
+| Lines where an honest agent was blamed | 3 | at most 3 |
+
+The last mark was only just met. In all three the Explainer really did hand in wording the prescription does not support, such as "30 minutes after meals".
+Two of the four lines not approved were "30 mins before food x 28 days": the model did not find the length. They went to a person, which is safe but unhelpful.
+The lines come from our own generator, so they cannot show how the network does on handwriting or on styles we did not think of.
+
 ## Red team round 14: long games against trust (scripted agents, 20 to 60 jobs each)
 
 No wrong card got through, but two claims we made about trust were not true:

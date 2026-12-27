@@ -22,7 +22,8 @@ counts once per pair, after a shared verified task. A proven fault costs half, a
 **Bonus: Be the bad agent.** Judges can write their own harmful explanation and try to get it approved. The idea came from attacking ourselves: our first red team got **21 of 24** attacks through.
 
 **What we tested** (pass marks written first, in `experiments/PLAN.md`).
-- *Realistic prescriptions, 130 new lines:* 94 of 100 complete ones approved, **0 of 130 unsafe**, 30 of 30 others sent to a person. **We missed one mark:** honest agents were blamed on 4 lines (limit 3).
+- *Realistic prescriptions, 130 new lines:* 96 of 100 complete ones approved, **0 of 130 unsafe**, 30 of 30 others sent to a person, honest agents blamed on 3 lines
+  (limit 3). An earlier version **missed that last mark** with 4. The lines are made up by our own generator, so real ones may be harder.
 - *Does blindness help?* On 160 notes with a fact missing, the blind reader noticed 119, a reader who had seen the original 35. **But two much larger models did not need it**
   (24 of 24 and 30 of 32 after seeing the original), so we claim this only for small models.
 - *Attacks:* later rounds still got through at first, such as 14 of 29 written with only permitted words. The worst was not an attack: "3/4 tablet" became **4 tablets**, and all three agents agreed.
