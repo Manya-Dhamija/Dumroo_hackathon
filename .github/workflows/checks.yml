@@ -1,0 +1,27 @@
+# Runs every test and attack on a clean computer, without an AI model.
+name: checks
+on: [push]
+permissions:
+  contents: read
+jobs:
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.13"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python -m teachback.demo --offline
+      - run: python -m teachback.attacks all --offline
+      - run: python -m experiments.redteam
+      - run: python -m experiments.collusion

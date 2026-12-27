@@ -13,6 +13,28 @@ Anything the agents cannot prove safe is marked "Ask the pharmacist". A person d
 
 All prescriptions here are made up. This is a demonstration, not medical advice.
 
+```mermaid
+flowchart LR
+    P[Prescription] --> E[Explainer]
+    P --> C[Safety Checker]
+    E -- finds --> C
+    C -- finds --> R[Blind Reader]
+    E -- simple version --> R
+    R -- what it understood --> C
+    C -- signed verdict --> N[Network: code rechecks it, then changes reputation]
+    N --> H[A person releases the card]
+```
+
+## For judges
+
+| You are looking for | Try this | Code |
+|---|---|---|
+| Agents finding each other and working together | **Make the medicine card**, then read "Everything the agents did": it lists why each agent was chosen or passed over | `Network.discover`, `run_task` |
+| Trust that is hard to cheat | **Built-in attacks**: what was tried, the response, and the reputation before and after | `Network.reward`, `punish`, `review`; `audit` |
+| Human control | **Stop** one agent or all of them, even in the middle of a job; **Release** or **Reject** the card | `Network.stop`, `Board.decide` |
+| Our own feature | **Be the bad agent**: write a harmful explanation and try to get it approved | `be_the_bad_agent` |
+| Honest results, including failures | `WRITEUP.md` (one page) and `experiments/PLAN.md` (everything) | `experiments/` |
+
 ## Start it (Python 3.11 or newer)
 
     python -m venv .venv
@@ -39,6 +61,7 @@ model, and one card of four medicines needs about 14.
 
 In the dashboard, use the buttons under "Built-in attacks". In a terminal (add `--offline` if you have no model):
 
+    python -m teachback.attacks all               # all five, one after another
     python -m teachback.attacks impersonation
     python -m teachback.attacks fake-reviews
     python -m teachback.attacks bad-work
