@@ -237,3 +237,13 @@ and "twice a day before dinner" also reached a card. Explanations such as "5 ml 
 **The fix is one rule, not a list:** every number and symbol in the dose must belong to a phrase we understand, or a person gets the line. It is the same idea as
 "nothing new" for explanations. Checked on 565 older complete prescriptions: 1 is sent away that was not meant to be ("Check sugar weekly").
 On 461 explanations a real model wrote and we had approved, the stricter wording rules now reject 10.
+
+## Red team round 14: long games against trust (scripted agents, 20 to 60 jobs each)
+
+No wrong card got through, but two claims we made about trust were not true:
+- **Newcomers were locked out.** Once others had passed 60, a newcomer at 50 got 0 of 20 jobs. Now one job in five goes to whoever has worked least: 4 of 20.
+- **Cheating first and correcting later paid.** An agent that wrote a wrong dose in every fifth version did all 60 jobs and reached 100. Now a corrected wrong
+  dose costs 5: it got 28 of 60 jobs and 76. We did not make the cost higher, because honest small models also slip.
+
+Still true, and accepted: two agents that never answer can end a job (15 to 17 of 20 finished), because only two teams are tried. The medicine then goes to a person.
+H11 was already running when this changed. It affects who is chosen and what they earn, not what is approved.

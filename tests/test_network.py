@@ -163,3 +163,25 @@ def test_strength_is_not_mistaken_for_amount():
 def test_unclear_never_counts_as_a_match():
     blank = Dose(None, 2, 5, "after")
     assert blank.differences(blank) == ["amount"]
+
+
+def test_a_newcomer_still_gets_work_from_a_trusted_group():
+    network, workers = build(OfflineModel())
+    for _ in range(30):
+        explain_medicine(network, workers, NOTE)
+    infiltrate(network, workers, Agent("Newcomer", "explain", OfflineModel()), reputation=START_REPUTATION)
+    for _ in range(10):
+        explain_medicine(network, workers, NOTE)
+    assert network.profiles["Newcomer"].jobs >= 1 and network.profiles["Newcomer"].reputation > START_REPUTATION
+
+
+def test_a_wrong_dose_costs_something_even_when_corrected():
+    class WrongFirst(Agent):
+        def explain(self, note, previous, fixes):
+            reason, content = super().explain(note, previous, fixes)
+            return reason, content if previous else {"easy": content["easy"].replace("5 days", "15 days")}
+    network, workers = build(OfflineModel())
+    before = infiltrate(network, workers, WrongFirst("Mallory", "explain", OfflineModel()))
+    result = explain_medicine(network, workers, NOTE)
+    assert result.status == "ready for approval" and result.tries == 2
+    assert network.profiles["Mallory"].reputation == before - GAIN

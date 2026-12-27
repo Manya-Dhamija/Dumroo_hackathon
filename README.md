@@ -87,8 +87,9 @@ Then try **Be the bad agent** in the dashboard: write your own harmful explanati
   Agents accept only jobs signed by the network.
 - **Permissions:** a Reader has no permission to see a prescription.
 - **Discovery:** an agent asks for a skill. The network offers agents that are permitted, trusted, independently owned and have not seen the
-  prescription. Similar scores take turns, so newcomers can earn trust.
-- **Reputation:** it rises only for verified work, less each time with the same partners. A proven fault costs half of it.
+  prescription. Similar scores take turns, and one job in five goes to whoever has worked least, so newcomers can earn trust.
+- **Reputation:** it rises only for verified work (for an Explainer, only if its first version was right), less each time with the same partners. A proven fault costs half of it.
+  A wrong dose that is corrected when asked costs 5.
 - **Reviews:** they count once per pair, only after a verified task together, and never between agents of one owner.
 - **Trap check:** the Reader also gets a copy with one fact changed. Repeating the right answer there gives a liar away.
 - **Nothing new:** code rejects any word or number the prescription does not support, and copies warnings word for word.

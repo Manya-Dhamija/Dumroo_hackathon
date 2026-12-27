@@ -11,7 +11,8 @@ GAIN = 5  # halves each time the same partners succeed again, so repeating easy 
 MIN_LOSS = 20  # a proven fault costs this or half of the reputation, whichever is more
 OWNER_SHARE = 10  # what a proven fault costs the owner's other agents
 REVIEW_GAIN = 1
-SHARE_WORK_WITHIN = 10  # agents this close in reputation take turns, so newcomers can earn trust
+SHARE_WORK_WITHIN = 10  # agents this close in reputation take turns
+TRIAL_EVERY = 5  # one job in this many goes to whoever has worked least, so newcomers can earn trust
 # What each skill needs permission for. A reader has no permission to see a note, which is the point of it.
 PERMISSIONS = {
     "explain": frozenset({"see the note", "find partner", "explain"}),
@@ -176,11 +177,13 @@ class Network:
             self.record(task, seeker, "found nobody", f"no suitable agent to {skill}", {"candidates": verdicts})
             raise Refused(f"no suitable agent to {skill}")
         top = max(p.reputation for p in suitable)
-        trusted = [p for p in suitable if p.reputation >= top - SHARE_WORK_WITHIN]
+        trial = sum(p.jobs for p in suitable) % TRIAL_EVERY == TRIAL_EVERY - 1
+        trusted = suitable if trial else [p for p in suitable if p.reputation >= top - SHARE_WORK_WITHIN]
         best = min(trusted, key=lambda p: (p.jobs, -p.reputation, p.name))
         best.jobs += 1
         self._teams[task].add(best.name)
-        self.record(task, seeker, "chose partner", f"{best.name} to {skill}: among the most trusted, with the fewest jobs so far",
+        why = "a trial job, for whoever has worked least" if trial else "among the most trusted, with the fewest jobs so far"
+        self.record(task, seeker, "chose partner", f"{best.name} to {skill}: {why}",
                     {"candidates": verdicts})
         return best
 
@@ -194,6 +197,12 @@ class Network:
         times = self._successes.get(partners, 0)
         self._successes[partners] = times + 1
         self._change_reputation(task, agent, GAIN // 2 ** times, reason)
+
+    def dock(self, task: str, agent: str, proof: str) -> None:
+        """A proven mistake that was put right in time costs what one good job earns, and nothing for the owner."""
+        if (task, agent) not in self._scored:
+            self._scored.add((task, agent))
+            self._change_reputation(task, agent, -GAIN, proof)
 
     def punish(self, task: str, agent: str, proof: str) -> None:
         if (task, agent) in self._scored:

@@ -72,24 +72,26 @@ def run_task(network: Network, workers: dict, note: str, rng: random.Random | No
             reason = f"the note does not clearly say: {_names(original.unclear())}"
             return Result(task, "needs a person", reason=reason)
         fixes: list[str] = []
+        slip = None  # the first dose fact the explainer provably got wrong, even if it corrects it later
         for tries in range(1, MAX_TRIES + 1):
             easy = ask(explainer, "explain", note=note, previous=easy, fixes=fixes)["easy"]
             heard, trap_fault = _read_with_trap(network, ask, task, reader, easy, rng)
             verdict = ask(checker, "check", note=note, easy=easy, original=vars(original), heard=vars(heard))
             faults = audit(note, easy, verdict, heard)
+            slip = slip or wrong_dose(note, easy)
             if trap_fault:
                 faults.setdefault("reader", trap_fault)
             # A lying reader or checker ends the attempt; an explainer may still correct its own mistake.
             if verdict["approved"] or faults.keys() - {"explainer"}:
                 break
             fixes = [f"it must clearly say {_names([w])} = {getattr(original, w)}" if w in FIELDS else w for w in verdict["wrong"]]
-        return _settle(network, ask, Result(task, "", easy, "", tries), team, verdict, faults)
+        return _settle(network, ask, Result(task, "", easy, "", tries), team, verdict, faults, slip)
     except Refused as refusal:
         network.record(task, "network", "attempt ended", str(refusal))
         return Result(task, "stopped", "", str(refusal), tries, frozenset({refusal.agent} - {None}))
 
 
-def _settle(network, ask, result: Result, team: dict, verdict: dict, faults: dict) -> Result:
+def _settle(network, ask, result: Result, team: dict, verdict: dict, faults: dict, slip: str | None) -> Result:
     """Change reputations and give the outcome. A person still decides what is released."""
     for role, proof in faults.items():
         network.punish(result.task, team[role], proof)
@@ -102,8 +104,13 @@ def _settle(network, ask, result: Result, team: dict, verdict: dict, faults: dic
         result.reason = f"still not right: {_names(verdict['wrong'])}. Nobody is blamed without proof"
     else:
         result.status, result.reason = "ready for approval", "every fact came back unchanged"
-        for name in team.values():
-            network.reward(result.task, name, "the explanation was understood correctly")
+        for role, name in team.items():
+            if role == "explainer" and slip:  # or cheating first and correcting later would pay
+                network.dock(result.task, name, f"{slip}, and corrected it only when asked")
+            elif role == "explainer" and result.tries > 1:
+                network.record(result.task, "network", "no reward", f"{name}'s first version was not right")
+            else:
+                network.reward(result.task, name, "the explanation was understood correctly")
         if result.tries == 1:
             try:
                 ask(team["reader"], "review", about=team["explainer"], tries=result.tries)
@@ -206,6 +213,12 @@ def audit(note: str, easy: str, verdict: dict, heard: Dose) -> dict[str, str]:
     if not verdict["approved"] and not honest:
         faults.setdefault("checker", "rejected a text that had no problems")
     return faults
+
+
+def wrong_dose(note: str, easy: str) -> str | None:
+    """A dose fact that the simple version provably states differently from the note."""
+    nobody = Dose(None, None, None, None)
+    return find_faults(split_note(note)[0], _without_kept(note, easy), nobody, nobody).get("explainer")
 
 
 def _without_kept(note: str, easy: str) -> str:
