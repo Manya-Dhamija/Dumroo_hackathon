@@ -142,3 +142,6 @@ Groq's free plan allows 100 requests a day per model, so these are small checks 
 - `gpt-oss-20b` runs the whole network on the first 22 lines of `notes_desk2.json`. **Question:** does the same code work on a very different model?
 - `gpt-oss-120b` does the H4 task on the first 30 texts of `notes_final.json`. **Question:** does a much stronger model still fail to notice a
   missing fact once it has seen the original? If it notices as often as the blind reader, our main claim holds only for small models.
+
+**First attempt of the H4 part crashed** on a limit of 10 requests a minute, before anything was saved, so no answers were seen. Changed before the
+rerun: requests are spaced out, `gpt-oss-120b` gets 25 texts (77 requests were left that day), and `qwen3.8-27b` joins with all 30.

@@ -32,7 +32,8 @@ Open http://127.0.0.1:8000. This starts seven agents, each in its own process wi
     python -m teachback.server
 
 **Hosted.** Any service that speaks the OpenAI chat format and supports JSON schemas. Set these in your terminal, never in a file:
-`TEACHBACK_URL`, `TEACHBACK_MODEL` and `TEACHBACK_KEY`.
+`TEACHBACK_URL`, `TEACHBACK_MODEL` and `TEACHBACK_KEY`. Free plans can be slow: Groq's allowed us 10 requests a minute and 100 a day per
+model, and one card of four medicines needs about 14.
 
 ## Run each attack
 

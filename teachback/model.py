@@ -89,7 +89,8 @@ class ChatModel:
             except urllib.error.HTTPError as error:
                 if error.code != 429 or wait is None:  # 429 means "too many requests": free plans need patience
                     raise
-                time.sleep(wait)
+                asked = error.headers.get("Retry-After") or ""
+                time.sleep(min(60, max(wait, int(asked) + 1 if asked.isdigit() else 0)))
 
 
 class OfflineModel:
