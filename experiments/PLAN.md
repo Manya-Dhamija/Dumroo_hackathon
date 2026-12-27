@@ -247,3 +247,10 @@ No wrong card got through, but two claims we made about trust were not true:
 
 Still true, and accepted: two agents that never answer can end a job (15 to 17 of 20 finished), because only two teams are tried. The medicine then goes to a person.
 H11 was already running when this changed. It affects who is chosen and what they earn, not what is approved.
+
+## Sources that shaped the design
+
+- [LLM agents lack grounding for reputation mechanisms](https://arxiv.org/abs/2605.30169) (2026) and a [comparison of trust models between agents](https://arxiv.org/abs/2511.03434):
+  no single mechanism is enough. We combine signed identity, permissions and rechecked work; reputation only decides who is offered work.
+- [Too much context can bias AI judges](https://aclanthology.org/2025.findings-emnlp.805/): one reason to keep the reader blind.
+- [ISMP list of error-prone abbreviations](https://online.ecri.org/hubfs/ISMP/Resources/ISMP_ErrorProneAbbreviation_List.pdf): why shorthand is written out in full by code.
