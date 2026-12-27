@@ -67,3 +67,12 @@ def test_an_amount_is_never_borrowed_from_another_number(line):
     for n in (1, 2, 3, 30):
         assert parse_dose({"amount": f"{n} tablets"}, line).amount is None
         assert "amount" in without_evidence(Dose(f"{n} tablet", None, None, None), line)
+
+
+@pytest.mark.parametrize("extra", ["Take it in the morning and at night.", "Leave 12 hours between doses."])
+def test_trap_copy_never_contradicts_itself(extra):
+    """gpt-oss-20b was punished for answering 4 when the trap said "1 time" beside "morning, afternoon, evening and night"."""
+    import random
+    from teachback.medicine import change_one_fact
+    changed = {change_one_fact(f"Take 1 tablet twice a day for 5 days after food. {extra}", random.Random(n).choice)[1] for n in range(60)}
+    assert changed == {"amount", "days", "food"}

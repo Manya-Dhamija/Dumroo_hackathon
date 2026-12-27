@@ -173,6 +173,9 @@ def change_one_fact(text: str, pick) -> tuple[str, str, object] | None:
     options = [(f, next(iter(v))) for f, v in pattern_values(plain).items() if len(v) == 1 and None not in v]
     # A fact stated in two ways, such as "3 times a day (every 8 hours)", cannot be altered cleanly in one place.
     options = [(f, v) for f, v in options if len(set(_wordings(plain, f))) == 1]
+    # "Once a day, in the morning and at night" would contradict itself, and punish an honest reader for noticing.
+    if _PART_OF_DAY.search(plain) or re.search(r"hours between", plain, re.I):
+        options = [(f, v) for f, v in options if f != "times_per_day"]
     if not options:
         return None
     field, value = pick(options)

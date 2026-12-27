@@ -145,3 +145,8 @@ Groq's free plan allows 100 requests a day per model, so these are small checks 
 
 **First attempt of the H4 part crashed** on a limit of 10 requests a minute, before anything was saved, so no answers were seen. Changed before the
 rerun: requests are spaced out, `gpt-oss-120b` gets 25 texts (77 requests were left that day), and `qwen3.8-27b` joins with all 30.
+
+**H10, whole network on `gpt-oss-20b`:** 14 of 22 lines got a real answer: 10 of 10 complete ones approved, 4 of 4 others passed to a person, 0 unsafe.
+The other 8 stopped because the service refused requests (over 10 a minute); they went to a person, so nothing unsafe came out.
+It also exposed a flaw: a trap copy said "1 time" beside "morning, afternoon, evening and at night". The model sensibly answered 4 and an honest
+agent was punished. Traps no longer change how often when the text also gives the times. H9 runs the code from before this fix too.
