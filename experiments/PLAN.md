@@ -184,3 +184,9 @@ Both services ran out of free requests, so we count the texts that all three rea
 **The strong models do not fill the gap from the original.** As agreed before the run, we now claim the large benefit only for small models. A blind
 reader was never worse here, and it has reasons that do not depend on the model: it cannot repeat an answer it was never given,
 and it does its job without access to the prescription. These samples are small, and one missing sentence is an easy gap to see.
+
+## Red team round 9: the whole team is corrupt
+
+Explainer, Checker and Reader belong to different owners but agree on one changed fact (`collusion.py`). **0 of 912 lies approved**, while the same
+team's honest text was approved all 912 times. The reason is that the network rechecks signed reports with code. **Limit:** this covers the
+four dose facts and changed words. A lie that code cannot see would need an honest agent or the person who releases the card.

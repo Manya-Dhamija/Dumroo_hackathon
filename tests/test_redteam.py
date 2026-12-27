@@ -41,3 +41,9 @@ def test_honest_agents_are_never_blamed_offline():
     for _ in range(30):  # traps are random, so try many times
         assert run_task(network, agents, NOTE).status == "ready for approval"
     assert all(p.reputation >= START_REPUTATION for p in network.profiles.values())
+
+
+def test_a_fully_corrupt_team_cannot_pass_a_lie():
+    from experiments.collusion import main
+    tried, lies = main(files=("notes_desk",), seeds=2)
+    assert tried > 40 and lies == 0
