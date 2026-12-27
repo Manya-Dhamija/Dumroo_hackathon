@@ -190,3 +190,10 @@ and it does its job without access to the prescription. These samples are small,
 Explainer, Checker and Reader belong to different owners but agree on one changed fact (`collusion.py`). **0 of 912 lies approved**, while the same
 team's honest text was approved all 912 times. The reason is that the network rechecks signed reports with code. **Limit:** this covers the
 four dose facts and changed words. A lie that code cannot see would need an honest agent or the person who releases the card.
+
+## H8 result
+
+**Passed.** 13 of the 100 texts were repeats, so we count 87 different ones. Two agents that share a model invent the same missing fact in 17 (qwen2.5 1.5B)
+or 10 (Llama 3.2 3B). One of each: **2**. The mark was 5.
+**The blind reader helps on Llama too:** it noticed 89 of 100 missing facts, against 17 for a reader that had seen the original.
+**Do not trust yet:** Llama's plain review flagged 100 of 100. It may call everything wrong, so it needs a test on correct texts.
