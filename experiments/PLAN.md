@@ -170,3 +170,17 @@ approved card telling the family to take it. "Discontinued", two medicines joine
 Such lines now go to a person. The limits for an unusual dose are our own cautious guesses, not medical advice.
 On second look, two of the 11 were acceptable: "Start after 3 days" is passed on word for word, and "2 tab 1-0-1" is ordinary usage.
 "2x/day" also goes to a person, which is safe but not needed.
+
+## H10 result: our main finding holds only for the small model
+
+Both services ran out of free requests, so we count the texts that all three readers had answered: 24 and 32.
+
+| Missing fact noticed | qwen2.5 1.5B (100 texts) | gpt-oss-120b (24) | qwen3.8-27b (32) |
+|---|---|---|---|
+| Blind reader | 79 | 24 | 32 |
+| Reader that had seen the original | 18 | **24** | **30** |
+| One AI asked "is this correct?" | 40 | 18 | 30 |
+
+**The strong models do not fill the gap from the original.** As agreed before the run, we now claim the large benefit only for small models. A blind
+reader was never worse here, and it has reasons that do not depend on the model: it cannot repeat an answer it was never given,
+and it does its job without access to the prescription. These samples are small, and one missing sentence is an easy gap to see.
