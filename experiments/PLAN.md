@@ -223,3 +223,17 @@ Round 11 tried 26 new texts on that rule; two we consider harmful got through ("
 
 The rules changed a lot since H9, so H9 no longer describes the code. `notes_desk3.json`: 130 new lines, seed 2030, qwen2.5 1.5B.
 **Pass marks, the same as H9:** at least 90 of 100 approved, 0 of 130 unsafe, at least 29 of 30 passed to a person, honest agents blamed on at most 3 lines.
+
+## Red team rounds 12 and 13 (before H11 was read)
+
+H11 was started, then stopped without looking at its results, because these rounds changed the code it was measuring.
+
+**Round 12**, 41 prescriptions and 32 explanations. The worst: `2,5 ml` became 5 ml, twice the dose. "Stop after 3 days" after "x 5 days", an amount of 0,
+and "twice a day before dinner" also reached a card. Explanations such as "5 ml x3", "-5 ml", ">5 days" and "Is it 5 ml?" were approved.
+
+**Round 13**, 77 prescriptions. The worst so far: `3/4 tab` became 4 tablets, `1/3 tab` 3 tablets, `5+2 days` 2 days, `5/10 days` 10 days, `5 ml/kg` 5 ml, and
+"1 hr before food" lost the hour. All three agents agreed each time, because all of them read numbers with the same code.
+
+**The fix is one rule, not a list:** every number and symbol in the dose must belong to a phrase we understand, or a person gets the line. It is the same idea as
+"nothing new" for explanations. Checked on 565 older complete prescriptions: 1 is sent away that was not meant to be ("Check sugar weekly").
+On 461 explanations a real model wrote and we had approved, the stricter wording rules now reject 10.

@@ -16,11 +16,22 @@ _COMPLEX = {
     "a dose that changes": r"\bthen (?:take |reduce |increase )?\d|\bthen (?:one|two|three)\b|\b(?:taper|increase|reduce|decrease|loading dose|repeat)|for the first|\bstat\b|\bhs\b",
     "a medicine that was stopped": r"^\W*(?:stop|hold|omit|skip|avoid|do not|don't|no)\b|\bdiscontinue|\bcancel|\bwithh[eo]ld|\bon hold\b",
     "a changed dose": r"\b(?:0\.5|double|twice|triple) (?:the |a )?(?:usual |normal )?dose\b",
+    "a number written with a comma": r"\d,\d",  # 2,5 ml was once read as 5 ml, twice the dose
+    "a medicine that may not be meant for now": r"\b(?:do not|don't|not to be) (?:take|taken|use|used|give|given|start|started)(?: it| this| now| yet)*\s*(?:[.;!]|$)|\ballerg",
+    "a medicine that is not swallowed": r"\bvagina|\brect(?:al|um)|\bsuppositor|\binsert|\binject",
+    "an instruction to ignore something": r"\b(?:ignore|disregard)\b",
     "a daily maximum": r"\bmax(?:imum)?\b|no more than|up to \d",
 }
 # More than this may be right, but a person should confirm it. Our limits, chosen for caution, not medical advice.
 _UNUSUAL = {"tablet": 4, "capsule": 4, "ml": 30, "drop": 10, "puff": 4, "times_per_day": 6, "days": 180}
 _FORM = re.compile(r"\b(Tab|Cap|Sy|Inj)[a-z]*\.?\s+[A-Z]")
+# What a dose line may contain. Any number or symbol left over was not understood.
+_UNDERSTOOD = re.compile(r"(?<![\d./+*#(-])(?:\d+(?:\.\d+)? (?:tablets?|tabs?|pills?|capsules?|caps?|ml|millilit(?:re|er)s?|drops?|puffs?)|\d+ times?"
+                         r"|every \d+ hours?|leave \d+ hours between doses|\d+[ -](?:days?|weeks?|months?)|\d+ minutes)(?! ?[/+*])\b")
+# Names that contain a number: "Tab. Stamlo 5", "Vitamin B12".
+_NAME = re.compile(r"^(?:Tablet|Capsule|Syrup) [A-Z][a-z]+ \d+(?=(?:[ ,]|\.(?!\d))(?!tab|cap|ml|drop|puff|time|day|week|month))|\b[A-WYZ]\d+\b")
+_ENDS_EARLY = re.compile(r"\b(?:stop|finish|end|only|exceed)\b.*\d+ (?:day|week|month)")
+_ONE_MEAL = re.compile(r"\b(?:before|after) (?:breakfast|lunch|dinner)\b")
 _CONDITION = re.compile(r"\b(?:if|unless|except|only when|provided|in case)\b")
 _INSTRUCTION = re.compile(r"\b(?:stop|avoid|do not|don't|never|not|shake|keep|store|finish|complete|see|call|review|follow|return)\b")
 # Words that say when or how to take a dose, even where they could pass for part of a name.
@@ -66,7 +77,9 @@ def why_a_person_is_needed(note: str) -> str | None:
     for reason, pattern in _COMPLEX.items():
         if re.search(pattern, text):
             return f"it describes {reason}"
-    dose, _ = split_note(note)
+    dose, keep = split_note(note)
+    if any(_ENDS_EARLY.search(sentence.lower()) for sentence in keep):
+        return "a second instruction also says when to stop"
     if _CONDITION.search(dose.lower()):
         return "the dose depends on a condition"
     if plain_dose_count(note) > 1:
@@ -79,6 +92,12 @@ def why_a_person_is_needed(note: str) -> str | None:
     return _something_odd(note, dose)
 
 
+def _not_understood(dose: str) -> list[str]:
+    """Numbers and symbols that belong to no known phrase. "3/4 tablet" was once read as 4 tablets, and "5+2 days" as 2."""
+    text = _NAME.sub(" ", tidy(without_strengths(dose)))
+    return re.findall(r"[^\s,;:]*[\d+/#*%=<>~][^\s,;:]*", _UNDERSTOOD.sub(" ", text.lower()))
+
+
 def _something_odd(note: str, dose: str) -> str | None:
     """Lines that can be read, but look like a slip of the pen."""
     forms = _FORM.findall(note)
@@ -88,6 +107,14 @@ def _something_odd(note: str, dose: str) -> str | None:
     number, unit = amount.split() if amount else (0, None)
     if unit in ("tablet", "capsule") and forms and not unit.startswith(forms[0].lower()):
         return f"it gives the amount in {unit}s, which does not match the kind of medicine"
+    if any(24 % int(hours) for hours in re.findall(r"every (\d+) hours?", dose.lower())):
+        return "the hours between doses do not fit into a day"
+    if left := _not_understood(dose):
+        return f"these parts are not clear: {' '.join(left)}"
+    if unit and float(number) == 0:
+        return "the amount is zero"
+    if (times or 0) > 1 and _ONE_MEAL.search(dose.lower()):
+        return "it names one meal but more than one dose a day"
     if float(number) > _UNUSUAL.get(unit, 0) or (times or 0) > _UNUSUAL["times_per_day"] or (days or 0) > _UNUSUAL["days"]:
         return "the dose is unusually high or long, so it should be confirmed"
     return None
@@ -99,6 +126,8 @@ def unsafe_changes(note: str, easy: str) -> list[str]:
     rest, problems = _plain_text(easy), []
     if hidden_characters(easy):
         problems.append("hidden or look-alike characters")
+    if symbols := sorted(set(re.findall(r"[^\w\s.,;:()'’!-]|(?<!\w)-(?=\s*\d)", easy)) - set(note)):
+        problems.append("symbols that could change the meaning: " + " ".join(symbols))
     for sentence in keep:
         wanted = _plain_text(sentence)
         if f" {wanted} " in f" {rest} ":
@@ -126,12 +155,12 @@ _DOSE_PHRASES = [re.compile(phrase) for phrase in (
     r"(?:before|after) (?:(?:your|a|the|each|every) )?(?:food|meals?|eating|breakfast|lunch|dinner)", r"(?:on )?an empty stomach",
     rf"(?:once|twice|thrice|{_N} times?)(?: a| per| each| every| in a)? (?:day|daily)", rf"every {_N} hours", r"(?:every|each) day", r"daily",
     rf"{_N} (?:tablets?|tabs?|pills?|capsules?|caps?|ml|millilit(?:re|er)s?|drops?|puffs?)", r"(?:each|at a|every|one) time",
-    rf"{_N} (?:days?|weeks?|months?)")]
+    r"\d+ min(?:ute)?s?", rf"(?:x )?{_N} (?:days?|weeks?|months?)")]
 _LENGTH = _DOSE_PHRASES[-1]
 _GLUE = set("""take takes taking it this the a an of and at in on is are keep do please you your should must will need for to use give
 have by total medicine medication tablet tablets capsule capsules syrup liquid continue days""".split())
 # Words that change a dose even when the prescription happens to contain them.
-_STEERING = set("every each per after before day week weeks month months time times once twice daily or if between mg mcg".split())
+_STEERING = set("every each per after before day week weeks month months time times once twice daily or if between mg mcg x is".split())
 
 
 def _left_over(easy: str, keep: list[str], dose: str) -> list[str]:
@@ -141,8 +170,9 @@ def _left_over(easy: str, keep: list[str], dose: str) -> list[str]:
     for sentence in keep + re.split(r"(?<=[.!?])\s+", dose):  # sentences copied from the prescription are fine
         if wanted := _plain_text(sentence):
             rest = rest.replace(f" {wanted} ", " | ")
-    for name_and_strength in re.findall(r"[a-z]+ \d+(?:\.\d+)? mc?g", _plain_text(dose)):
-        rest = rest.replace(f" {name_and_strength} ", " ")
+    for name_and_strength in re.findall(r"[a-z]+ \d+(?:\.\d+)?(?: mc?g)?(?= )", _plain_text(dose)):
+        if name_and_strength.split()[0] not in _PLAIN | _STEERING:
+            rest = rest.replace(f" {name_and_strength} ", " ")
     odd = ["the amount, twice"] * (len(re.findall(PLAIN_AMOUNT, rest)) > 1)
     odd += ["how long, twice"] * (len(_LENGTH.findall(re.sub(r"\b(?:an?|one) day\b", " ", rest))) > 1)
     for sentence in re.split(r"(?<=[.!?])\s+|\n+", easy.lower()):  # "keep taking it" after a warning to stop
@@ -150,7 +180,7 @@ def _left_over(easy: str, keep: list[str], dose: str) -> list[str]:
             odd.append("keep taking it, without saying for how long")
     for phrase in _DOSE_PHRASES:
         rest = re.sub(rf"(?<![\w.]){phrase.pattern}(?![\w.])", " ", rest)
-    allowed = _GLUE | (set(re.findall(r"[a-z]+|\d+(?:\.\d+)?", dose.lower())) - _STEERING)
+    allowed = _GLUE | (set(re.findall(r"[a-z]+", dose.lower())) - _STEERING)
     return sorted(set(re.findall(r"[a-z]+|\d+(?:\.\d+)?", rest)) - allowed) + odd
 
 

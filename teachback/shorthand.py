@@ -8,6 +8,7 @@ import re
 
 _FORMS = {"tablet": r"(?:Tablet|Tab|T)", "capsule": r"(?:Capsule|Cap)", "syrup": r"(?:Syrup|Syp|Syr)"}
 _MEANINGS = [(re.compile(pattern, flags), meaning) for pattern, meaning, flags in (
+    (r"(?<![\d/])(\d+)(days?|weeks?|months?|tablets?|tabs?|capsules?|caps?|drops?|puffs?|ml)\b", r"\1 \2", re.I),
     (r"\b(\d+)\s*/\s*7\b", r"\1 days", 0),
     (r"\b(\d+)\s*d\b", r"\1 days", re.I),
     (r"\b(\d+)\s*wks?\b", r"\1 weeks", re.I),

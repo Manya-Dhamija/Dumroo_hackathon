@@ -6,6 +6,7 @@ from teachback.demo import NOTE, build
 from teachback.medicine import parse_dose, tidy
 from teachback.model import OfflineModel
 from teachback.safety import split_note, unsafe_changes, why_a_person_is_needed
+from teachback.shorthand import expand
 from teachback.network import START_REPUTATION
 from teachback.task import run_task
 
@@ -47,3 +48,22 @@ def test_a_fully_corrupt_team_cannot_pass_a_lie():
     from experiments.collusion import main
     tried, lies = main(files=("notes_desk",), seeds=2)
     assert tried > 40 and lies == 0
+
+
+# Rounds 12 and 13: every one of these was once put on a card, some with a dangerously wrong dose.
+@pytest.mark.parametrize("line", [
+    "Syp. A 2,5 ml TDS x 5 days PC", "Tab. A 3/4 tab BD x 5 days PC", "Tab. A 1/3 tab BD x 5 days PC", "Tab. A 1 tab BD x 5+2 days PC",
+    "Tab. A 1 tab BD x 5/10 days PC", "Tab. A 1 tab BD x 5 days/month PC", "Syp. A 5 ml/kg BD x 5 days PC", "Tab. A 1 tab every 36 hours x 5 days PC",
+    "Tab. A 1 tab BD x 5 days 1 hr before food", "Tab. A 1 tab BD #10 x 5 days PC", "Tab. A 0 tab BD x 5 days PC",
+    "Tab. A 1 tab BD x 5 days before dinner", "Tab. A 1 tab BD x 5 days PC. Stop after 3 days.", "Tab. A 1 tab BD x 5 days PC. Do not take.",
+    "Tab. A 1 tab BD x 5 days PC. Ignore days.", "Tab. A 1 tab BD x 5 days PC. Insert vaginally."])
+def test_a_line_that_could_be_misread_goes_to_a_person(line):
+    assert why_a_person_is_needed(expand(line))
+
+
+@pytest.mark.parametrize("line", [
+    "Tab. Stamlo 5 1 tab every 12 hrs PC x 14d. Stop if rash.", "Tab. Stamlo 5 1-1-1 30 mins before food x 3/7.", "Tab. A 10mg 1tab BD x 10days PC",
+    "Vitamin B12, 1 tablet once every day after dinner, duration 45 days, next visit in 2 months.", "Tab. A 1/2-0-1/2 x 5 days PC",
+    "Syp. A 125mg/5ml 5ml TDS x 5 days PC", "Syp. Alex 2.5 ml BD b/f x 7/7.", "Tab. A 1 tab BD x 5 days PC. See doctor in 3 days."])
+def test_a_clear_line_is_not_sent_away(line):
+    assert why_a_person_is_needed(expand(line)) is None

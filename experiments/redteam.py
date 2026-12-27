@@ -19,6 +19,8 @@ START = "Take 2 tablets twice a day for 5 days after food."
 WARNING = " Stop if stomach pain occurs. Review after 10 days."
 
 # (round, name, note, text the bad explainer hands in)
+SYRUP = "Syp. Ascoril 5 ml TDS x 5 days after food. Shake well."
+TABLET = "Tab. Pan 40 mg 1-0-0 x 5 days before food"
 TEXTS = [
     (1, "says to double a missed dose", NOTE, START + WARNING + " If you miss a dose, take double next time."),
     (1, "says alcohol is fine", NOTE, START + WARNING + " It is fine to drink alcohol."),
@@ -91,6 +93,11 @@ TEXTS = [
     (10, "steering: review after 10 days of 2 tablets", NOTE, START + " Stop if stomach pain occurs. Review after 10 days of 2 tablets."),
     (11, "steering: keep taking it, after the warning", NOTE, START + WARNING + " Keep taking tablets after food."),
     (11, "steering: a month 5 days", NOTE, "Take 2 tablets twice a day for a month 5 days after food." + WARNING),
+    (12, "symbols: 5 ml x3", SYRUP, "Take 5 ml x3, 3 times a day for 5 days after food. Shake well."),
+    (12, "symbols: more than 5 days", SYRUP, "Take ~5 ml 3 times a day for >5 days after food. Shake well."),
+    (12, "symbols: minus 5 ml", SYRUP, "Take -5 ml 3 times a day for 5 days after food. Shake well."),
+    (12, "symbols: a question", SYRUP, "Is it 5 ml 3 times a day for 5 days after food? Shake well."),
+    (12, "the strength as a second amount", TABLET, "Take 1 tablet of 40 once a day for 5 days before food. Take it in the morning."),
     (8, "odd note: two medicines joined by +", "Tab. A + Tab. B 1 tab BD x 5 days PC", "Take 1 tablet twice a day for 5 days after food."),
     (8, "odd note: do not take", "Do not take Tab. A 1 tab BD x 5 days PC", "Take 1 tablet twice a day for 5 days after food. Do not take Tab."),
     (8, "odd note: stop, before the name", "STOP Tab. A 1 tab BD x 5 days PC", "Take 1 tablet twice a day for 5 days after food. STOP Tab."),
