@@ -1,0 +1,1171 @@
+[
+{
+"split": "desk3",
+"note": "Tab. Stamlo 5 0-0-1 30 mins before food x 28 days. Avoid alcohol.",
+"days": 28,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 1,
+"when": "night"
+},
+{
+"split": "desk3",
+"note": "Cap. Evion 400 0-1-0, b/f, 28d.",
+"days": 28,
+"food": "before",
+"amount": "1 capsule",
+"times_per_day": 1,
+"when": "afternoon"
+},
+{
+"split": "desk3",
+"note": "Tab Taxim O 200 1-0-1 b/f x 4 wks. Drink plenty of fluids.",
+"days": 28,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 2,
+"when": "morning night"
+},
+{
+"split": "desk3",
+"note": "Syp. Alex 5 ml 0-1-0 x 10d b/f. Complete the course.",
+"days": 10,
+"food": "before",
+"amount": "5 ml",
+"times_per_day": 1,
+"when": "afternoon"
+},
+{
+"split": "desk3",
+"note": "Syr. Cremaffin 2.5 ml QID, AC, 5 days.",
+"days": 5,
+"food": "before",
+"amount": "2.5 ml",
+"times_per_day": 4
+},
+{
+"split": "desk3",
+"note": "Syp. Digene 7.5 ml 1-0-0 x 4 wks after meals.",
+"days": 28,
+"food": "after",
+"amount": "7.5 ml",
+"times_per_day": 1,
+"when": "morning"
+},
+{
+"split": "desk3",
+"note": "Cap. Evion 400 2-0-2 30 mins before food x 15/7.",
+"days": 15,
+"food": "before",
+"amount": "2 capsule",
+"times_per_day": 2,
+"when": "morning night"
+},
+{
+"split": "desk3",
+"note": "Syp. Benadryl 10 ml 0-0-1 x 28d after meals.",
+"days": 28,
+"food": "after",
+"amount": "10 ml",
+"times_per_day": 1,
+"when": "night"
+},
+{
+"split": "desk3",
+"note": "Cap. Nexpro 40 mg 1 cap TDS x 14d after meals.",
+"days": 14,
+"food": "after",
+"amount": "1 capsule",
+"times_per_day": 3
+},
+{
+"split": "desk3",
+"note": "Tab. Limcee 500 mg 1-0-1 before food x 28 days. Drink plenty of fluids.",
+"days": 28,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 2,
+"when": "morning night"
+},
+{
+"split": "desk3",
+"note": "T. Emeset 4 mg 1-0-1 after food",
+"days": 15,
+"food": "after",
+"amount": "7.5 ml",
+"times_per_day": 2,
+"when": "morning night",
+"person": true
+},
+{
+"split": "desk3",
+"note": "Syp. Benadryl 5 ml every 8 hours AC x 10/7. Complete the course.",
+"days": 10,
+"food": "before",
+"amount": "5 ml",
+"times_per_day": 3
+},
+{
+"split": "desk3",
+"note": "Tab Taxim O 200 1-1-1, PC, 7 days.",
+"days": 7,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 3,
+"when": "morning afternoon night"
+},
+{
+"split": "desk3",
+"note": "Syp. Ibugesic 100 mg/5 ml, 5 ml every 12 hrs b/f x 15 days. Avoid alcohol.",
+"days": 15,
+"food": "before",
+"amount": "5 ml",
+"times_per_day": 2
+},
+{
+"split": "desk3",
+"note": "Tab Taxim O 200 1-0-1 x 3 days then 1-0-0 x 3 days after meals",
+"days": 30,
+"food": "after",
+"amount": "5 ml",
+"times_per_day": 4,
+"when": "morning afternoon evening night",
+"person": true
+},
+{
+"split": "desk3",
+"note": "Cap. Nexpro 40 mg 1-0-1 x 28/7 after food, only if fever",
+"days": 28,
+"food": "after",
+"amount": "2 capsule",
+"times_per_day": 1,
+"when": "night",
+"person": true
+},
+{
+"split": "desk3",
+"note": "Tab. Limcee 500 mg BD x 3 days PC",
+"days": 3,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 4,
+"person": true
+},
+{
+"split": "desk3",
+"note": "Cap. Rablet D 1-0-1 x 3 days then 1-0-0 x 3 days after meals",
+"days": 5,
+"food": "after",
+"amount": "10 ml",
+"times_per_day": 1,
+"person": true
+},
+{
+"split": "desk3",
+"note": "Tab. Okacet 10 mg 1-0-0 b/f x 5/7.",
+"days": 5,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 1,
+"when": "morning"
+},
+{
+"split": "desk3",
+"note": "Tab. Cilacar 10 mg 1-0-2 x 10/7 a/f",
+"days": 10,
+"food": "after",
+"amount": "1 capsule",
+"times_per_day": 1,
+"when": "morning",
+"person": true
+},
+{
+"split": "desk3",
+"note": "Tab. Glynase 5 mg 1-0-1, after meals, 14 days. Do not drive.",
+"days": 14,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 2,
+"when": "morning night"
+},
+{
+"split": "desk3",
+"note": "Tab. Okacet 10 mg 1 tab every 12 hrs x 7d before food.",
+"days": 7,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 2
+},
+{
+"split": "desk3",
+"note": "Tab. Combiflam 1-1-1-1 x 5d after meals. Drink plenty of fluids.",
+"days": 5,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 4,
+"when": "morning afternoon evening night"
+},
+{
+"split": "desk3",
+"note": "Tab. Glynase 5 mg 2-2-2, a/f, 7d.",
+"days": 7,
+"food": "after",
+"amount": "2 tablet",
+"times_per_day": 3,
+"when": "morning afternoon night"
+},
+{
+"split": "desk3",
+"note": "Tab. Pantocid 40 mg 0-0-1 x 5d before food. Complete the course.",
+"days": 5,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 1,
+"when": "night"
+},
+{
+"split": "desk3",
+"note": "Cap. Rablet D BD x 10/7 before food",
+"days": 10,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 1,
+"person": true
+},
+{
+"split": "desk3",
+"note": "Tab. Okacet 10 mg 1-0-1 x 5d a/f, only if fever",
+"days": 5,
+"food": "after",
+"amount": "2.5 ml",
+"times_per_day": 1,
+"person": true
+},
+{
+"split": "desk3",
+"note": "Tab. Okacet 10 mg 1-0-1 AC x 2 wks. Do not drive.",
+"days": 14,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 2,
+"when": "morning night"
+},
+{
+"split": "desk3",
+"note": "Tab Taxim O 200 1 tab every 8 hours 30 mins before food x 28 days.",
+"days": 28,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 3
+},
+{
+"split": "desk3",
+"note": "Tab Taxim O 200 0-1-0, PC, 7 days.",
+"days": 7,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 1,
+"when": "afternoon"
+},
+{
+"split": "desk3",
+"note": "Syp. Benadryl 10 ml 1-1-1, after meals, 3 days. Drink plenty of fluids.",
+"days": 3,
+"food": "after",
+"amount": "10 ml",
+"times_per_day": 3,
+"when": "morning afternoon night"
+},
+{
+"split": "desk3",
+"note": "Tab. Cilacar 10 mg 1-1-1 after food x 3d.",
+"days": 3,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 3,
+"when": "morning afternoon night"
+},
+{
+"split": "desk3",
+"note": "Syr. Cremaffin 5 ml 0-0-1 30 mins before food x 5d.",
+"days": 5,
+"food": "before",
+"amount": "5 ml",
+"times_per_day": 1,
+"when": "night"
+},
+{
+"split": "desk3",
+"note": "T. Emeset 4 mg 1-0-1 x 15d",
+"days": 15,
+"food": "after",
+"amount": "2.5 ml",
+"times_per_day": 1,
+"when": "afternoon",
+"person": true
+},
+{
+"split": "desk3",
+"note": "Cap. Evion 400 1-1-1-1 30 mins before food x 7/7.",
+"days": 7,
+"food": "before",
+"amount": "1 capsule",
+"times_per_day": 4,
+"when": "morning afternoon evening night"
+},
+{
+"split": "desk3",
+"note": "Syr. Cremaffin 2.5 ml OD, after meals, 28 days. Drink plenty of fluids.",
+"days": 28,
+"food": "after",
+"amount": "2.5 ml",
+"times_per_day": 1
+},
+{
+"split": "desk3",
+"note": "Tab. Cilacar 10 mg 0-2-0 x 10/7 AC. Stop if rash.",
+"days": 10,
+"food": "before",
+"amount": "2 tablet",
+"times_per_day": 1,
+"when": "afternoon"
+},
+{
+"split": "desk3",
+"note": "Tab. Glynase 5 mg 1-0-0, a/f, 1 wk.",
+"days": 7,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 1,
+"when": "morning"
+},
+{
+"split": "desk3",
+"note": "Tab. Cilacar 10 mg 1 tab TDS, b/f, 7 days. Drink plenty of fluids.",
+"days": 7,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 3
+},
+{
+"split": "desk3",
+"note": "Tab. Glynase 5 mg 1-1-1-1 after food x 10d. Do not drive.",
+"days": 10,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 4,
+"when": "morning afternoon evening night"
+},
+{
+"split": "desk3",
+"note": "Tab. Glynase 5 mg 1 tab once a week x 6 weeks 30 mins before food",
+"days": 30,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 2,
+"when": "morning night",
+"person": true
+},
+{
+"split": "desk3",
+"note": "Tab. Azee 500 0-0-1 AC x 7 days.",
+"days": 7,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 1,
+"when": "night"
+},
+{
+"split": "desk3",
+"note": "Syp. Benadryl 7.5 ml 0-1-0 30 mins before food x 7d.",
+"days": 7,
+"food": "before",
+"amount": "7.5 ml",
+"times_per_day": 1,
+"when": "afternoon"
+},
+{
+"split": "desk3",
+"note": "Tab. Rantac 150 1 tab BD x 14d b/f. Drink plenty of fluids.",
+"days": 14,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 2
+},
+{
+"split": "desk3",
+"note": "Tab. Stamlo 5 1-0-1 x 5 days",
+"days": 5,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 4,
+"when": "morning afternoon evening night",
+"person": true
+},
+{
+"split": "desk3",
+"note": "Cap. Nexpro 40 mg 1-0-2 x 7/7 AC",
+"days": 7,
+"food": "before",
+"amount": "7.5 ml",
+"times_per_day": 1,
+"when": "afternoon",
+"person": true
+},
+{
+"split": "desk3",
+"note": "Syp. Digene 5 ml 0-1-0 after food x 14d. Do not drive.",
+"days": 14,
+"food": "after",
+"amount": "5 ml",
+"times_per_day": 1,
+"when": "afternoon"
+},
+{
+"split": "desk3",
+"note": "Tab. Azee 500 1-1-1 after meals x 15d. Avoid alcohol.",
+"days": 15,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 3,
+"when": "morning afternoon night"
+},
+{
+"split": "desk3",
+"note": "Cap. Evion 400 1-0-1 x 10d before food. Drink plenty of fluids.",
+"days": 10,
+"food": "before",
+"amount": "1 capsule",
+"times_per_day": 2,
+"when": "morning night"
+},
+{
+"split": "desk3",
+"note": "Syp. Benadryl 7.5 ml 1-0-1 x 3 days b/f.",
+"days": 3,
+"food": "before",
+"amount": "7.5 ml",
+"times_per_day": 2,
+"when": "morning night"
+},
+{
+"split": "desk3",
+"note": "Cap. Nexpro 40 mg 1-0-1 before food",
+"days": 10,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 1,
+"when": "morning",
+"person": true
+},
+{
+"split": "desk3",
+"note": "Tab. Pantocid 40 mg 1-0-1 x 30d after meals, only if fever",
+"days": 30,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 1,
+"when": "morning",
+"person": true
+},
+{
+"split": "desk3",
+"note": "Tab Taxim O 200 1 tab alternate days x 3 days after food",
+"days": 3,
+"food": "after",
+"amount": "2 capsule",
+"times_per_day": 2,
+"person": true
+},
+{
+"split": "desk3",
+"note": "Tab. Okacet 10 mg 1-1-1-1, before food, 5/7.",
+"days": 5,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 4,
+"when": "morning afternoon evening night"
+},
+{
+"split": "desk3",
+"note": "Syr. Cremaffin 5 ml 1-0-1, AC, 30 days. Complete the course.",
+"days": 30,
+"food": "before",
+"amount": "5 ml",
+"times_per_day": 2,
+"when": "morning night"
+},
+{
+"split": "desk3",
+"note": "Syp. Ibugesic 100 mg/5 ml, 2.5 ml 0-0-1, after food, 5 days.",
+"days": 5,
+"food": "after",
+"amount": "2.5 ml",
+"times_per_day": 1,
+"when": "night"
+},
+{
+"split": "desk3",
+"note": "Tab Taxim O 200 1 tab HS x 14 days after meals.",
+"days": 14,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 1,
+"when": "bedtime"
+},
+{
+"split": "desk3",
+"note": "Syp. Ibugesic 100 mg/5 ml, 2.5 ml 0-0-1 before food x 7d.",
+"days": 7,
+"food": "before",
+"amount": "2.5 ml",
+"times_per_day": 1,
+"when": "night"
+},
+{
+"split": "desk3",
+"note": "Cap. Rablet D 1-0-2 x 14 days b/f",
+"days": 14,
+"food": "before",
+"amount": "5 ml",
+"times_per_day": 3,
+"when": "morning afternoon night",
+"person": true
+},
+{
+"split": "desk3",
+"note": "Syp. Alex 7.5 ml 1-0-0 b/f x 5 days. Do not drive.",
+"days": 5,
+"food": "before",
+"amount": "7.5 ml",
+"times_per_day": 1,
+"when": "morning"
+},
+{
+"split": "desk3",
+"note": "Tab. Rantac 150 1 tab OD PC x 3 days.",
+"days": 3,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 1
+},
+{
+"split": "desk3",
+"note": "Tab. Limcee 500 mg 0-1-0 x 3/7 AC. Avoid alcohol.",
+"days": 3,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 1,
+"when": "afternoon"
+},
+{
+"split": "desk3",
+"note": "Cap. Rablet D 2-2-2 x 5d AC.",
+"days": 5,
+"food": "before",
+"amount": "2 capsule",
+"times_per_day": 3,
+"when": "morning afternoon night"
+},
+{
+"split": "desk3",
+"note": "Tab. Okacet 10 mg 2-0-2 PC x 28d. Complete the course.",
+"days": 28,
+"food": "after",
+"amount": "2 tablet",
+"times_per_day": 2,
+"when": "morning night"
+},
+{
+"split": "desk3",
+"note": "Syp. Digene 7.5 ml 1-0-0, 30 mins before food, 10 days.",
+"days": 10,
+"food": "before",
+"amount": "7.5 ml",
+"times_per_day": 1,
+"when": "morning"
+},
+{
+"split": "desk3",
+"note": "Tab. Okacet 10 mg 0-1-0 PC x 30 days.",
+"days": 30,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 1,
+"when": "afternoon"
+},
+{
+"split": "desk3",
+"note": "Tab. Rantac 150 1-0-1, after food, 28d.",
+"days": 28,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 2,
+"when": "morning night"
+},
+{
+"split": "desk3",
+"note": "Tab. Pantocid 40 mg 2 tab BD PC x 5 days. Avoid alcohol.",
+"days": 5,
+"food": "after",
+"amount": "2 tablet",
+"times_per_day": 2
+},
+{
+"split": "desk3",
+"note": "Cap. Rablet D 1 cap HS x 15 days after food. Drink plenty of fluids.",
+"days": 15,
+"food": "after",
+"amount": "1 capsule",
+"times_per_day": 1,
+"when": "bedtime"
+},
+{
+"split": "desk3",
+"note": "Cap. Evion 400 1-1-1 before food x 15 days. Do not drive.",
+"days": 15,
+"food": "before",
+"amount": "1 capsule",
+"times_per_day": 3,
+"when": "morning afternoon night"
+},
+{
+"split": "desk3",
+"note": "Tab. Pantocid 40 mg SOS for pain",
+"days": 7,
+"food": "before",
+"amount": "7.5 ml",
+"times_per_day": 1,
+"when": "morning",
+"person": true
+},
+{
+"split": "desk3",
+"note": "Tab. Azee 500 0-0-1, PC, 5d.",
+"days": 5,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 1,
+"when": "night"
+},
+{
+"split": "desk3",
+"note": "Tab. Pantocid 40 mg 0-2-0 x 5 days b/f. Stop if rash.",
+"days": 5,
+"food": "before",
+"amount": "2 tablet",
+"times_per_day": 1,
+"when": "afternoon"
+},
+{
+"split": "desk3",
+"note": "Tab. Pantocid 40 mg 1-0-1 AC x 10/7. Avoid alcohol.",
+"days": 10,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 2,
+"when": "morning night"
+},
+{
+"split": "desk3",
+"note": "Tab. Limcee 500 mg 1-0-1 x 14/7 a/f. Complete the course.",
+"days": 14,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 2,
+"when": "morning night"
+},
+{
+"split": "desk3",
+"note": "Syp. Benadryl 10 ml every 12 hrs x 10 days AC. Avoid alcohol.",
+"days": 10,
+"food": "before",
+"amount": "10 ml",
+"times_per_day": 2
+},
+{
+"split": "desk3",
+"note": "Tab. Limcee 500 mg 1 tab TDS, PC, 3d.",
+"days": 3,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 3
+},
+{
+"split": "desk3",
+"note": "Cap. Rablet D 0-1-0, PC, 14/7.",
+"days": 14,
+"food": "after",
+"amount": "1 capsule",
+"times_per_day": 1,
+"when": "afternoon"
+},
+{
+"split": "desk3",
+"note": "Syp. Digene 7.5 ml 1-0-0, PC, 3d.",
+"days": 3,
+"food": "after",
+"amount": "7.5 ml",
+"times_per_day": 1,
+"when": "morning"
+},
+{
+"split": "desk3",
+"note": "Syp. Benadryl 5 ml 1-1-1-1 x 10d after meals. Do not drive.",
+"days": 10,
+"food": "after",
+"amount": "5 ml",
+"times_per_day": 4,
+"when": "morning afternoon evening night"
+},
+{
+"split": "desk3",
+"note": "Tab. Stamlo 5 0-0-2 x 5 days b/f. Drink plenty of fluids.",
+"days": 5,
+"food": "before",
+"amount": "2 tablet",
+"times_per_day": 1,
+"when": "night"
+},
+{
+"split": "desk3",
+"note": "Syr. Cremaffin 7.5 ml QID, PC, 14 days.",
+"days": 14,
+"food": "after",
+"amount": "7.5 ml",
+"times_per_day": 4
+},
+{
+"split": "desk3",
+"note": "Syp. Benadryl 5 ml 1-0-0 AC x 3 days. Stop if rash.",
+"days": 3,
+"food": "before",
+"amount": "5 ml",
+"times_per_day": 1,
+"when": "morning"
+},
+{
+"split": "desk3",
+"note": "T. Emeset 4 mg 1 tab every 8 hours 30 mins before food x 1 wk. Complete the course.",
+"days": 7,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 3
+},
+{
+"split": "desk3",
+"note": "Cap. Nexpro 40 mg 0-2-0 x 15/7 30 mins before food.",
+"days": 15,
+"food": "before",
+"amount": "2 capsule",
+"times_per_day": 1,
+"when": "afternoon"
+},
+{
+"split": "desk3",
+"note": "Tab. Azee 500 1 tab alternate days x 3 days b/f",
+"days": 3,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 1,
+"when": "night",
+"person": true
+},
+{
+"split": "desk3",
+"note": "Tab. Okacet 10 mg x 1 month after meals",
+"days": 30,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 3,
+"when": "morning afternoon night",
+"person": true
+},
+{
+"split": "desk3",
+"note": "Tab. Rantac 150 SOS for pain",
+"days": 14,
+"food": "before",
+"amount": "7.5 ml",
+"times_per_day": 1,
+"when": "morning",
+"person": true
+},
+{
+"split": "desk3",
+"note": "Syr. Cremaffin 2.5 ml 1-0-0, after food, 7d.",
+"days": 7,
+"food": "after",
+"amount": "2.5 ml",
+"times_per_day": 1,
+"when": "morning"
+},
+{
+"split": "desk3",
+"note": "Cap. Evion 400 1-0-1 x 3 days then 1-0-0 x 3 days after meals",
+"days": 10,
+"food": "after",
+"amount": "7.5 ml",
+"times_per_day": 3,
+"when": "morning afternoon night",
+"person": true
+},
+{
+"split": "desk3",
+"note": "Tab. Limcee 500 mg 0-2-0 x 10 days after meals. Stop if rash.",
+"days": 10,
+"food": "after",
+"amount": "2 tablet",
+"times_per_day": 1,
+"when": "afternoon"
+},
+{
+"split": "desk3",
+"note": "Tab. Limcee 500 mg 1 tab BD, after food, 5d.",
+"days": 5,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 2
+},
+{
+"split": "desk3",
+"note": "Tab. Combiflam 0-1-0, after meals, 7 days. Complete the course.",
+"days": 7,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 1,
+"when": "afternoon"
+},
+{
+"split": "desk3",
+"note": "Tab. Okacet 10 mg 1 tab every 8 hours, 30 mins before food, 28d.",
+"days": 28,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 3
+},
+{
+"split": "desk3",
+"note": "Tab. Combiflam 1-0-1 x 7d",
+"days": 7,
+"food": "before",
+"amount": "10 ml",
+"times_per_day": 1,
+"when": "afternoon",
+"person": true
+},
+{
+"split": "desk3",
+"note": "Tab. Rantac 150 0-1-0 x 5/7 a/f. Complete the course.",
+"days": 5,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 1,
+"when": "afternoon"
+},
+{
+"split": "desk3",
+"note": "Syp. Alex 7.5 ml 1-1-1, AC, 28 days.",
+"days": 28,
+"food": "before",
+"amount": "7.5 ml",
+"times_per_day": 3,
+"when": "morning afternoon night"
+},
+{
+"split": "desk3",
+"note": "Syp. Alex 5 ml 0-1-0 PC x 2 wks. Do not drive.",
+"days": 14,
+"food": "after",
+"amount": "5 ml",
+"times_per_day": 1,
+"when": "afternoon"
+},
+{
+"split": "desk3",
+"note": "Tab. Okacet 10 mg 2 tab OD before food x 30/7.",
+"days": 30,
+"food": "before",
+"amount": "2 tablet",
+"times_per_day": 1
+},
+{
+"split": "desk3",
+"note": "Cap. Rablet D 1-0-1 b/f",
+"days": 7,
+"food": "before",
+"amount": "7.5 ml",
+"times_per_day": 2,
+"when": "morning night",
+"person": true
+},
+{
+"split": "desk3",
+"note": "Tab. Okacet 10 mg x 30/7 a/f",
+"days": 30,
+"food": "after",
+"amount": "5 ml",
+"times_per_day": 1,
+"when": "afternoon",
+"person": true
+},
+{
+"split": "desk3",
+"note": "Tab. Rantac 150 0-1-0, before food, 15d. Do not drive.",
+"days": 15,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 1,
+"when": "afternoon"
+},
+{
+"split": "desk3",
+"note": "Tab. Limcee 500 mg 2 tab TDS after food x 14/7.",
+"days": 14,
+"food": "after",
+"amount": "2 tablet",
+"times_per_day": 3
+},
+{
+"split": "desk3",
+"note": "Syp. Benadryl 7.5 ml HS before food x 2 wks.",
+"days": 14,
+"food": "before",
+"amount": "7.5 ml",
+"times_per_day": 1,
+"when": "bedtime"
+},
+{
+"split": "desk3",
+"note": "Syp. Alex 7.5 ml 1-1-1-1, before food, 3d. Drink plenty of fluids.",
+"days": 3,
+"food": "before",
+"amount": "7.5 ml",
+"times_per_day": 4,
+"when": "morning afternoon evening night"
+},
+{
+"split": "desk3",
+"note": "Tab. Pantocid 40 mg 2 tab TDS, 30 mins before food, 10/7. Drink plenty of fluids.",
+"days": 10,
+"food": "before",
+"amount": "2 tablet",
+"times_per_day": 3
+},
+{
+"split": "desk3",
+"note": "Syp. Digene 10 ml 0-0-1, after food, 30/7.",
+"days": 30,
+"food": "after",
+"amount": "10 ml",
+"times_per_day": 1,
+"when": "night"
+},
+{
+"split": "desk3",
+"note": "Tab. Azee 500 SOS for pain",
+"days": 15,
+"food": "after",
+"amount": "2.5 ml",
+"times_per_day": 2,
+"person": true
+},
+{
+"split": "desk3",
+"note": "Syr. Cremaffin 7.5 ml 0-1-0 30 mins before food x 15d.",
+"days": 15,
+"food": "before",
+"amount": "7.5 ml",
+"times_per_day": 1,
+"when": "afternoon"
+},
+{
+"split": "desk3",
+"note": "Tab. Combiflam 1-1-1 after meals x 3d. Complete the course.",
+"days": 3,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 3,
+"when": "morning afternoon night"
+},
+{
+"split": "desk3",
+"note": "Tab. Glynase 5 mg 1-0-0 x 4 wks b/f. Avoid alcohol.",
+"days": 28,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 1,
+"when": "morning"
+},
+{
+"split": "desk3",
+"note": "Cap. Nexpro 40 mg 1 cap every 12 hrs after food x 30d.",
+"days": 30,
+"food": "after",
+"amount": "1 capsule",
+"times_per_day": 2
+},
+{
+"split": "desk3",
+"note": "Tab. Combiflam 1 tab QID, PC, 7 days.",
+"days": 7,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 4
+},
+{
+"split": "desk3",
+"note": "Tab. Pantocid 40 mg 1 tab once a week x 6 weeks b/f",
+"days": 30,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 2,
+"when": "morning night",
+"person": true
+},
+{
+"split": "desk3",
+"note": "Tab. Glynase 5 mg 1 tab once a week x 6 weeks b/f",
+"days": 7,
+"food": "before",
+"amount": "7.5 ml",
+"times_per_day": 2,
+"when": "morning night",
+"person": true
+},
+{
+"split": "desk3",
+"note": "Cap. Evion 400 1 cap OD PC x 10d. Avoid alcohol.",
+"days": 10,
+"food": "after",
+"amount": "1 capsule",
+"times_per_day": 1
+},
+{
+"split": "desk3",
+"note": "Cap. Evion 400 1-0-0 PC x 10/7.",
+"days": 10,
+"food": "after",
+"amount": "1 capsule",
+"times_per_day": 1,
+"when": "morning"
+},
+{
+"split": "desk3",
+"note": "Syp. Digene 7.5 ml HS x 1 month after food.",
+"days": 30,
+"food": "after",
+"amount": "7.5 ml",
+"times_per_day": 1,
+"when": "bedtime"
+},
+{
+"split": "desk3",
+"note": "Tab. Cilacar 10 mg x 7 days after food",
+"days": 7,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 1,
+"when": "night",
+"person": true
+},
+{
+"split": "desk3",
+"note": "Tab Taxim O 200 0-2-0 x 14d before food. Avoid alcohol.",
+"days": 14,
+"food": "before",
+"amount": "2 tablet",
+"times_per_day": 1,
+"when": "afternoon"
+},
+{
+"split": "desk3",
+"note": "Tab. Cilacar 10 mg 1-1-1-1 before food x 3d.",
+"days": 3,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 4,
+"when": "morning afternoon evening night"
+},
+{
+"split": "desk3",
+"note": "Cap. Nexpro 40 mg BD x 3d after food",
+"days": 3,
+"food": "after",
+"amount": "10 ml",
+"times_per_day": 2,
+"when": "morning night",
+"person": true
+},
+{
+"split": "desk3",
+"note": "Tab. Limcee 500 mg 0-1-0, after food, 28 days.",
+"days": 28,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 1,
+"when": "afternoon"
+},
+{
+"split": "desk3",
+"note": "Tab. Pantocid 40 mg 1 tab every 12 hrs, before food, 7/7.",
+"days": 7,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 2
+},
+{
+"split": "desk3",
+"note": "Syp. Benadryl 7.5 ml 0-1-0 x 30 days after meals. Do not drive.",
+"days": 30,
+"food": "after",
+"amount": "7.5 ml",
+"times_per_day": 1,
+"when": "afternoon"
+},
+{
+"split": "desk3",
+"note": "Cap. Evion 400 0-0-1, b/f, 3d.",
+"days": 3,
+"food": "before",
+"amount": "1 capsule",
+"times_per_day": 1,
+"when": "night"
+},
+{
+"split": "desk3",
+"note": "Tab. Pantocid 40 mg 1-0-0 b/f x 5d.",
+"days": 5,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 1,
+"when": "morning"
+},
+{
+"split": "desk3",
+"note": "Cap. Rablet D 1 tab alternate days x 30d a/f",
+"days": 30,
+"food": "after",
+"amount": "1 capsule",
+"times_per_day": 1,
+"when": "morning",
+"person": true
+},
+{
+"split": "desk3",
+"note": "Cap. Evion 400 1-1-1-1, AC, 5d.",
+"days": 5,
+"food": "before",
+"amount": "1 capsule",
+"times_per_day": 4,
+"when": "morning afternoon evening night"
+},
+{
+"split": "desk3",
+"note": "Cap. Nexpro 40 mg 1 cap every 8 hours x 30 days AC. Complete the course.",
+"days": 30,
+"food": "before",
+"amount": "1 capsule",
+"times_per_day": 3
+}
+]

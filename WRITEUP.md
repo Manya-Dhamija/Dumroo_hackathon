@@ -24,7 +24,7 @@ task. One proven fault costs half, and an owner's new agents start no higher tha
 - *Realistic prescriptions, 130 new lines:* 94 of 100 complete ones approved, **0 of 130 unsafe**, 30 of 30 others sent to a person. **We missed one mark:** honest agents were blamed on 4 lines (limit 3).
 - *Does blindness help?* On 160 notes with a fact missing, the blind reader noticed 119, a reader who had seen the original 35. **But two much larger models did not need it**
   (24 of 24 and 30 of 32 after seeing the original), so we claim this only for small models.
-- *Attacks:* later rounds still got through at first: 12 of 28, 9 of 20, and 9 dangerous lines of 40, including "Do not take Tab. A". All 100 now fail, but we fixed them knowing them. New ones may work.
+- *Attacks:* later rounds still got through at first: 12 of 28, 9 of 20, 9 dangerous lines of 40 (including "Do not take Tab. A") and 14 of 29 written with only permitted words. All 116 now fail, but we fixed them knowing them. New ones may work.
 
 **What we left out, and why.** "If needed", weekly and changing doses go to a person, because four facts cannot describe them. Agents run on one computer and scores are lost on
 restart; we spent the time on attacks instead. We do not check whether medicines are safe together. One person secretly running several approved owners could still weaken trust.

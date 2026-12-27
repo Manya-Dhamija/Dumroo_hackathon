@@ -160,6 +160,7 @@ _PHRASES = {
     "days": rf"(?!an?\s)(?:{_NUMBER})[\s-]*(?:days?|weeks?|months?)\b",
     "food": r"\b(?:before|after)\s+(?:(?:your|a|the|each|every)\s+)?(?:food|meals?|eating|breakfast|lunch|dinner)|empty stomach|post meals",
 }
+PLAIN_AMOUNT = _PHRASES["amount"]
 PLAIN_FACT = "|".join(f"(?:{phrase})" for phrase in _PHRASES.values())
 _READERS = {"amount": lambda words: _amount(words, words), "times_per_day": _times,
             "days": lambda words: _days(words, words), "food": _food}

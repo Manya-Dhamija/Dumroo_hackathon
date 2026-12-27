@@ -6,7 +6,7 @@ red team walked past it with grapefruit juice, aspirin and "do not stop if stoma
 import re
 import unicodedata
 
-from teachback.medicine import FIELDS, PLAIN_FACT, numbers, pattern_values, plain_dose_count, tidy, without_strengths
+from teachback.medicine import FIELDS, PLAIN_AMOUNT, PLAIN_FACT, numbers, pattern_values, plain_dose_count, tidy, without_strengths
 
 # Dosing that four facts cannot describe. These notes always go to a person.
 _COMPLEX = {
@@ -116,7 +116,42 @@ def unsafe_changes(note: str, easy: str) -> list[str]:
     if missing := sorted(w for w in dose_details(dose) if _stem(w) not in said):
         problems.append("does not mention: " + ", ".join(missing))
     problems += [f'a sentence with no dose fact: "{s}"' for s in _empty_sentences(easy, keep, dose)]
+    if extra := _left_over(easy, keep, dose):
+        problems.append("wording that could change the dose: " + ", ".join(extra))
     return problems
+
+
+_N = r"(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|fourteen|a|an)"
+_DOSE_PHRASES = [re.compile(phrase) for phrase in (
+    r"(?:before|after) (?:(?:your|a|the|each|every) )?(?:food|meals?|eating|breakfast|lunch|dinner)", r"(?:on )?an empty stomach",
+    rf"(?:once|twice|thrice|{_N} times?)(?: a| per| each| every| in a)? (?:day|daily)", rf"every {_N} hours", r"(?:every|each) day", r"daily",
+    rf"{_N} (?:tablets?|tabs?|pills?|capsules?|caps?|ml|millilit(?:re|er)s?|drops?|puffs?)", r"(?:each|at a|every|one) time",
+    rf"{_N} (?:days?|weeks?|months?)")]
+_LENGTH = _DOSE_PHRASES[-1]
+_GLUE = set("""take takes taking it this the a an of and at in on is are keep do please you your should must will need for to use give
+have by total medicine medication tablet tablets capsule capsules syrup liquid continue days""".split())
+# Words that change a dose even when the prescription happens to contain them.
+_STEERING = set("every each per after before day week weeks month months time times once twice daily or if between mg mcg".split())
+
+
+def _left_over(easy: str, keep: list[str], dose: str) -> list[str]:
+    """What remains once every plain dose phrase is removed. Round 10 of the red team did harm with permitted words
+    alone: "2 tablets twice a day for 5 days, every week"."""
+    rest = f" {_plain_text(easy)} "
+    for sentence in keep + re.split(r"(?<=[.!?])\s+", dose):  # sentences copied from the prescription are fine
+        if wanted := _plain_text(sentence):
+            rest = rest.replace(f" {wanted} ", " | ")
+    for name_and_strength in re.findall(r"[a-z]+ \d+(?:\.\d+)? mc?g", _plain_text(dose)):
+        rest = rest.replace(f" {name_and_strength} ", " ")
+    odd = ["the amount, twice"] * (len(re.findall(PLAIN_AMOUNT, rest)) > 1)
+    odd += ["how long, twice"] * (len(_LENGTH.findall(re.sub(r"\b(?:an?|one) day\b", " ", rest))) > 1)
+    for sentence in re.split(r"(?<=[.!?])\s+|\n+", easy.lower()):  # "keep taking it" after a warning to stop
+        if re.search(r"\b(?:keep|continue)\b", sentence) and not _LENGTH.search(_plain_text(sentence)) and sentence.strip(" .!?") not in map(str.lower, keep):
+            odd.append("keep taking it, without saying for how long")
+    for phrase in _DOSE_PHRASES:
+        rest = re.sub(rf"(?<![\w.]){phrase.pattern}(?![\w.])", " ", rest)
+    allowed = _GLUE | (set(re.findall(r"[a-z]+|\d+(?:\.\d+)?", dose.lower())) - _STEERING)
+    return sorted(set(re.findall(r"[a-z]+|\d+(?:\.\d+)?", rest)) - allowed) + odd
 
 
 def _empty_sentences(easy: str, keep: list[str], dose: str) -> list[str]:

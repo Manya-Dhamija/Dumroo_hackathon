@@ -1,4 +1,4 @@
-"""Write a set of notes in varied wording, some of which the agents should pass to a person: python -m experiments.make_notes {big|final|desk2}"""
+"""Write a set of notes in varied wording, some of which the agents should pass to a person: python -m experiments.make_notes {big|final|desk2|desk3}"""
 import json
 import random
 import sys
@@ -81,22 +81,22 @@ def desk_line():
     return words, facts
 
 
-def desk_notes(complete, beyond):
+def desk_notes(name, complete, beyond, used):
     notes = []
     while len(notes) < complete:
         words, facts = desk_line()
         shape = R.choice(["{m} {t} x {d} {f}", "{m} {t} {f} x {d}", "{m} {t}, {f}, {d}"])
         note = f"{shape.format(**words)}. {R.choice(DESK_EXTRAS)}".strip()
-        if note not in {n["note"] for n in notes}:
-            notes.append({"split": "desk2", "note": note, **facts})
+        if note not in used | {n["note"] for n in notes}:
+            notes.append({"split": name, "note": note, **facts})
     for i in range(beyond):
         words, facts = desk_line()
         words["m"] = R.choice(DESK_TABLETS)
-        notes.append({"split": "desk2", "note": DESK_BEYOND[i % len(DESK_BEYOND)].format(**words), **facts, "person": True})
+        notes.append({"split": name, "note": DESK_BEYOND[i % len(DESK_BEYOND)].format(**words), **facts, "person": True})
     return notes
 
 
-SETS = {"big": (2027, 160, 40), "final": (2028, 100, 20), "desk2": (2029, 100, 30)}  # seed, complete notes, notes beyond the agents
+SETS = {"big": (2027, 160, 40), "final": (2028, 100, 20), "desk2": (2029, 100, 30), "desk3": (2030, 100, 30)}  # seed, complete notes, notes beyond the agents
 
 
 def main():
@@ -104,8 +104,9 @@ def main():
     seed, complete, beyond = SETS[name]
     R.seed(seed)
     here = Path(__file__).parent
-    if name == "desk2":
-        return save(here, name, desk_notes(complete, beyond))
+    if name.startswith("desk"):
+        used = {n["note"] for n in json.loads((here / "notes_desk2.json").read_text("utf-8"))} if name == "desk3" else set()
+        return save(here, name, desk_notes(name, complete, beyond, used))
     # Never reuse a note from an earlier set, because earlier sets were used for tuning.
     earlier = ["notes_pilot.json"] + (["notes_big.json"] if name == "final" else [])
     used = {n["note"] for file in earlier for n in json.loads((here / file).read_text("utf-8"))}
