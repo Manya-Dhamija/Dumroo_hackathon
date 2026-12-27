@@ -60,3 +60,13 @@ def test_the_same_medicine_twice_goes_to_a_person():
 
 def test_numbering_is_dropped_but_doses_are_kept():
     assert split_prescription("1. Tab. A\n\n2) Tab. B\n- 5 ml C\n1 tablet D") == ["Tab. A", "Tab. B", "5 ml C", "1 tablet D"]
+
+
+def test_two_strengths_of_one_medicine_go_to_a_person():
+    card, _ = fill("Tab. Crocin 500 1-1-1 x 3d PC", "Tab. Crocin 650 1-1-1 x 3d PC")
+    assert not any(item.verified for item in card.items) and "more than once" in card.items[0].result.reason
+
+
+def test_od_on_eye_drops_is_never_guessed():
+    card, _ = fill("Moxiflox eye drops 1 drop OD x 5 days after food")
+    assert "times per day" in card.items[0].result.reason

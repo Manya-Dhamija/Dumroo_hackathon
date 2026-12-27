@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 from teachback.medicine import FIELDS, Dose, change_one_fact, find_faults, pattern_values, without_evidence
 from teachback.network import FRONT_DESK, Network, Refused
-from teachback.safety import split_note, unsafe_changes, why_a_person_is_needed
+from teachback.safety import NOT_MENTIONED, split_note, unsafe_changes, why_a_person_is_needed
 from teachback.shorthand import expand
 
 MAX_TRIES = 3  # versions one team may write
@@ -205,8 +205,8 @@ def audit(note: str, easy: str, verdict: dict, heard: Dose) -> dict[str, str]:
     if invented := without_evidence(heard, dose_text):
         faults.setdefault("reader", f"reported {_names(invented)}, which the text does not say")
     changes = unsafe_changes(note, easy)
-    if changes:
-        faults.setdefault("explainer", f"handed in text with {'; '.join(changes)}")
+    if added := [c for c in changes if not c.startswith(NOT_MENTIONED)]:
+        faults.setdefault("explainer", f"handed in text with {'; '.join(added)}")
     honest = original.differences(heard) + changes
     if verdict["approved"] and honest:
         faults.setdefault("checker", f"approved a text with problems: {_names(honest)}")

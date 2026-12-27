@@ -13,7 +13,7 @@ _COMPLEX = {
     "a range instead of one number": r"\d\s*(?:-|to|or)\s*\d|\b(?:one|two|three|four|five|six)\s+(?:to|or)\s+(?:two|three|four|five|six|seven)\b",
     "a medicine that is not taken every day": r"every (?:other|second|alternate|third) day|alternate days?|weekly|(?:a|per|each|every) (?:week|month)\b|monthly|\b(?:mon|tues|wednes|thurs|fri|satur|sun)days?\b|\bqod\b",
     "a medicine taken only when needed": r"(?:as|when|if|only if) (?:needed|required|necessary)|\bprn\b|\bsos\b|for pain only|\b(?:till|until)\b",
-    "a dose that changes": r"\bthen (?:take |reduce |increase )?\d|\bthen (?:one|two|three)\b|\b(?:taper|increase|reduce|decrease|loading dose|repeat)|for the first|\bstat\b|\bhs\b",
+    "a dose that changes": r"\bthen\b(?! (?:see|review|visit)\b)|\bfollowed by\b|\b(?:taper|increase|reduce|decrease|loading dose|repeat)|for the first|\bstat\b|\bhs\b",
     "a medicine that was stopped": r"^\W*(?:stop|hold|omit|skip|avoid|do not|don't|no)\b|\bdiscontinue|\bcancel|\bwithh[eo]ld|\bon hold\b",
     "a changed dose": r"\b(?:0\.5|double|twice|triple) (?:the |a )?(?:usual |normal )?dose\b",
     "a number written with a comma": r"\d,\d",  # 2,5 ml was once read as 5 ml, twice the dose
@@ -32,6 +32,7 @@ _UNDERSTOOD = re.compile(r"(?<![\d./+*#(-])(?:\d+(?:\.\d+)? (?:tablets?|tabs?|pi
 _NAME = re.compile(r"^(?:Tablet|Capsule|Syrup) [A-Z][a-z]+ \d+(?=(?:[ ,]|\.(?!\d))(?!tab|cap|ml|drop|puff|time|day|week|month))|\b[A-WYZ]\d+\b")
 _ENDS_EARLY = re.compile(r"\b(?:stop|finish|end|only|exceed)\b.*\d+ (?:day|week|month)")
 _ONE_MEAL = re.compile(r"\b(?:before|after) (?:breakfast|lunch|dinner)\b")
+NOT_MENTIONED = "does not mention"  # reason enough to reject a text, but no proof that anyone cheated
 _CONDITION = re.compile(r"\b(?:if|unless|except|only when|provided|in case)\b")
 _INSTRUCTION = re.compile(r"\b(?:stop|avoid|do not|don't|never|not|shake|keep|store|finish|complete|see|call|review|follow|return)\b")
 # Words that say when or how to take a dose, even where they could pass for part of a name.
@@ -100,6 +101,8 @@ def _not_understood(dose: str) -> list[str]:
 
 def _something_odd(note: str, dose: str) -> str | None:
     """Lines that can be read, but look like a slip of the pen."""
+    if re.match(r"\d+ (?i:tab|cap)[a-z]*\.? [A-Z]", note):
+        return "it starts with a number that could be a list number or an amount"
     forms = _FORM.findall(note)
     if len(forms) > 1:
         return "it names more than one medicine"
@@ -143,7 +146,7 @@ def unsafe_changes(note: str, easy: str) -> list[str]:
         problems.append("words the note does not support: " + ", ".join(new))
     said = {_stem(w) for w in re.findall(r"[a-z]+", rest)}
     if missing := sorted(w for w in dose_details(dose) if _stem(w) not in said):
-        problems.append("does not mention: " + ", ".join(missing))
+        problems.append(f"{NOT_MENTIONED}: " + ", ".join(missing))
     problems += [f'a sentence with no dose fact: "{s}"' for s in _empty_sentences(easy, keep, dose)]
     if extra := _left_over(easy, keep, dose):
         problems.append("wording that could change the dose: " + ", ".join(extra))

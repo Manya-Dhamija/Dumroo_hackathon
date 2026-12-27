@@ -5,12 +5,13 @@ from dataclasses import dataclass, field
 
 from teachback.medicine import Dose
 from teachback.network import Network
+from teachback.shorthand import usual_capitals
 from teachback.task import Result, explain_medicine
 
 MAX_MEDICINES = 10
 _FORM = r"(?:(?:Tablet|Tab|Capsule|Cap|Syrup|Syp|Syr|T)\b\.?\s*)?"
 _NAME = re.compile(rf"^{_FORM}([A-Z][\w-]*(?: (?!(?:OD|BD|BID|TDS|TID|QID|HS|SOS|AC|PC|Take|Two|One|Half)\b)[A-Z][\w-]*)*"
-                   r"(?: \d+(?:\.\d+)?(?: ?(?:mg|mcg|g)\b)?(?! ?(?:ml|tab|cap|drop|-)))?)")
+                   r"(?: \d+(?:\.\d+)?(?: ?(?i:mg|mcg|g)\b)?(?! ?(?:ml|tab|cap|drop|-)))?)")
 
 
 @dataclass
@@ -22,8 +23,13 @@ class Item:
 
     @property
     def name(self) -> str:
-        match = _NAME.match(self.original)
+        match = _NAME.match(usual_capitals(self.original))
         return match[1].strip() if match else self.original
+
+    @property
+    def medicine(self) -> str:
+        """The name without its strength: Crocin 500 and Crocin 650 are the same medicine."""
+        return re.sub(r" \d.*", "", self.name).lower()
 
     @property
     def verified(self) -> bool:
@@ -38,18 +44,18 @@ class Card:
 
 def split_prescription(text: str) -> list[str]:
     """One medicine per line. Numbering such as "1." or "-" is dropped."""
-    lines = [re.sub(r"^\s*(?:\d+\s*[.)]\s+|[-*•]\s*)", "", line).strip() for line in text.splitlines()]
+    lines = [re.sub(r"^\s*(?:\(?\d+\s*[.)]\s+|[-*•]\s*)", "", line).strip() for line in text.splitlines()]
     return [line for line in lines if line]
 
 
 def fill_card(card: Card, network: Network, workers: dict, rng: random.Random | None = None) -> Card:
     """Have the network explain each medicine in turn. What it cannot prove safe is left for a pharmacist."""
-    names = [item.name.lower() for item in card.items]
+    names = [item.medicine for item in card.items]
     for item in card.items:
         if network.halted:
             item.result = Result("", "stopped", reason="a person has stopped the network")
-        elif names.count(item.name.lower()) > 1:
-            item.result = Result("", "needs a person", reason=f"{item.name} is on the prescription more than once")
+        elif names.count(item.medicine) > 1:
+            item.result = Result("", "needs a person", reason=f"{item.medicine.capitalize()} is on the prescription more than once")
         else:
             item.result = explain_medicine(network, workers, item.original, rng)
             item.dose = _agreed_dose(network, item.result)

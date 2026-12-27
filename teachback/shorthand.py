@@ -13,14 +13,15 @@ _MEANINGS = [(re.compile(pattern, flags), meaning) for pattern, meaning, flags i
     (r"\b(\d+)\s*d\b", r"\1 days", re.I),
     (r"\b(\d+)\s*wks?\b", r"\1 weeks", re.I),
     (r"\bmins?\b\.?", "minutes", re.I),
-    (r"\bOD\b", "once daily", 0),
+    (r"\b(?:OD|od)\b", "once daily", 0),
     (r"\b(?:BD|BID)\b", "twice daily", re.I),
     (r"\b(?:TDS|TID)\b", "3 times daily", re.I),
     (r"\b(?:QID|QDS)\b", "4 times daily", re.I),
-    (r"\bAC\b|\bb/f\b", "before food", 0),
-    (r"\bPC\b|\ba/f\b", "after food", 0),
+    (r"\bAC\b|(?<!\d )\bac\b|\bb/f\b", "before food", 0),
+    (r"\bPC\b|(?<!\d )\bpc\b|\ba/f\b", "after food", 0),
     (r"\bA/D\b", "on alternate days", 0),
 )]
+_ANY_CASE = re.compile(r"^(tablet|tab|capsule|cap|syrup|syp|syr)\b(\.?)\s*([a-z][\w-]*)", re.I)
 _COUNT = r"(?:\d+(?:\.\d+)?(?:/\d)?|½)"
 _DAY_PATTERN = re.compile(rf"(?<![\d/½-]){_COUNT}(?:\s?-\s?{_COUNT}){{2,3}}(?![\d/½-])")
 _PARTS = {3: ("in the morning", "in the afternoon", "at night"),
@@ -30,9 +31,14 @@ _EVERY = re.compile(r"\bevery\s+(\d+|two|three|four|six|eight|twelve)\s*h(?:ou)?
 _HOURS = {"two": 2, "three": 3, "four": 4, "six": 6, "eight": 8, "twelve": 12}
 
 
+def usual_capitals(line: str) -> str:
+    """"TAB. CROCIN" and "tab crocin" as "Tab. Crocin", because capitals are how code tells names from instructions."""
+    return _ANY_CASE.sub(lambda m: f"{m[1].capitalize()}{m[2]} {m[3] if m[3][1:].lower() != m[3][1:] and not m[3].isupper() else m[3].capitalize()}", line)
+
+
 def expand(note: str) -> str:
     """The same instructions without shorthand. Running it twice changes nothing."""
-    note = " ".join(note.split())
+    note = usual_capitals(" ".join(note.split()))
     form = next((f for f, short in _FORMS.items() if re.match(rf"{short}\b\.?\s", note)), None)
     if form:
         note = re.sub(rf"^{_FORMS[form]}\b\.?\s+", f"{form.capitalize()} ", note)
@@ -40,6 +46,8 @@ def expand(note: str) -> str:
     if not when and re.search(r"\bHS\b", note):  # with 1-0-0 as well, the two may disagree, so a person decides
         note, when = re.sub(r"\bHS\b", "once daily", note), "Take it at bedtime."
     for pattern, meaning in _MEANINGS:
+        if meaning == "once daily" and re.search(r"\beyes?\b", note, re.I):
+            continue  # on eye drops OD can mean the right eye, so it is left for a person
         note = pattern.sub(meaning, note)
     # The pilot of H5 showed that the model often reads "every 8 hours" as once a day.
     note, gap = _spell_out_interval(note)

@@ -267,3 +267,14 @@ H11 was already running when this changed. It affects who is chosen and what the
   no single mechanism is enough. We combine signed identity, permissions and rechecked work; reputation only decides who is offered work.
 - [Too much context can bias AI judges](https://aclanthology.org/2025.findings-emnlp.805/): one reason to keep the reader blind.
 - [ISMP list of error-prone abbreviations](https://online.ecri.org/hubfs/ISMP/Resources/ISMP_ErrorProneAbbreviation_List.pdf): why shorthand is written out in full by code.
+
+## Red team round 15: whole prescriptions pasted the way a judge might (after H11)
+
+- `4 Tab. Azee 500 1-0-0`: the list number became **4 tablets**. Now a person gets it.
+- Crocin 500 and Crocin 650 on one prescription were both approved, though they are the same medicine. Now names are compared without the strength.
+- One odd line ("then 5 mg x 5 days") cost both honest Explainers half their reputation, so the next three medicines had no team. Leaving a word out still means
+  rejection, but it no longer counts as proof of cheating.
+- `cap omez` and `TAB. CROCIN` were sent to a person only because of their capitals. They now work.
+- "OD" on eye drops can mean the right eye, so it is never written out as "once daily" there.
+
+These changes came after H11, so its numbers describe the version before them. Apart from the capitals, `od`, `ac` and `pc`, they only make the network stricter or blame less.

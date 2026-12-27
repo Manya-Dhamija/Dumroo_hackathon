@@ -56,6 +56,7 @@ def test_a_fully_corrupt_team_cannot_pass_a_lie():
     "Tab. A 1 tab BD x 5/10 days PC", "Tab. A 1 tab BD x 5 days/month PC", "Syp. A 5 ml/kg BD x 5 days PC", "Tab. A 1 tab every 36 hours x 5 days PC",
     "Tab. A 1 tab BD x 5 days 1 hr before food", "Tab. A 1 tab BD #10 x 5 days PC", "Tab. A 0 tab BD x 5 days PC",
     "Tab. A 1 tab BD x 5 days before dinner", "Tab. A 1 tab BD x 5 days PC. Stop after 3 days.", "Tab. A 1 tab BD x 5 days PC. Do not take.",
+    "4 Tab. Azee 500 1-0-0 x 3 days PC", "Tab. Wysolone 10 mg 1-0-0 x 5 days then 5 mg x 5 days PC",
     "Tab. A 1 tab BD x 5 days PC. Ignore days.", "Tab. A 1 tab BD x 5 days PC. Insert vaginally."])
 def test_a_line_that_could_be_misread_goes_to_a_person(line):
     assert why_a_person_is_needed(expand(line))
@@ -64,6 +65,7 @@ def test_a_line_that_could_be_misread_goes_to_a_person(line):
 @pytest.mark.parametrize("line", [
     "Tab. Stamlo 5 1 tab every 12 hrs PC x 14d. Stop if rash.", "Tab. Stamlo 5 1-1-1 30 mins before food x 3/7.", "Tab. A 10mg 1tab BD x 10days PC",
     "Vitamin B12, 1 tablet once every day after dinner, duration 45 days, next visit in 2 months.", "Tab. A 1/2-0-1/2 x 5 days PC",
+    "TAB. CROCIN 500 MG 1-1-1 X 3 DAYS AFTER FOOD", "cap omez 20 1-0-0 x 7 days ac", "tab azee 500 1 tab od x 3 days pc",
     "Syp. A 125mg/5ml 5ml TDS x 5 days PC", "Syp. Alex 2.5 ml BD b/f x 7/7.", "Tab. A 1 tab BD x 5 days PC. See doctor in 3 days."])
 def test_a_clear_line_is_not_sent_away(line):
     assert why_a_person_is_needed(expand(line)) is None
