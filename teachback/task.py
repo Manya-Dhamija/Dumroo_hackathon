@@ -1,9 +1,10 @@
 """One medicine, from the original line to a verdict. The network runs the steps; the agents do the work."""
 import random
+import re
 from dataclasses import dataclass
 
 from teachback.intake import split_note, why_a_person_is_needed
-from teachback.medicine import FIELDS, Dose, change_one_fact, find_faults, pattern_values, without_evidence
+from teachback.medicine import FIELDS, TOO_LARGE, Dose, change_one_fact, find_faults, pattern_values, without_evidence
 from teachback.network import Network, NoAnswer, Refused
 from teachback.safety import NOT_MENTIONED, unsafe_changes
 from teachback.shorthand import expand
@@ -12,6 +13,7 @@ MAX_TRIES = 3  # versions one team may write
 MAX_TEAMS = 2  # if an agent is caught or stopped, one new team takes over
 MAX_SILENT = 4  # silent agents that may be replaced as well, before the medicine goes to a person
 MAX_TEXT = 1500
+_ENDLESS_NUMBER = re.compile(r"\d{7}")  # never a dose, and hundreds of digits take seconds to analyse
 _DOSE = {"amount": str, "times_per_day": int, "days": int, "food": str}
 
 
@@ -153,7 +155,8 @@ def _well_formed(message) -> bool:
     if len(str(message)) > 4 * MAX_TEXT:
         return False
     if action == "explain":
-        return isinstance(content.get("easy"), str) and 0 < len(content["easy"]) <= MAX_TEXT
+        easy = content.get("easy")
+        return isinstance(easy, str) and 0 < len(easy) <= MAX_TEXT and not _ENDLESS_NUMBER.search(easy)
     if action in ("read back", "read note"):
         return _is_dose(content)
     if action == "check":
@@ -165,7 +168,11 @@ def _well_formed(message) -> bool:
 
 def _is_dose(content) -> bool:
     return isinstance(content, dict) and content.keys() == _DOSE.keys() and all(
-        content[f] is None or type(content[f]) is kind for f, kind in _DOSE.items())
+        content[f] is None or type(content[f]) is kind and _sensible(content[f]) for f, kind in _DOSE.items())
+
+
+def _sensible(value: str | int) -> bool:
+    return len(value) < 100 if isinstance(value, str) else 0 <= value < TOO_LARGE
 
 
 def _read_with_trap(network, ask, task, reader, easy, rng) -> tuple[Dose, str | None]:

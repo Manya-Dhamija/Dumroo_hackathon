@@ -7,6 +7,7 @@ import re
 import unicodedata
 from dataclasses import dataclass
 
+TOO_LARGE = 100_000
 FIELDS = ("amount", "times_per_day", "days", "food")
 
 _WORDS = {"a": 1, "an": 1, "one": 1, "once": 1, "two": 2, "twice": 2, "three": 3, "thrice": 3,
@@ -105,10 +106,11 @@ def _amount(answer: str, source: str) -> str | None:
 def _times(answer: str) -> int | None:
     text = answer.lower()
     if every := re.search(rf"every\s+({_NUMBER})\s*hours?", text):
-        return round(24 / numbers(every[1])[0])
+        hours = numbers(every[1])[0]
+        return round(24 / hours) if hours else None
     found = [n for n in numbers(text) if n >= 1]
     if found:
-        return int(found[0])
+        return _whole(found[0])
     return 1 if re.search(r"daily|every day|each day", text) else None
 
 
@@ -118,8 +120,13 @@ def _days(answer: str, source: str) -> int | None:
     if not found or found[0] not in [numbers(n)[0] for n in lengths]:
         return None
     if "week" in answer.lower():
-        return int(found[0] * 7)
-    return int(found[0] * 30) if "month" in answer.lower() else int(found[0])
+        return _whole(found[0] * 7)
+    return _whole(found[0] * 30 if "month" in answer.lower() else found[0])
+
+
+def _whole(number: float) -> int | None:
+    """A 400-digit number once crashed a job. Nothing that large can be a dose."""
+    return int(number) if number < TOO_LARGE else None
 
 
 def _food(answer: str) -> str | None:

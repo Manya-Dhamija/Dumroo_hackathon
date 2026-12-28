@@ -279,3 +279,34 @@ def test_when_nobody_is_trusted_work_goes_on_and_is_still_checked(world):
         network.fault(None, name, "proof")
     assert explain_medicine(network, workers, NOTE).status == "ready for approval"
     assert any("nobody trusted is left" in e.reason for e in network.log)
+
+
+def test_people_can_read_why_a_job_did_not_go_as_planned(world):
+    """Human control needs the reasons, so every refusal and change of plan must reach the log."""
+    network, workers = world
+    explain_medicine(network, workers, "Tab. Dolo 650 SOS for fever")
+    assert any(e.action == "sent to a person" and "only when needed" in e.reason for e in network.log)
+    infiltrate(network, workers, Agent("Mallory", "check", OfflineModel()))
+    workers["Mallory"].do = lambda job: {"nonsense": 1}
+    explain_medicine(network, workers, NOTE)
+    actions = {e.action for e in network.log}
+    assert {"attempt ended", "starting again", "offered partners", "choose partner"} <= actions
+    for name in ("Asha", "Arjun"):
+        network.stop(name, "Person")
+    explain_medicine(network, workers, NOTE)
+    assert network.log[-2].action == "no partner found" and "stopped by a person" in str(network.log[-2].content)
+
+
+def test_the_network_remembers_who_saw_the_prescription(world):
+    network, workers = world
+    explain_medicine(network, workers, NOTE)
+    saw = {name for name in network.profiles if network.has_seen(NOTE, name)}
+    assert {network.profiles[n].skill for n in saw} == {"explain", "check"}
+
+
+def test_an_agent_is_never_offered_a_partner_with_another_skill(world):
+    network, _ = world
+    task = network.new_task()
+    offered = network.offer(task, "Asha", "check")
+    assert {p.skill for p in offered} == {"check"}
+    assert set(network.log[-1].content["candidates"]) == {"Chetan", "Charu"}
