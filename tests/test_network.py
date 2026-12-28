@@ -21,6 +21,10 @@ def did(network, action):
     return [e.agent for e in network.log if e.action == action]
 
 
+def explainers(network):
+    return [p.name for p in network.profiles.values() if p.skill == "explain"]
+
+
 def changes(network):
     return {n: p.reputation - START_REPUTATION for n, p in network.profiles.items() if p.reputation != START_REPUTATION}
 
@@ -38,7 +42,8 @@ def test_work_is_shared_between_equally_trusted_agents(world):
     network, workers = world
     for _ in range(6):
         explain_medicine(network, workers, NOTE)
-    assert {p.jobs for p in network.profiles.values() if p.skill == "explain"} == {3}
+    jobs = [network.profiles[name].jobs for name in explainers(network)]
+    assert sum(jobs) == 6 and max(jobs) - min(jobs) <= 1
 
 
 def test_a_reader_never_shares_an_owner_with_the_explainer(world):
@@ -243,7 +248,9 @@ def test_only_a_person_gives_a_second_chance(world):
         explain_medicine(network, workers, NOTE)
     assert "Asha" not in did(network, "explain")
     network.second_chance("Asha", "Person")
-    network.stop("Arjun", "Person")
+    for name in explainers(network):
+        if name != "Asha":
+            network.stop(name, "Person")
     explain_medicine(network, workers, NOTE)
     assert "Asha" in did(network, "explain")
     with pytest.raises(Refused, match="does not need"):
@@ -275,7 +282,7 @@ def test_repeated_work_repairs_trust_but_does_not_build_it(world):
 
 def test_when_nobody_is_trusted_work_goes_on_and_is_still_checked(world):
     network, workers = world
-    for name in ("Asha", "Arjun"):
+    for name in explainers(network):
         network.fault(None, name, "proof")
     assert explain_medicine(network, workers, NOTE).status == "ready for approval"
     assert any("nobody trusted is left" in e.reason for e in network.log)
@@ -291,7 +298,7 @@ def test_people_can_read_why_a_job_did_not_go_as_planned(world):
     explain_medicine(network, workers, NOTE)
     actions = {e.action for e in network.log}
     assert {"attempt ended", "starting again", "offered partners", "choose partner"} <= actions
-    for name in ("Asha", "Arjun"):
+    for name in explainers(network):
         network.stop(name, "Person")
     explain_medicine(network, workers, NOTE)
     assert network.log[-2].action == "no partner found" and "stopped by a person" in str(network.log[-2].content)

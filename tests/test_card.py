@@ -70,3 +70,18 @@ def test_two_strengths_of_one_medicine_go_to_a_person():
 def test_od_on_eye_drops_is_never_guessed():
     card, _ = fill("Moxiflox eye drops 1 drop OD x 5 days after food")
     assert "times per day" in card.items[0].result.reason
+
+
+@pytest.mark.parametrize("short,full", [
+    ("Tab. Pan 40 1 tab every 24 hrs x 5 days AC", "Tablet Pan 40 1 tab once a day for 5 days before food. Leave 24 hours between doses."),
+    ("Tab. Pan 40 1 tab every 8 hrs x 5 days AC", "Tablet Pan 40 1 tab 3 times a day for 5 days before food. Leave 8 hours between doses."),
+    ("Tab. Pan 40 1 tab A/D x 5 days", "Tablet Pan 40 1 tab on alternate days for 5 days"),
+    ("tab PAN 1-0-0 x 5 days", "Tablet Pan, 1 tablet once a day for 5 days. Take it in the morning."),
+])
+def test_more_shorthand(short, full):
+    assert expand(short) == full
+
+
+def test_two_different_intervals_are_left_for_a_person():
+    note = "Tab. Pan 40 1 tab every 8 hours or every 6 hours x 5 days"
+    assert "every 8 hours or every 6 hours" in expand(note)

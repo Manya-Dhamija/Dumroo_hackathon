@@ -401,3 +401,11 @@ Long run repeated on this version (old lines): **98 of 100 approved**, 0 unsafe,
 - **Hard to read:** the function that lists partners had grown to three jobs. Split into three; 6 random histories give exactly the same choices and scores as before.
 - **Out of date:** the README did not explain rests, trial jobs or second chances, or why fake reviews cost the praised agent nothing.
 - **Not saved:** "Stop all agents" was forgotten after a restart with `--keep`. Now it is kept.
+
+## Audit by breaking things (28 December, afternoon)
+
+- **Random junk** from one agent, 1,200 jobs, and 700 junk web requests. It found two crashes: a 400-digit number of days, and "every 0 hours", which anyone could type into the dashboard.
+  Nothing wrong was approved, but the job failed. Long numbers could also waste 5 seconds. Fixed: 1,200 of 1,200 jobs finish correctly and no request causes a server error.
+- **Breaking our own code** one line at a time, to see whether the tests notice. Round 1 missed 31 of 84 breaks, round 2 (other files) 24 of 60, round 3 (after new tests) 12 of 62.
+  The worst gap: no test checked that a forged review is refused. The code did refuse it. There is a test now. Most breaks still missed only change wording, a limit by one, or nothing at all.
+- **Live changes:** six likely ones were tried in a copy. All worked, and seven tests that were too strict about them were loosened.
