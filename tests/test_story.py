@@ -58,3 +58,12 @@ def test_repeated_tries_are_summed_up_in_one_line():
     wrote = [e for e in network.log if e.action == "explain" and e.agent == "Mallory"]
     told = [b for b in attack_story(network, INSIDERS) if b["kind"] == "explain" and b["agent"] == "Mallory"]
     assert len(wrote) == 3 and len(told) == 2 and "tries 2 more times" in told[1]["text"]
+
+
+def test_a_job_that_nobody_can_take_is_explained():
+    network, workers = build(OfflineModel())
+    for name in ("Asha", "Arjun"):
+        network.stop(name, "Person")
+    before = len(network.log)
+    explain_medicine(network, workers, NOTE)
+    assert "a person must take over" in story(network, before)[0]["text"]

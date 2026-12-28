@@ -30,13 +30,15 @@ function decision(state) {
     return [words, el("div", null, "row", undo, ...(released ? [button("Print the card", "main", () => print())] : []))];
   }
   const good = state.items.filter((item) => item.verified).length;
-  const rest = good === state.items.length ? "" : " The others are marked for the pharmacist.";
+  const all = state.items.length;
+  const headline = good ? `${good} of ${all} ${all === 1 ? "medicine was" : "medicines were"} understood correctly.` : "Nothing here could be proved safe.";
+  const rest = good === all ? "" : good ? "The rest is marked for the pharmacist." : "It is all marked for the pharmacist, so there is nothing to release.";
   const words = el(
     "div",
     null,
     "",
-    el("strong", `${good} of ${state.items.length} medicines were understood correctly.`),
-    el("p", `${rest} Read the card, then decide.`.trim()),
+    el("strong", headline),
+    el("p", `${rest} ${good ? "Read the card, then decide." : ""}`.trim()),
   );
   const reject = button("Reject", "", () => act("/api/decide", { release: false }));
   const release = button("Release to the family", "main", () => act("/api/decide", { release: true }));

@@ -119,6 +119,10 @@ def _beat(entry, rated, last: dict | None) -> dict | None:
             return beat(f"{who} compares that with the prescription and reports: {found}.", "They match" if approved else "They do not match")
         case "refused":
             return beat(f"Refused: {entry.reason}.", None, "bad", None)
+        case "no partner found":
+            return beat(f"There is {entry.reason}, so a person must take over.", None, "ask", None)
+        case "no answer":
+            return beat(f"{entry.reason}. That is not proof of cheating, so it loses no trust.", None, "", None)
         case "starting again":
             return beat(f"A new team starts again, {entry.reason}.", None, "", None)
         case "replaced its key":
