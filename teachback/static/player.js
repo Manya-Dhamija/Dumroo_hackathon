@@ -1,9 +1,12 @@
 // Replays what the agents did, one step at a time, at a speed a person can follow. The steps come from the server's log.
 
-const PACE_MS = { "choose partner": 850, rated: 1500, later: 1600, refused: 1900 };
-const USUAL_MS = 1200;
-const CAUGHT_MS = 2200;
-const QUICK = 0.5; // for later jobs and second tries, which repeat steps already seen
+// Each step stays long enough to look at the picture and read its sentence.
+const LOOK_MS = 1500;
+const READ_MS = 24; // for each letter
+const CAUGHT_MS = 1500; // extra time for the moment that matters most
+const QUICK = 0.7; // for later jobs and second tries, which repeat steps already seen
+const SPEEDS = [1, 2, 0.5];
+let speed = SPEEDS[0]; // one choice for every replay on the page
 
 /**
  * Shows a story inside `box`. `onStep` is called after every step, so the page around it can keep up.
@@ -19,27 +22,29 @@ function storyPlayer(box, onStep = () => {}) {
   map.tabIndex = 0;
   const caption = el("p", null, "caption");
   caption.setAttribute("aria-live", "polite");
-  const back = button("‹", "", () => jump(at - 1));
   const pause = button("Pause", "", () => (finished() ? jump(0, true) : toggle()));
-  const next = button("›", "", () => jump(at + 1));
-  const skip = button("Skip to the end", "", () => jump(steps.length - 1));
-  back.setAttribute("aria-label", "One step back");
-  next.setAttribute("aria-label", "One step forward");
+  const skip = button("Skip", "", () => jump(steps.length - 1));
+  const pace = button("", "", () => {
+    speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length];
+    render();
+    schedule();
+  });
   const slider = el("input");
   slider.type = "range";
   slider.min = 0;
-  slider.setAttribute("aria-label", "Step");
+  slider.setAttribute("aria-label", "Step: use the arrow keys to go back or forward");
   slider.oninput = () => jump(Number(slider.value));
-  const controls = el("div", null, "controls", back, pause, next, slider, skip);
+  const controls = el("div", null, "controls", pause, slider, pace, skip);
   box.replaceChildren(map, caption, controls);
 
   const finished = () => !live && at >= steps.length - 1;
 
   function wait(step) {
-    const usual = step.tone === "bad" ? CAUGHT_MS : (PACE_MS[step.kind] ?? USUAL_MS);
+    const time = LOOK_MS + READ_MS * step.text.length;
+    if (step.tone === "bad") return (time + CAUGHT_MS) / speed;
     const first = steps.find((one) => one.task)?.task;
     const again = steps.slice(0, at).some((one) => one.kind === step.kind && one.agent === step.agent && one.task === step.task);
-    return step.tone !== "bad" && step.task && (again || step.task !== first) ? usual * QUICK : usual;
+    return (step.task && (again || step.task !== first) ? time * QUICK : time) / speed;
   }
 
   function schedule() {
@@ -75,9 +80,8 @@ function storyPlayer(box, onStep = () => {}) {
     controls.hidden = !steps.length;
     slider.max = Math.max(0, steps.length - 1);
     slider.value = Math.max(0, at);
-    back.disabled = at <= 0;
-    next.disabled = at >= steps.length - 1;
     skip.hidden = finished();
+    pace.textContent = `Speed ${speed}×`;
     pause.textContent = finished() ? "Replay" : playing ? "Pause" : "Play";
   }
 

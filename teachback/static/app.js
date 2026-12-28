@@ -152,7 +152,6 @@ function agentProfile(agent) {
     el("p", status, "small soft"),
     el("p", "Allowed to", "small label"),
     el("ul", null, "chips", ...agent.permissions.map((permission) => el("li", permission))),
-    el("p", null, "small soft", "Key ", el("code", `${agent.key}…`)),
     controls,
   );
 }
@@ -172,7 +171,7 @@ function logRow(entry) {
 
 // --- drawing everything ---
 
-const IDLE = "Each ring shows an agent's reputation. Press the button and watch them choose each other.";
+const IDLE = "Press “Make the medicine card” to start.";
 const HALTED = "Stopped by a person. No agent can act.";
 
 let current = null;
@@ -279,16 +278,19 @@ async function runAttack(id, replay = true) {
   openReport(id, replay);
 }
 
+const moreAttacks = el("details", null, "more", el("summary", "Four more attacks we added"));
 Object.entries(ATTACKS).forEach(([id, [name, tries]], place) => {
   if (place === 0) byId("attacks").append(el("h2", "The three required attacks"));
-  if (place === REQUIRED_ATTACKS) byId("attacks").append(el("h2", "Four we added"));
   const row = button(null, "attack", () => runAttack(id));
   row.append(el("span", null, "", el("strong", name), el("span", tries, "soft")), el("span", "Run", "tag idle"));
   attackButtons[id] = row;
-  byId("attacks").append(row);
+  (place < REQUIRED_ATTACKS ? byId("attacks") : moreAttacks).append(row);
 });
 
+byId("attacks").append(moreAttacks);
+
 byId("all").onclick = async () => {
+  moreAttacks.open = true;
   byId("all").disabled = true;
   for (const id of Object.keys(ATTACKS)) await runAttack(id, false);
   byId("all").disabled = false;

@@ -372,6 +372,26 @@ p.pad {
 #halted {
   min-height: 0;
 }
+.key {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 16px;
+  color: #c3cbf5;
+}
+.key i {
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--mint);
+  border-radius: 50%;
+}
+.more {
+  margin: 14px 0 6px;
+}
+.more summary {
+  padding: 6px 0;
+  margin-bottom: 6px;
+}
 .controls {
   display: flex;
   flex-wrap: wrap;
@@ -433,7 +453,7 @@ p.pad {
   fill: none;
   stroke: var(--mint);
   stroke-width: 5;
-  transition: stroke-dasharray 0.5s;
+  transition: stroke-dasharray 0.9s;
 }
 .map .desk {
   fill: #28327e;
@@ -999,7 +1019,7 @@ td {
     animation: stamp 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
   }
   .lines .now mark {
-    animation: highlight 0.5s ease-out;
+    animation: highlight 1s ease-out;
   }
 }
 @keyframes appear {

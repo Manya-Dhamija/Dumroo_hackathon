@@ -29,8 +29,8 @@ flowchart LR
 
 ![The first screen: a handwritten prescription, and the live network where the Blind Readers sit behind a wall](docs/dashboard.png)
 
-The network plays back what really happened, step by step, from the log: who chose whom, what each agent said, and when a liar was caught. You can pause it, step through
-it or skip to the end. Rings show reputation, and agents that were shut out turn red. The Blind Readers sit
+The network plays back what really happened, step by step, from the log: who chose whom, what each agent said, and when a liar was caught. You can pause it, change the
+speed or skip to the end. Rings show reputation, and agents that were shut out turn red. The Blind Readers sit
 behind a wall because they never see the prescription. (These pictures were taken in offline mode.)
 
 ![The medicine card: four big facts, simple English, Hindi, a space to tick for every dose, and a person's decision](docs/card.png)
@@ -45,7 +45,7 @@ everything into this folder and opens the page. No key or account is needed.
 1. **Make the medicine card.** Watch the network: the yellow line shows each agent choosing its partner.
 2. **Open "How this was checked"** on the first medicine: what each agent saw, and the trap that catches a reader who guesses.
 3. **Attack lab:** run Impersonation, Fake reviews and Bad work. Each shows what was tried, the response, the reputation before and after, and who was shut out.
-4. **Run Stolen key.** This one *partly gets through*, and the report says how.
+4. **Open "Four more attacks" and run Stolen key.** This one *partly gets through*, and the report says how.
 5. **Be the bad agent:** write a harmful explanation, corrupt the whole team, and try to get it approved.
 6. **Agents:** stop one, then make the card again. Another agent takes over, and **Record** says why. Nothing reaches the family until you release it.
 

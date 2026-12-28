@@ -40,10 +40,30 @@ def attack_story(network: Network, insiders: set[str]) -> list[dict]:
     shown = [b for b in beats[start:] if b["kind"] != "joined" or b["agent"] not in insiders]
     # After the attack, it is enough to see who was chosen instead and that they succeeded.
     shown = [b for b in shown if b["task"] == wrong or b["kind"] in ("choose partner", "rated", "joined") or not b["task"]]
+    shown = _sum_up_second_tries(shown)
     if earlier and shown:
         shown.insert(0, {**beats[start - 1], "kind": "later", "agent": None, "says": None, "to": None, "tone": "",
                          "text": f"{len(earlier)} honest jobs later. Trust has grown."})
     return joined + shown
+
+
+def _sum_up_second_tries(beats: list[dict]) -> list[dict]:
+    """Second and third tries look like the first, so one line stands for all of them."""
+    seen, kept, tries = set(), [], {}
+    for beat in beats:
+        step = (beat["task"], beat["agent"], beat["kind"])
+        again = step in seen and beat["kind"] in ("explain", "read back", "trap check", "check")
+        seen.add(step)
+        if not again:
+            kept.append(beat)
+        elif beat["kind"] == "explain":
+            if step not in tries:
+                tries[step] = {**beat, "says": "I tried again", "extra": 0}
+                kept.append(tries[step])
+            tries[step]["extra"] += 1
+            count = tries[step]["extra"]
+            tries[step]["text"] = f"Asked to fix it, {beat['agent']} tries {count} more {'time' if count == 1 else 'times'}."
+    return kept
 
 
 def _at_the_start(network: Network, log: list) -> dict[str, int]:
@@ -69,13 +89,17 @@ def _beat(entry, rated, last: dict | None) -> dict | None:
         if last and last["kind"] == "rated" and last["task"] == entry.task:
             last["reputation"][name] = after  # the whole team is rewarded in one beat
             return None
-        return beat("Understood correctly. The whole team earns trust.", None, "good", None)
+        return beat("Understood correctly, so the whole team earns trust.", None, "good", None)
     match entry.action:
         case "joined":
             return beat(f"{who} joins the network, {entry.reason}.", "Hello!")
         case "choose partner":
             partner = content.get("partner")
-            return beat(f"{'The front desk' if who == FRONT_DESK else who} {entry.reason}.", f"I choose {partner}")
+            chooser = "The front desk" if who == FRONT_DESK else who
+            usual = re.fullmatch(r"chose .+ from (\d+): fewest jobs so far, then best reputation", entry.reason)
+            if usual and int(usual[1]) > 1:
+                return beat(f"{chooser} picks {partner}: of {usual[1]} trusted agents, the one with the least work so far.", f"I choose {partner}")
+            return beat(f"{chooser} {entry.reason}.", f"I choose {partner}")
         case "read note":
             return beat(f"{who} reads the prescription.", _facts(content))
         case "explain":
@@ -86,11 +110,12 @@ def _beat(entry, rated, last: dict | None) -> dict | None:
             return beat(f"{who} sees only the simple version, never the prescription.", "Reading it blind…")
         case "trap check":
             reader = last["agent"] if last else None
-            trap = "It got the trap copy wrong" if "failed" in entry.reason else "It also read a trap copy correctly"
+            trap = "It failed a trick question" if "failed" in entry.reason else "It also passed a trick question"
             return beat(f"{reader} says what it would do. {trap}.", _facts(content.get("heard", {})), "", reader)
         case "check":
             approved = content.get("approved")
-            return beat(f"{who} compares the two and reports: {entry.reason}.", "They match" if approved else "They do not match")
+            found = "everything matches" if approved else entry.reason
+            return beat(f"{who} compares that with the prescription and reports: {found}.", "They match" if approved else "They do not match")
         case "refused":
             return beat(f"Refused: {entry.reason}.", None, "bad", None)
         case "starting again":

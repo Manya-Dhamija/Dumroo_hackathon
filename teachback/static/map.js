@@ -2,14 +2,14 @@
 
 const COLUMNS = [
   { title: "", x: 62 },
-  { title: "Explainers", skill: "explain", x: 224 },
-  { title: "Safety Checkers", skill: "check", x: 394 },
-  { title: "Blind Readers", skill: "read back", x: 596 },
+  { title: "Explainers", job: "write it simply", skill: "explain", x: 224 },
+  { title: "Safety Checkers", job: "compare the answers", skill: "check", x: 394 },
+  { title: "Blind Readers", job: "never see the prescription", skill: "read back", x: 596 },
 ];
 const MAP_WIDTH = 690;
 const WALL = 494; // between the agents that see the prescription and those that never do
-const TOP = 66; // room for the column titles and a speech bubble
-const BOTTOM = 30; // room for the words under the wall
+const TOP = 84; // room for the column titles and a speech bubble
+const BOTTOM = 10;
 const ROW = 112;
 const TIGHT_ROW = 70; // used when many agents share a column
 const RADIUS = 27;
@@ -82,7 +82,7 @@ function bubble(says, { x, y }, tone) {
 function letter(from, to) {
   const group = shape("g", { class: "letter" }, shape("rect", { x: -13, y: -9, width: 26, height: 18, rx: 3 }), shape("path", { d: "M-12 -7L0 3L12 -7" }));
   group.append(
-    shape("animateMotion", { path: curve(from, to), dur: "0.7s", fill: "freeze", calcMode: "spline", keyTimes: "0;1", keySplines: ".4 0 .2 1" }),
+    shape("animateMotion", { path: curve(from, to), dur: "1.4s", fill: "freeze", calcMode: "spline", keyTimes: "0;1", keySplines: ".4 0 .2 1" }),
   );
   return group;
 }
@@ -106,7 +106,7 @@ function networkMap(network, step = null) {
     shape("rect", { x: WALL, y: 0, width: MAP_WIDTH - WALL, height: TOP + height + BOTTOM, rx: 14, class: "room" }),
     shape("path", { d: `M${WALL} 0V${TOP + height + BOTTOM}`, class: "wall" }),
     ...COLUMNS.map(({ title, x }) => shape("text", { x, y: 27, class: "column" }, title)),
-    shape("text", { x: 596, y: TOP + height + 14, class: "hint" }, "never see the prescription"),
+    ...COLUMNS.slice(1).map(({ job, x }) => shape("text", { x, y: 47, class: "hint" }, job)),
     ...[...network.links].sort((a, b) => a.latest - b.latest).map((one) => link(one, spots)), // the latest job on top
     shape("rect", { x: desk.x - 50, y: desk.y - 21, width: 100, height: 42, rx: 21, class: "desk" }),
     shape("text", { x: desk.x, y: desk.y, class: "score small" }, "Front desk"),

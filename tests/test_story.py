@@ -48,6 +48,13 @@ def test_the_trap_result_is_told_as_it_was_logged():
         for entry in network.log:
             if entry.action == "trap check" and entry.number in beats:
                 failed = "failed" in entry.reason
-                assert ("got the trap copy wrong" in beats[entry.number]) == failed
+                assert ("failed a trick question" in beats[entry.number]) == failed
                 told.add(failed)
     assert True in told
+
+
+def test_repeated_tries_are_summed_up_in_one_line():
+    network = ATTACKS["bad-work"](OfflineModel()).network
+    wrote = [e for e in network.log if e.action == "explain" and e.agent == "Mallory"]
+    told = [b for b in attack_story(network, INSIDERS) if b["kind"] == "explain" and b["agent"] == "Mallory"]
+    assert len(wrote) == 3 and len(told) == 2 and "tries 2 more times" in told[1]["text"]
