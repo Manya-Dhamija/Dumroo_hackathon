@@ -248,3 +248,34 @@ def test_only_a_person_gives_a_second_chance(world):
     assert "Asha" in did(network, "explain")
     with pytest.raises(Refused, match="does not need"):
         network.second_chance("Asha", "Person")
+
+
+def test_a_shut_out_agent_earns_its_way_back(world):
+    network, workers = world
+    network.fault(None, "Asha", "proof")
+    for job in range(30):
+        explain_medicine(network, workers, NOTE)
+        if job < 9:
+            assert "Asha" not in did(network, "explain")
+    assert "Asha" in did(network, "explain")
+    assert START_REPUTATION - MIN_LOSS <= network.profiles["Asha"].reputation <= START_REPUTATION
+
+
+def test_repeated_work_repairs_trust_but_does_not_build_it(world):
+    network, _ = world
+    for _ in range(100):
+        task = network.new_task()
+        network.reward(task, "Asha", "done")
+    top = network.profiles["Asha"].reputation
+    network.fault(None, "Asha", "proof")
+    for _ in range(100):
+        network.reward(network.new_task(), "Asha", "done")
+    assert START_REPUTATION == network.profiles["Asha"].reputation < top < 65
+
+
+def test_a_network_with_nobody_trusted_sends_the_medicine_to_a_person(world):
+    network, workers = world
+    for name in ("Asha", "Arjun"):
+        network.fault(None, name, "proof")
+    result = explain_medicine(network, workers, NOTE)
+    assert result.status != "ready for approval" and "no suitable agent" in result.reason

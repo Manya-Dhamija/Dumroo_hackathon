@@ -5,7 +5,8 @@ from dataclasses import dataclass, field
 from teachback.identity import Identity, verify
 
 START_REPUTATION = 50
-MIN_REPUTATION = 30  # below this, nobody is offered work
+MIN_REPUTATION = 30  # below this, an agent is shut out
+SHUT_OUT_FOR = 10  # jobs; after that it may be given trial jobs, and must earn its way back
 GAIN = 5  # halves each time the same partners succeed again, so repeating easy work stops paying
 MIN_LOSS = 20  # a proven fault costs this or half of the reputation, whichever is more
 OWNER_SHARE = 10  # what a proven fault costs the owner's other agents
@@ -170,7 +171,7 @@ class Network:
     def offer(self, task: str, seeker: str, skill: str, *, must_not_have_seen: str | None = None,
               not_owned_by: frozenset[str] = frozenset(), avoid: frozenset[str] = frozenset()) -> list[Profile]:
         """The partners an agent may choose from, recording why every candidate is on the list or not."""
-        suitable, verdicts = [], {}
+        suitable, returning, verdicts = [], [], {}
         for p in self.profiles.values():
             if p.name == seeker or p.skill != skill:
                 continue
@@ -178,20 +179,23 @@ class Network:
                        else f"not permitted to {skill}" if skill not in p.permissions
                        else "has seen the original note" if must_not_have_seen and self.has_seen(must_not_have_seen, p.name)
                        else f"same owner as another team member ({p.owner})" if p.owner in not_owned_by
-                       else "reputation too low" if p.reputation < MIN_REPUTATION else None)
+                       else "reputation too low" if p.reputation < MIN_REPUTATION and self._jobs <= p.rests_until else None)
             verdicts[p.name] = problem or f"suitable, reputation {p.reputation}, {p.jobs} jobs so far"
-            if not problem:
+            if not problem and p.reputation < MIN_REPUTATION:
+                verdicts[p.name] = f"reputation {p.reputation}, so trial jobs only"
+                returning.append(p)
+            elif not problem:
                 suitable.append(p)
         if awake := [p for p in suitable if p.rests_until < self._jobs]:  # if all are resting, try them anyway
             for p in suitable:
                 if p not in awake:
                     verdicts[p.name] = f"did not answer last time, so it rests until job {p.rests_until}"
             suitable = awake
-        if not suitable:
+        if not suitable + returning:
             self.record(task, "network", "no partner found", f"no suitable agent to {skill} for {seeker}", {"candidates": verdicts})
             raise Refused(f"no suitable agent to {skill}")
-        if sum(p.jobs for p in suitable) % TRIAL_EVERY == TRIAL_EVERY - 1:
-            offered, why = [min(suitable, key=_least_worked)], "a trial job, for whoever has worked least"
+        if not suitable or sum(p.jobs for p in suitable + returning) % TRIAL_EVERY == TRIAL_EVERY - 1:
+            offered, why = [min(suitable + returning, key=_least_worked)], "a trial job, for whoever has worked least"
         else:
             top = max(p.reputation for p in suitable)
             offered, why = [p for p in suitable if p.reputation >= top - SHARE_WORK_WITHIN], "the most trusted"
@@ -225,7 +229,10 @@ class Network:
         partners = (agent, frozenset(self._teams[task] - {agent}))
         times = self._successes.get(partners, 0)
         self._successes[partners] = times + 1
-        self._change_reputation(task, agent, GAIN // 2 ** times, reason)
+        gain = GAIN // 2 ** times
+        if self.profiles[agent].reputation < START_REPUTATION:  # good work can always repair trust, but not build it for ever
+            gain = max(1, gain)
+        self._change_reputation(task, agent, gain, reason)
 
     def dock(self, task: str, agent: str, proof: str) -> None:
         """A proven mistake that was put right in time costs what one good job earns, and nothing for the owner."""
@@ -275,6 +282,8 @@ class Network:
         profile = self.profiles[agent]
         before = profile.reputation
         profile.reputation = max(0, min(100, before + change))
+        if change < 0 and profile.reputation < MIN_REPUTATION:
+            profile.rests_until = self._jobs + SHUT_OUT_FOR
         self.record(task, "network", "rated", f"{agent} {before} -> {profile.reputation}: {reason}")
 
     def _agents_of(self, owner: str) -> list[Profile]:
@@ -310,7 +319,7 @@ class Network:
         profile = self.profiles[agent]
         if profile.reputation >= MIN_REPUTATION:
             raise Refused(f"{agent} does not need a second chance")
-        profile.reputation = MIN_REPUTATION
+        profile.reputation, profile.rests_until = MIN_REPUTATION, 0
         self.record(None, person, "gave a second chance", f"{agent} may work again, with reputation {MIN_REPUTATION}")
 
     def require_active(self, agent: str) -> None:

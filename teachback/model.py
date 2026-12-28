@@ -7,6 +7,7 @@ Settings come from the environment, so no key is ever written in a file:
 """
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
@@ -24,16 +25,27 @@ Say what you would do, using only the instructions:
 - food: before food (or on an empty stomach), or after food
 Keep each answer to a few words. If something is not in the instructions, write "not stated"."""
 
-EXPLAIN_PROMPT = """Explain this medicine to a grandparent in 4 very short, friendly sentences: first how many tablets, \
-capsules, ml or drops to take each time, then how many times a day, then for how long, then before or after food. \
+EXPLAIN_PROMPT = """Explain this medicine to a grandparent in 4 very short, friendly sentences: first how many {units} \
+to take each time, then how many times a day, then for how long, then {food} food. \
 Use the exact numbers. Use only plain words. Do not add any advice, greeting or information that is not in the note.
 
 {note}"""
+
+_UNITS = {"tablet": "tablets", "capsule": "capsules", "ml": "ml", "drop": "drops", "puff": "puffs"}
 
 FEEDBACK = """
 
 Your last version was: "{previous}"
 It was rejected: {unclear}. Write a new version that fixes this."""
+
+
+def explain_prompt(note: str) -> str:
+    """Ask only about what the note mentions. Shown every option, the 1.5B model wrote "2 tablets" for a syrup."""
+    words = note.lower()
+    units = [name for unit, name in _UNITS.items() if re.search(rf"\b{unit}s?\b", words)]
+    food = re.findall(r"(?:\d+ minutes )?\b(?:before|after)\b", words)
+    return EXPLAIN_PROMPT.format(note=note, units=units[0] if len(units) == 1 else "tablets, capsules, ml or drops",
+                                 food=food[0] if len(food) == 1 else "before or after")
 
 
 class Model(Protocol):
@@ -51,7 +63,7 @@ class ChatModel:
         self.name = name or os.environ.get("TEACHBACK_MODEL") or self._call("/models")["data"][0]["id"].replace("\\", "/").split("/")[-1]
 
     def explain(self, note, previous="", unclear=()):
-        prompt = EXPLAIN_PROMPT.format(note=note)
+        prompt = explain_prompt(note)
         if unclear:
             prompt += FEEDBACK.format(previous=previous, unclear=", ".join(unclear))
         return self.ask(prompt, ("easy_version",), 0.5 if unclear else 0.0)["easy_version"].strip()

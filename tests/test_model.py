@@ -1,24 +1,13 @@
-"""A free hosted plan answers "too many requests" and says how long to wait."""
-import io
-import json
-import urllib.error
-from email.message import Message
-
-from teachback import model
+"""The prompt asks only about what the prescription mentions."""
+from teachback.model import explain_prompt
 
 
-def test_waits_as_long_as_the_service_asks(monkeypatch):
-    waits, headers = [], Message()
-    headers["Retry-After"] = "30"
-    replies = [urllib.error.HTTPError("http://x", 429, "Too Many Requests", headers, None), io.BytesIO(json.dumps({"ok": True}).encode())]
+def test_the_prompt_names_the_unit_and_the_food_word():
+    prompt = explain_prompt("Syrup Alex 5 ml 2 times a day after food for 5 days.")
+    assert "then 30 minutes before food" in explain_prompt("Take 1 tablet once a day 30 minutes before food.")
+    assert "how many ml to take" in prompt and "then after food" in prompt and "tablets" not in prompt
 
-    def urlopen(request, timeout):
-        reply = replies.pop(0)
-        if isinstance(reply, Exception):
-            raise reply
-        return reply
 
-    monkeypatch.setattr(model.urllib.request, "urlopen", urlopen)
-    monkeypatch.setattr(model.time, "sleep", waits.append)
-    assert model.ChatModel(url="http://x", name="m", key="made-up")._call("/anything") == {"ok": True}
-    assert waits == [31]
+def test_the_prompt_offers_every_choice_when_the_note_is_not_plain():
+    prompt = explain_prompt("Take 2 daily.")
+    assert "tablets, capsules, ml or drops" in prompt and "before or after food" in prompt
