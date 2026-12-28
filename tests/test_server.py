@@ -127,6 +127,6 @@ def test_a_person_can_give_a_second_chance_only_where_it_is_needed(client):
 
 
 def test_the_browser_never_mixes_old_and_new_files(client):
-    for path in ("/", "/static/app.js", "/static/map.js", "/static/style.css"):
+    for path in ("/", "/static/app.js", "/static/card.js", "/static/map.js", "/static/style.css", "/static/fonts/anek-latin.woff2"):
         response = client.get(path)
         assert response.status_code == 200 and response.headers["cache-control"] == "no-cache"

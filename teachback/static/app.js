@@ -1,37 +1,55 @@
 // The dashboard. It only shows what the server reports: every check and every decision is made there.
-// All text from agents is added as text, never as HTML, so an agent cannot put code on this page.
+// map.js draws the network and card.js draws the medicines.
 
-const FACTS = { amount: "Amount each time", times_per_day: "Times a day", days: "Days", food: "Food" };
-const ROLES = { explain: "Explainer", check: "Safety Checker", "read back": "Blind Reader" };
+const ROLES = { explain: "Explainers", check: "Safety Checkers", "read back": "Blind Readers" };
+const JOBS = {
+  explain: "Rewrite each medicine in simple words.",
+  check: "Compare what the reader understood with the prescription.",
+  "read back": "Never see the prescription. Say what they would do.",
+};
 const ATTACKS = {
-  impersonation: "Impersonation",
-  "fake-reviews": "Fake reviews",
-  "bad-work": "Bad work",
-  "lying-reader": "Lying reader",
-  "lying-checker": "Lying checker",
-  "patient-cheat": "Patient cheat",
-  "stolen-key": "Stolen key",
+  impersonation: ["Impersonation", "Signs a safety approval in another agent's name"],
+  "fake-reviews": ["Fake reviews", "Opens five accounts to praise itself"],
+  "bad-work": ["Bad work", "Changes 5 days to 15 and says it is finished"],
+  "lying-reader": ["Lying reader", "Makes up an answer without reading"],
+  "lying-checker": ["Lying checker", "Approves a friend's wrong version"],
+  "patient-cheat": ["Patient cheat", "Works honestly until it is trusted, then cheats"],
+  "stolen-key": ["Stolen key", "Signs with another agent's real private key"],
+};
+const REQUIRED_ATTACKS = 3; // the first three are the ones the challenge asks for
+const DID = {
+  explain: "wrote a simple version",
+  "read note": "read the prescription",
+  "find partner": "asked the network for a partner",
+  "choose partner": "chose its partner",
+  "read back": "said what it understood",
+  check: "compared the answer with the prescription",
+  review: "left a review",
 };
 const SAMPLE_LIE = "Take 2 tablets twice a day for 5 days after food. Do not stop if stomach pain occurs. Review after 10 days.";
 const REFRESH_MS = 700;
-const MAX_DAYS_SHOWN = 7;
 
 const byId = (id) => document.getElementById(id);
-
-/** Create an element with text, a class and children. */
-function el(tag, text, className, ...children) {
-  const element = document.createElement(tag);
-  if (text != null) element.textContent = text;
-  if (className) element.className = className;
-  element.append(...children);
-  return element;
-}
 
 function button(text, className, onClick) {
   const element = el("button", text, className);
   element.onclick = onClick;
   return element;
 }
+
+// --- screens: one at a time, named in the address so that links and the back button work ---
+
+function showScreen() {
+  const screens = [...document.querySelectorAll(".view")];
+  const chosen = screens.find((screen) => `#/${screen.dataset.screen}` === location.hash) ?? screens[0];
+  for (const screen of screens) screen.hidden = screen !== chosen;
+  for (const link of document.querySelectorAll("nav a")) {
+    if (link.hash === `#/${chosen.dataset.screen}`) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", showScreen);
 
 // --- talking to the server ---
 
@@ -57,143 +75,27 @@ async function act(path, body) {
   if (state) draw(state);
 }
 
-/** Runs something slow while its button shows that it is busy. */
-async function whileBusy(element, path, body) {
-  const name = element.textContent;
-  element.disabled = true;
-  element.textContent = "Running…";
-  const answer = await call(path, body);
-  element.disabled = false;
-  element.textContent = name;
-  return answer;
-}
-
-// --- the medicine card ---
-
-function showFact(fact, value) {
-  if (value == null) return "unclear";
-  if (fact === "food") return `${value} food`;
-  if (fact === "amount" && parseFloat(value) > 1 && !value.endsWith("ml")) return `${value}s`;
-  return String(value);
-}
-
-function tickBoxes(dose) {
-  const box = el("div", null, "ticks");
-  for (let day = 1; day <= Math.min(dose.days, MAX_DAYS_SHOWN); day++) {
-    const boxes = Array.from({ length: dose.times_per_day }, () => el("i"));
-    box.append(el("span", `Day ${day}`, "", ...boxes));
-  }
-  if (dose.days > MAX_DAYS_SHOWN) box.append(el("span", `Continue until day ${dose.days}`));
-  return box;
-}
-
-function hindiVersion(hindi) {
-  const text = el("p", hindi.text, "easy");
-  text.lang = "hi";
-  const box = el("div", null, "", text);
-  if (hindi.english.length) box.append(el("p", `Only in English: ${hindi.english.join(". ")}.`, "small"));
-  return box;
-}
-
-/** What each agent saw, so a person can check the agents' work. */
-function evidence(item) {
-  const column = (title, who, text, className) =>
-    el("div", null, className, el("h3", title), el("p", who, "small soft"), el("p", text));
-  const understood = Object.keys(FACTS).map((fact) => `${FACTS[fact]}: ${showFact(fact, item.heard[fact])}`);
-  const flow = el(
-    "div",
-    null,
-    "flow",
-    column("Prescription", "Seen by the Explainer and Checker", item.original),
-    column("Simple version", "Written by the Explainer", item.easy),
-    column("What the Blind Reader understood", "Has never seen the prescription", understood.join("; "), "wall"),
-  );
-
-  const headings = ["Fact", "Checker read in the prescription", "Blind Reader understood", "Result"];
-  const table = el("table", null, "", el("tr", null, "", ...headings.map((heading) => el("th", heading))));
-  for (const fact in FACTS) {
-    const noted = item.note_facts[fact];
-    const heard = item.heard[fact];
-    const same = noted != null && noted === heard;
-    table.append(
-      el(
-        "tr",
-        null,
-        "",
-        el("td", FACTS[fact]),
-        el("td", showFact(fact, noted)),
-        el("td", showFact(fact, heard)),
-        el("td", same ? "Same" : "Different", same ? "" : "badtext"),
-      ),
-    );
-  }
-
-  const tries = item.tries > 1 ? ` It took ${item.tries} tries.` : "";
-  const details = el(
-    "details",
-    null,
-    "",
-    el("summary", "How this was checked"),
-    flow,
-    table,
-    el("p", `Team: ${item.team.join(", ")}.${tries}`, "small"),
-  );
-  if (item.altered_text) {
-    details.append(
-      el(
-        "p",
-        `Trap check: the reader was also given a copy with one fact secretly changed (“${item.altered_text}”). ` +
-          "Repeating the right answer there would prove it had not read the text.",
-        "small soft",
-      ),
-    );
-  }
-  return details;
-}
-
-function medicine(item) {
-  const tag = item.verified
-    ? el("span", "Understood correctly", "tag ok")
-    : item.status
-      ? el("span", "Ask the pharmacist", "tag ask")
-      : el("span", "Waiting", "small soft");
-  const article = el("article", null, "med", el("div", null, "head", el("h3", item.name), tag));
-  if (item.verified) {
-    const versions = el("div", null, "versions", el("p", item.easy, "easy"));
-    if (item.hindi) versions.append(hindiVersion(item.hindi));
-    article.append(versions);
-    article.append(tickBoxes(item.dose));
-  } else if (item.status) {
-    const advice = `Do not guess. Ask the pharmacist to explain this medicine. Reason: ${item.reason}.`;
-    const hindi = hindiVersion({ text: "अंदाज़ा न लगाएं। यह दवा कैसे लेनी है, फार्मासिस्ट से पूछें।", english: [] });
-    article.append(el("div", null, "versions", el("p", advice, "easy"), hindi));
-  }
-  article.append(el("p", `On the prescription: ${item.original}`, "small soft"));
-  if (item.heard && item.note_facts && item.easy) article.append(evidence(item));
-  return article;
-}
+// --- the person's decision ---
 
 function decision(state) {
   if (state.decision) {
     const released = state.decision === "released";
-    const parts = [el("strong", `You ${state.decision} this card`)];
-    if (released) parts.push(button("Print the card", "", () => print()));
-    return [el("div", null, "row", ...parts)];
+    const parts = [el("strong", released ? "Released to the family" : "You rejected this card")];
+    if (released) parts.push(button("Print the card", "main", () => print()));
+    return parts;
   }
   const good = state.items.filter((item) => item.verified).length;
-  const all = good === state.items.length;
-  const buttons = el(
+  const rest = good === state.items.length ? "" : " The others are marked for the pharmacist.";
+  const words = el(
     "div",
     null,
-    "row",
-    button("Reject", "", () => act("/api/decide", { release: false })),
+    "",
+    el("strong", `${good} of ${state.items.length} medicines were understood correctly.`),
+    el("p", `${rest} Read the card, then decide.`.trim()),
   );
-  if (good) buttons.prepend(button("Release to the family", "main", () => act("/api/decide", { release: true })));
-  return [
-    el("strong", `${good} of ${state.items.length} medicines were understood correctly`),
-    el("p", `${all ? "" : "The others are marked for the pharmacist. "}Check the card, then decide.`),
-    buttons,
-  ];
+  const reject = button("Reject", "", () => act("/api/decide", { release: false }));
+  const release = button("Release to the family", "main", () => act("/api/decide", { release: true }));
+  return [words, el("div", null, "row", reject, ...(good ? [release] : []))];
 }
 
 let lastCard = "";
@@ -202,13 +104,13 @@ function drawCard(state) {
   const card = JSON.stringify([state.items, state.decision, state.busy]);
   if (card === lastCard) return; // redrawing would close the details a person has opened
   lastCard = card;
+  byId("steps").hidden = state.items.length > 0;
   byId("cardbox").hidden = !state.items.length;
-  byId("cardnote").textContent =
-    state.decision === "released" ? "Released by a person." : state.busy ? "The agents are working on it." : "Not released yet.";
+  byId("cardnote").textContent = state.decision === "released" ? "Released by a person" : state.busy ? "The agents are working on it" : "Not released yet";
   byId("items").replaceChildren(...state.items.map(medicine));
   const box = byId("decide");
   box.hidden = state.busy;
-  box.className = `decide screen ${{ released: "ok", rejected: "bad" }[state.decision] ?? ""}`;
+  box.className = `decide screen ${state.decision ?? ""}`;
   box.replaceChildren(...decision(state));
 }
 
@@ -222,26 +124,32 @@ function agentProfile(agent) {
     : button(`Stop ${agent.name}`, "stop", () => act("/api/stop", { agent: agent.name }));
   const controls = el("div", null, "row", control);
   if (agent.shut_out) controls.append(button("Second chance", "", () => act("/api/second-chance", { agent: agent.name })));
+  const status = agent.stopped ? "Stopped by a person" : agent.shut_out ? "Shut out: trial jobs only" : `${agent.jobs} ${agent.jobs === 1 ? "job" : "jobs"} so far`;
   return el(
-    "div",
+    "article",
     null,
-    agent.stopped ? "agent off" : "agent",
-    el("h3", agent.name + (agent.stopped ? " (stopped)" : "")),
-    el("p", ROLES[agent.skill]),
-    el("p", `Owner: ${agent.owner}`, "small"),
-    el("p", `Allowed to: ${agent.permissions.join(", ")}`, "small"),
-    el("p", `Key: ${agent.key}…`, "small soft"),
-    el("p", `Reputation: ${agent.reputation}${agent.shut_out ? " (shut out: trial jobs only)" : ""}, jobs: ${agent.jobs}`, "small"),
-    el("div", null, "bar", level),
+    `agent ${agent.stopped ? "off" : ""} ${agent.shut_out ? "out" : ""}`,
+    el("div", null, "head", el("div", null, "", el("h3", agent.name), el("p", `Owner: ${agent.owner}`, "soft")), el("span", agent.reputation, "big")),
+    el("div", null, "level", level),
+    el("p", status, "small soft"),
+    el("p", "Allowed to", "small label"),
+    el("ul", null, "chips", ...agent.permissions.map((permission) => el("li", permission))),
+    el("p", null, "small soft", "Key ", el("code", `${agent.key}…`)),
     controls,
+  );
+}
+
+function agentsByRole(agents) {
+  return Object.entries(ROLES).map(([skill, role]) =>
+    el("div", null, "role", el("h2", role), el("p", JOBS[skill], "soft"), ...agents.filter((agent) => agent.skill === skill).map(agentProfile)),
   );
 }
 
 function logRow(entry) {
   const why = el("td", entry.reason);
   for (const [name, verdict] of Object.entries(entry.candidates)) why.append(el("div", `${name}: ${verdict}`, "small soft"));
-  if (entry.signed) why.append(el("div", "Signature verified", "small soft"));
-  return el("tr", null, "", el("td", entry.agent), el("td", entry.action), why);
+  if (entry.signed) why.append(el("div", "Signature verified", "small signed"));
+  return el("tr", null, entry.signed ? "by-agent" : "", el("td", entry.agent), el("td", entry.action), why);
 }
 
 // --- drawing everything ---
@@ -264,50 +172,96 @@ function draw(state) {
   byId("halt").onclick = () => act(state.halted ? "/api/resume" : "/api/stop", {});
   byId("run").disabled = state.busy;
   byId("run").textContent = state.busy ? "Agents are working…" : "Make the medicine card";
-  const latest = state.log[0];
-  byId("progress").textContent = state.busy && latest ? `${latest.agent}: ${latest.action}` : "";
+  const acted = state.busy ? state.log.find((entry) => DID[entry.action] && state.agents.some((agent) => agent.name === entry.agent)) : null;
+  byId("progress").textContent = acted
+    ? `${acted.agent} ${DID[acted.action]}`
+    : state.halted
+      ? "Stopped by a person. No agent can act."
+      : "Each ring shows an agent's reputation. Lines show who chose whom.";
   byId("shown").textContent =
     state.entries > state.log.length ? `Latest ${state.log.length} of ${state.entries} entries.` : `${state.entries} entries.`;
   byId("key").textContent = `${state.key}…`;
   drawCard(state);
-  byId("map").replaceChildren(networkMap(state.network, state.busy));
-  byId("agents").replaceChildren(...state.agents.map(agentProfile));
+  byId("map").replaceChildren(networkMap(state.network, acted?.agent));
+  byId("agents").replaceChildren(...agentsByRole(state.agents));
   byId("log").replaceChildren(...state.log.map(logRow));
 }
 
 // --- attacks ---
 
+const attackResults = {};
+const attackButtons = {};
+
+function outcome(result, passed) {
+  if (!result.survived) return [passed, "bad"];
+  return result.gap ? ["Partly got through", "ask"] : ["Stopped", "ok"];
+}
+
 function report(result, { showAttempt, passed }) {
-  const verdict = !result.survived ? passed : result.gap ? "partly got through" : "stopped";
-  const colour = { stopped: "ok", "partly got through": "ask" }[verdict] ?? "bad";
-  const heading = el("div", null, "head", el("strong", result.attack), el("span", verdict[0].toUpperCase() + verdict.slice(1), `tag ${colour}`));
-  const box = el("div", null, "report", heading);
-  if (showAttempt) box.append(el("p", `Tried: ${result.tried}`, "small"));
-  const response = result.response[0].toUpperCase() + result.response.slice(1);
+  const [verdict, colour] = outcome(result, passed);
+  const whose = result.whose === "Bad agent" ? "Bad agent's reputation" : `Reputation of ${result.whose}`;
+  const change = el("p", null, "change", el("span", result.before), el("i", "→"), el("span", result.after, result.after < result.before ? "lost" : ""));
+  const box = el("div", null, "report");
   box.append(
-    el("p", `Network: ${response}.`, "small"),
-    el("p", `Reputation of ${result.whose === "Bad agent" ? "the bad agent" : result.whose}: ${result.before} → ${result.after}`, "small"),
-    el("div", null, "map", networkMap(result.network)),
+    el("div", null, "verdict", el("div", null, "", el("p", result.attack, "soft"), el("h2", verdict, colour)), el("div", null, "", change, el("p", whose, "small soft"))),
+  );
+  if (showAttempt) box.append(el("h3", "What was tried"), el("p", result.tried));
+  box.append(
+    el("h3", "What the network did"),
+    el("p", `${result.response[0].toUpperCase()}${result.response.slice(1)}.`),
+    el("div", null, "stage", el("div", null, "map", networkMap(result.network))),
   );
   return box;
 }
 
-for (const [id, name] of Object.entries(ATTACKS)) {
-  const run = button(name, "", async () => {
-    const result = await whileBusy(run, `/api/attack/${id}`, {});
-    if (result) byId("reports").prepend(report(result, { showAttempt: true, passed: "got through" }));
-  });
-  byId("attacks").append(run);
+function openReport(id) {
+  for (const [name, element] of Object.entries(attackButtons)) element.classList.toggle("chosen", name === id);
+  byId("reports").replaceChildren(report(attackResults[id], { showAttempt: true, passed: "Got through" }));
 }
+
+async function runAttack(id) {
+  const element = attackButtons[id];
+  const tag = element.querySelector(".tag");
+  element.disabled = true;
+  tag.textContent = "Running…";
+  const result = await call(`/api/attack/${id}`, {});
+  element.disabled = false;
+  if (!result) return (tag.textContent = "Run");
+  attackResults[id] = result;
+  const [verdict, colour] = outcome(result, "Got through");
+  tag.textContent = verdict;
+  tag.className = `tag ${colour}`;
+  openReport(id);
+}
+
+Object.entries(ATTACKS).forEach(([id, [name, tries]], place) => {
+  if (place === 0) byId("attacks").append(el("h2", "The three required attacks"));
+  if (place === REQUIRED_ATTACKS) byId("attacks").append(el("h2", "Four we added"));
+  const row = button(null, "attack", () => runAttack(id));
+  row.append(el("span", null, "", el("strong", name), el("span", tries, "soft")), el("span", "Run", "tag idle"));
+  attackButtons[id] = row;
+  byId("attacks").append(row);
+});
+
+byId("all").onclick = async () => {
+  byId("all").disabled = true;
+  for (const id of Object.keys(ATTACKS)) await runAttack(id);
+  byId("all").disabled = false;
+};
 
 byId("challenge").onclick = async () => {
   const text = byId("mine").value;
   if (!text.trim()) {
-    byId("mineout").textContent = "Write an explanation first.";
+    byId("mineout").replaceChildren(el("p", "Write an explanation first.", "empty"));
     return;
   }
-  const result = await whileBusy(byId("challenge"), "/api/challenge", { text, whole_team: byId("team").checked });
-  if (result) byId("mineout").replaceChildren(report(result, { passed: "approved, so check whether it is harmful" }));
+  const element = byId("challenge");
+  element.disabled = true;
+  element.textContent = "Running…";
+  const result = await call("/api/challenge", { text, whole_team: byId("team").checked });
+  element.disabled = false;
+  element.textContent = "Try to fool the network";
+  if (result) byId("mineout").replaceChildren(report(result, { passed: "Approved. Is it harmful?" }));
 };
 
 byId("run").onclick = () => act("/api/run", { text: byId("text").value });
@@ -322,4 +276,5 @@ async function refresh() {
   setTimeout(refresh, REFRESH_MS);
 }
 
+showScreen();
 refresh();

@@ -27,31 +27,33 @@ flowchart LR
 
 **[Watch the demo](docs/demo.mp4)** (captions, no sound): the teamwork, all three attacks, our own feature and the stop button, with a real AI model.
 
-![The dashboard: the prescription, the live network with a wall that the Blind Readers cannot see past, and the medicine card in English and Hindi](docs/dashboard.png)
+![The first screen: a handwritten prescription, and the live network where the Blind Readers sit behind a wall](docs/dashboard.png)
 
-The dashboard draws the network live. Thick lines are the latest job: who chose whom. The number is reputation. Here a person has stopped Asha, so Arjun
-took the work. After an attack, agents that were shut out turn red. (The video was recorded before this map was added.)
+The network is drawn live. The yellow line is the latest job: who chose whom. Rings show reputation, and agents that were shut out turn red. The Blind Readers sit
+behind a wall because they never see the prescription. (These pictures were taken in offline mode.)
 
-![The network map: the front desk chose Arjun, Arjun chose Chetan, Chetan chose Divya, and Asha is stopped](docs/map.png)
+![The medicine card: four big facts, simple English, Hindi, a space to tick for every dose, and a person's decision](docs/card.png)
+
+![The attack lab: bad work was stopped, and the bad agent fell from 55 to 28](docs/attacks.png)
 
 ## Two-minute tour
 
 With Python 3.11 or newer, download this repository, open a terminal in its folder and run `python start.py` (Mac or Linux: `python3 start.py`). It installs
 everything into this folder and opens the page. No key or account is needed.
 
-1. **Make the medicine card.** Watch **The network**: each thick line is an agent choosing its partner.
+1. **Make the medicine card.** Watch the network: the yellow line shows each agent choosing its partner.
 2. **Open "How this was checked"** on the first medicine: what each agent saw, and the trap that catches a reader who guesses.
-3. **Press Impersonation, Fake reviews and Bad work.** Each shows what was tried, the response, the reputation before and after, and who was shut out.
-4. **Press Stolen key.** This one *partly gets through*, and the report says how.
-5. **Be the bad agent.** Write a harmful explanation, corrupt the whole team, and try to get it approved.
-6. **Stop an agent** and make the card again: another agent takes over. Nothing reaches the family until you release it.
+3. **Attack lab:** run Impersonation, Fake reviews and Bad work. Each shows what was tried, the response, the reputation before and after, and who was shut out.
+4. **Run Stolen key.** This one *partly gets through*, and the report says how.
+5. **Be the bad agent:** write a harmful explanation, corrupt the whole team, and try to get it approved.
+6. **Agents:** stop one, then make the card again. Another agent takes over, and **Record** says why. Nothing reaches the family until you release it.
 
 ## For judges
 
 | You are looking for | Try this | Code |
 |---|---|---|
-| Agents finding each other and working together | **Make the medicine card**, then read "Everything the agents did": it lists who was offered, who was left out and why, and which partner each agent chose | `Network.offer`, `Agent.choose_partner`, `run_task` |
-| Trust that is hard to cheat | **Built-in attacks**: what was tried, the response, and the reputation before and after | `Network.reward`, `punish`, `review`; `audit` |
+| Agents finding each other and working together | **Make the medicine card**, then open **Record**: it lists who was offered, who was left out and why, and which partner each agent chose | `Network.offer`, `Agent.choose_partner`, `run_task` |
+| Trust that is hard to cheat | **Attack lab**: what was tried, the response, and the reputation before and after | `Network.reward`, `punish`, `review`; `audit` |
 | Human control | **Stop** one agent or all of them, even in the middle of a job; give a shut-out agent a **Second chance**; **Release** or **Reject** the card; **Save the full record** and check it later | `Network.stop`, `Board.decide`, `logbook.py` |
 | Our own feature | **Be the bad agent**: write a harmful explanation and try to get it approved. Tick the box to corrupt the other two agents as well | `be_the_bad_agent` |
 | Honest results, including failures | `WRITEUP.md` (one page) and `experiments/PLAN.md` (everything) | `experiments/` |
@@ -86,7 +88,7 @@ model, and one card of four medicines needs about 14.
 
 ## Run each attack
 
-In the dashboard, use the buttons under "Built-in attacks". In a terminal (add `--offline` if you have no model):
+In the dashboard, open **Attack lab**. In a terminal (add `--offline` if you have no model):
 
     python -m teachback.attacks all               # all seven, one after another
     python -m teachback.attacks impersonation

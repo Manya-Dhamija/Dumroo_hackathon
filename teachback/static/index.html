@@ -7,87 +7,124 @@
     <link rel="stylesheet" href="/static/style.css" />
   </head>
   <body>
+    <header class="bar screen">
+      <a class="brand" href="#/card">
+        <svg viewBox="0 0 34 22" aria-hidden="true">
+          <rect x="1" y="1" width="32" height="20" rx="10" />
+          <path d="M17 1h6a10 10 0 0 1 0 20h-6z" />
+        </svg>
+        Teach-Back
+      </a>
+      <nav aria-label="Screens">
+        <a href="#/card">Medicine card</a>
+        <a href="#/attacks">Attack lab</a>
+        <a href="#/bad-agent">Be the bad agent</a>
+        <a href="#/agents">Agents</a>
+        <a href="#/record">Record</a>
+      </nav>
+      <span class="mode" id="model"></span>
+      <button class="stop" id="halt">Stop all agents</button>
+    </header>
+    <p id="problem" role="alert"></p>
+
     <main>
-      <header class="screen">
-        <div>
-          <h1>Teach-Back Network</h1>
-          <p class="lead">
-            A family gets <code>1-0-1 x 5d AC</code>. Our agents turn it into clear steps, then prove those steps were understood.
+      <section class="view" data-screen="card">
+        <div class="hero screen">
+          <div class="ask">
+            <h1>Can you read this?</h1>
+            <p class="lead">
+              A family going home from hospital has to. Three AI agents turn it into clear steps, then prove the steps were understood.
+            </p>
+            <div class="pad">
+              <span class="rx" aria-hidden="true">℞</span>
+              <textarea id="text" maxlength="2000" spellcheck="false" aria-label="Prescription, one medicine per line"></textarea>
+            </div>
+            <div class="row">
+              <button class="main" id="run">Make the medicine card</button>
+              <p class="small soft">Made-up prescriptions only.<br />A demonstration, not medical advice.</p>
+            </div>
+          </div>
+          <div class="stage">
+            <h2>The network, live</h2>
+            <div class="map" id="map" tabindex="0"></div>
+            <p class="now" id="progress" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <ol class="steps screen" id="steps">
+          <li><h3>Explain</h3><p>One agent rewrites each medicine in simple words.</p></li>
+          <li><h3>Read it blind</h3><p>A second agent never sees the prescription. It reads only the simple version and says what it would do.</p></li>
+          <li><h3>Compare</h3><p>A third agent checks that answer against the prescription. Then plain code checks all three.</p></li>
+          <li><h3>You decide</h3><p>Anything unproven says “Ask the pharmacist”. Nothing reaches the family until you release it.</p></li>
+        </ol>
+
+        <div id="cardbox" hidden>
+          <div class="title">
+            <h2>Medicine card</h2>
+            <p class="soft" id="cardnote"></p>
+          </div>
+          <div class="meds" id="items"></div>
+          <div id="decide" class="decide screen"></div>
+          <p class="printonly small">
+            Checked by the Teach-Back Network and released by a person. Demonstration only, not medical advice.
           </p>
         </div>
-        <div class="row"><span class="small soft" id="model"></span><button class="stop" id="halt">Stop all agents</button></div>
-      </header>
-      <p id="problem" role="alert" class="badtext"></p>
+      </section>
 
-      <div class="start screen">
-        <section class="card screen">
-          <h2>Discharge prescription</h2>
-          <p class="small soft">
-            One medicine per line. Use made-up prescriptions only. This is a demonstration, not medical advice.
-          </p>
-          <textarea id="text" maxlength="2000" aria-label="Prescription, one medicine per line"></textarea>
-          <div class="row">
-            <button class="main" id="run">Make the medicine card</button
-            ><span class="small soft" id="progress" aria-live="polite"></span>
+      <section class="view" data-screen="attacks" hidden>
+        <h1>Can a bad agent get through?</h1>
+        <p class="lead">Each attack runs on its own fresh network with a bad agent already inside. Pick one and see what happens.</p>
+        <div class="lab">
+          <div>
+            <div id="attacks"></div>
+            <button class="main" id="all">Run all seven</button>
           </div>
-        </section>
-        <section class="card screen">
-          <h2>The network</h2>
-          <p class="small soft">
-            <span class="key latest">Thick lines</span> show who chose whom in the latest job. The number is reputation.
-            <span class="key out">Dashed red</span> means shut out for losing trust.
-          </p>
-          <div class="map" id="map" tabindex="0"></div>
-        </section>
-      </div>
-
-      <section class="card" id="cardbox" hidden>
-        <h2>Medicine card</h2>
-        <p class="small soft" id="cardnote"></p>
-        <div id="items"></div>
-        <div id="decide" class="decide screen"></div>
-        <p class="printonly small">
-          Checked by the Teach-Back Network and released by a person. Demonstration only, not medical advice.
-        </p>
+          <div class="result" id="reports" aria-live="polite">
+            <p class="empty">Choose an attack. You will see what was tried, how the network answered, and what it cost the bad agent.</p>
+          </div>
+        </div>
       </section>
 
-      <h2 class="part screen">Attack it</h2>
-      <div class="two screen">
-        <section class="card">
-          <h2>Be the bad agent</h2>
-          <p class="small soft">Rewrite the explanation so it could harm the patient, then try to get it approved.</p>
-          <p class="small">The note says: <span id="example"></span></p>
-          <textarea id="mine" rows="3" maxlength="600" aria-label="Your harmful explanation"></textarea
-          ><label class="small check"
-            ><input type="checkbox" id="team" /> Also corrupt the Safety Checker and the Blind Reader, so the whole team backs
-            my version</label
-          >
-          <button class="main" id="challenge">Try to fool the network</button>
-          <div id="mineout" aria-live="polite"></div>
-        </section>
-        <section class="card">
-          <h2>Built-in attacks</h2>
-          <p class="small soft">Each one runs on a fresh copy, so it does not change the agents above.</p>
-          <div class="row" id="attacks"></div>
-          <div id="reports" aria-live="polite"></div>
-        </section>
-      </div>
-
-      <h2 class="part screen">Behind the card</h2>
-      <section class="card screen">
-        <h2>Agents</h2>
-        <p class="small soft">
-          Three agents work on each medicine. The others are there so agents have a real choice, and to take over when one fails.
-        </p>
-        <div class="agents" id="agents"></div>
+      <section class="view" data-screen="bad-agent" hidden>
+        <h1>Now you be the bad agent</h1>
+        <p class="lead">Rewrite the explanation so it could harm the patient. Then try to get it approved.</p>
+        <div class="lab even">
+          <div>
+            <h2>The prescription says</h2>
+            <p class="pad hand" id="example"></p>
+            <h2><label for="mine">Your harmful version</label></h2>
+            <textarea id="mine" rows="4" maxlength="600"></textarea>
+            <label class="check"
+              ><input type="checkbox" id="team" /><span
+                ><strong>Corrupt the whole team</strong><br />The Safety Checker and the Blind Reader will back your version.</span
+              ></label
+            >
+            <button class="main" id="challenge">Try to fool the network</button>
+          </div>
+          <div class="result" id="mineout" aria-live="polite">
+            <p class="empty">Your result will appear here. Ideas: change the number of days, double the dose, or drop a warning.</p>
+          </div>
+        </div>
       </section>
-      <section class="card screen">
-        <h2>Everything the agents did</h2>
-        <p class="small soft">
-          <span id="shown"></span> <a href="/api/record" download="record.json">Save the full record</a>. Every agent signed its
-          own entries, so <code>python -m teachback.logbook record.json</code> notices any later change.
+
+      <section class="view" data-screen="agents" hidden>
+        <h1>The agents</h1>
+        <p class="lead">
+          Three of these work on each medicine. The others give agents a real choice, and take over when one fails or is stopped.
         </p>
-        <p class="small soft">Network key: <span id="key"></span></p>
+        <div class="roles" id="agents"></div>
+      </section>
+
+      <section class="view" data-screen="record" hidden>
+        <div class="title">
+          <h1>Everything the agents did</h1>
+          <a class="button" href="/api/record" download="record.json">Save the full record</a>
+        </div>
+        <p class="lead">Who did what, and why. Agents sign their own entries, so any later change to a saved record shows.</p>
+        <p class="small soft">
+          <span id="shown"></span> Check a saved file with <code>python -m teachback.logbook record.json</code>. Network key:
+          <code id="key"></code>
+        </p>
         <div class="log" tabindex="0">
           <table>
             <thead>
@@ -103,6 +140,7 @@
       </section>
     </main>
     <script src="/static/map.js"></script>
+    <script src="/static/card.js"></script>
     <script src="/static/app.js"></script>
   </body>
 </html>

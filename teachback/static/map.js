@@ -1,16 +1,19 @@
 // A picture of the network: the front desk on the left, then one column for each role. It only draws what the server reports.
 
 const COLUMNS = [
-  { title: "", note: "", x: 58 },
-  { title: "Explainers", note: "see the prescription", skill: "explain", x: 215 },
-  { title: "Safety Checkers", note: "see the prescription", skill: "check", x: 380 },
-  { title: "Blind Readers", note: "never see it", skill: "read back", x: 575 },
+  { title: "", x: 62 },
+  { title: "Explainers", skill: "explain", x: 224 },
+  { title: "Safety Checkers", skill: "check", x: 394 },
+  { title: "Blind Readers", skill: "read back", x: 596 },
 ];
-const MAP_WIDTH = 650;
-const WALL = 478; // between the agents that see the prescription and those that never do
-const TOP = 48; // room for the column titles
-const ROW = 88;
-const RADIUS = 24;
+const MAP_WIDTH = 690;
+const WALL = 494; // between the agents that see the prescription and those that never do
+const TOP = 44; // room for the column titles
+const BOTTOM = 30; // room for the words under the wall
+const ROW = 112;
+const TIGHT_ROW = 70; // used when many agents share a column
+const RADIUS = 27;
+const AROUND = 2 * Math.PI * RADIUS;
 
 /** Create an SVG element with attributes and children. Text is added as text, never as HTML. */
 function shape(tag, attributes, ...children) {
@@ -22,53 +25,65 @@ function shape(tag, attributes, ...children) {
 
 /** Where everyone goes: each role in its own column, spread evenly from top to bottom. */
 function places(network, height) {
-  const spots = { [network.desk]: { x: COLUMNS[0].x, y: (TOP + height) / 2 } };
+  const spots = { [network.desk]: { x: COLUMNS[0].x, y: TOP + height / 2 } };
   for (const { skill, x } of COLUMNS.slice(1)) {
     const agents = network.agents.filter((agent) => agent.skill === skill);
-    const step = (height - TOP) / agents.length;
-    agents.forEach((agent, row) => (spots[agent.name] = { x, y: TOP + step * (row + 0.5) }));
+    const step = height / agents.length;
+    agents.forEach((agent, row) => (spots[agent.name] = { x, y: TOP + step * (row + 0.5) - 6 }));
   }
   return spots;
 }
 
-function agentCircle(agent, { x, y }) {
+/** A circle whose ring fills up with reputation. */
+function agentCircle(agent, { x, y }, active) {
   const state = agent.stopped ? "stopped" : agent.shut_out ? "shut-out" : "";
-  const label = { stopped: `${agent.name} (stopped)`, "shut-out": `${agent.name} (shut out)` }[state] ?? agent.name;
+  const label = { stopped: `${agent.name}, stopped`, "shut-out": `${agent.name}, shut out` }[state] ?? agent.name;
+  const filled = (AROUND * agent.reputation) / 100;
   return shape(
     "g",
-    { class: state },
-    shape("circle", { cx: x, cy: y - 8, r: RADIUS }),
-    shape("text", { x, y: y - 8, class: "score" }, agent.reputation),
-    shape("text", { x, y: y + RADIUS + 10 }, label),
+    { class: `agent-dot ${state} ${active ? "active" : ""}` },
+    shape("circle", { cx: x, cy: y, r: RADIUS, class: "disc" }),
+    shape("circle", { cx: x, cy: y, r: RADIUS, class: "ring", "stroke-dasharray": `${filled} ${AROUND}`, transform: `rotate(-90 ${x} ${y})` }),
+    shape("text", { x, y, class: "score" }, agent.reputation),
+    shape("text", { x, y: y + RADIUS + 17 }, label),
   );
 }
 
-function networkMap(network, busy = false) {
+function link({ from, to, jobs, latest }, spots) {
+  const [start, end] = [spots[from], spots[to]];
+  const bend = (start.x + end.x) / 2;
+  const line = shape("path", {
+    d: `M${start.x} ${start.y}C${bend} ${start.y} ${bend} ${end.y} ${end.x} ${end.y}`,
+    class: latest ? "link latest" : "link",
+  });
+  line.append(shape("title", {}, `${from} chose ${to}: ${jobs} ${jobs === 1 ? "time" : "times"}`));
+  return line;
+}
+
+/** active is the agent that acted last, while a job is running. */
+function networkMap(network, active = null) {
   const tallest = Math.max(...COLUMNS.slice(1).map(({ skill }) => network.agents.filter((agent) => agent.skill === skill).length));
-  const height = TOP + ROW * tallest;
+  const height = tallest > 4 ? TIGHT_ROW * tallest : ROW * tallest;
   const spots = places(network, height);
-  const team = network.links.filter((link) => link.latest).map((link) => `${link.from} chose ${link.to}`);
+  const desk = spots[network.desk];
+  const team = network.links.filter((one) => one.latest).map((one) => `${one.from} chose ${one.to}`);
   const out = network.agents.filter((agent) => agent.shut_out).map((agent) => agent.name);
   const summary = [team.length ? `Latest job: ${team.join(", ")}.` : "No jobs yet.", out.length ? `Shut out: ${out.join(", ")}.` : ""];
-
-  const lines = [...network.links]
-    .sort((a, b) => a.latest - b.latest) // the latest job is drawn on top
-    .map((link) => {
-      const [start, end] = [spots[link.from], spots[link.to]];
-      const line = shape("line", { x1: start.x, y1: start.y - 8, x2: end.x, y2: end.y - 8, class: link.latest ? "latest" : "" });
-      line.append(shape("title", {}, `${link.from} chose ${link.to}: ${link.jobs} ${link.jobs === 1 ? "time" : "times"}`));
-      return line;
-    });
-  const desk = spots[network.desk];
   return shape(
     "svg",
-    { viewBox: `0 0 ${MAP_WIDTH} ${height}`, role: "img", "aria-label": summary.join(" ").trim(), class: busy ? "busy" : "" },
-    ...COLUMNS.map(({ title, x }) => shape("text", { x, y: 16, class: "column" }, title)),
-    ...COLUMNS.map(({ note, x }) => shape("text", { x, y: 34, class: "note" }, note)),
-    ...[WALL - 3, WALL + 3].map((x) => shape("path", { d: `M${x} 4V${height - 4}`, class: "wall-line" })),
-    ...lines,
-    shape("rect", { x: desk.x - 50, y: desk.y - 28, width: 100, height: 40, rx: 8 }),
-    shape("text", { x: desk.x, y: desk.y - 3 }, "Front desk"),
-    ...network.agents.map((agent) => agentCircle(agent, spots[agent.name])),
+    {
+      viewBox: `0 0 ${MAP_WIDTH} ${TOP + height + BOTTOM}`,
+      role: "img",
+      "aria-label": summary.join(" ").trim(),
+      class: active ? "busy" : "",
+    },
+    shape("rect", { x: WALL, y: 0, width: MAP_WIDTH - WALL, height: TOP + height + BOTTOM, rx: 14, class: "room" }),
+    shape("path", { d: `M${WALL} 0V${TOP + height + BOTTOM}`, class: "wall" }),
+    ...COLUMNS.map(({ title, x }) => shape("text", { x, y: 27, class: "column" }, title)),
+    shape("text", { x: 596, y: TOP + height + 14, class: "hint" }, "never see the prescription"),
+    ...[...network.links].sort((a, b) => a.latest - b.latest).map((one) => link(one, spots)), // the latest job on top
+    shape("rect", { x: desk.x - 50, y: desk.y - 21, width: 100, height: 42, rx: 21, class: "desk" }),
+    shape("text", { x: desk.x, y: desk.y, class: "score small" }, "Front desk"),
+    ...network.agents.map((agent) => agentCircle(agent, spots[agent.name], agent.name === active)),
   );
 }
