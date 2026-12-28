@@ -227,7 +227,7 @@ function agentProfile(agent) {
     el("p", `Owner: ${agent.owner}`, "small"),
     el("p", `Allowed to: ${agent.permissions.join(", ")}`, "small"),
     el("p", `Key: ${agent.key}…`, "small soft"),
-    el("p", `Reputation: ${agent.reputation}${agent.shut_out ? " (too low for work)" : ""}, jobs: ${agent.jobs}`, "small"),
+    el("p", `Reputation: ${agent.reputation}${agent.shut_out ? " (shut out: trial jobs only)" : ""}, jobs: ${agent.jobs}`, "small"),
     el("div", null, "bar", level),
     controls,
   );

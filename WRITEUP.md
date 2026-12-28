@@ -16,25 +16,27 @@ signed and numbered. Plain code rechecks each report before reputation changes. 
 | Extra: lying Reader, lying Checker | Made up an answer; approved a friend's bad work | Caught by a trap copy and by the recheck | 55 → 28 each |
 
 **Why trust is hard to cheat.** Reputation decides who gets work, never what is approved: every job is checked again, however trusted the agent. Only verified work earns it, less each time with the same partners. A review
-counts once per pair, after shared work. A proven fault costs half, and an owner's new agents start no higher than its worst one. One job in five goes to a newcomer or whoever has worked least.
+counts once per pair, after shared work. A proven fault costs half, and an owner's new agents start no higher than its worst one. A shut-out agent can earn its way back through trial jobs. Silence costs no trust, only a rest.
 
-**Bonus: Be the bad agent.** Judges can write their own harmful explanation and try to get it approved, even with the Reader and Checker on their side. The idea came from attacking ourselves: **21 of our first 24** attacks got through.
+**Bonus: Be the bad agent.** Judges write their own harmful explanation and try to get it approved, even with the Reader and Checker on their side. The idea came from attacking ourselves: **21 of our first 24** attacks got through.
 
 **What we tested** (pass marks written first, in `experiments/PLAN.md`).
-- *Realistic prescriptions, 130 new lines:* 96 of 100 complete ones approved, **0 of 130 unsafe**, 30 of 30 others sent to a person, honest agents blamed on 3 lines
-  (limit 3). An earlier version **missed that last mark** with 4. Our own generator wrote the lines, so real ones may be harder.
-- *Does blindness help?* On 160 notes with a fact missing, the blind reader noticed 119, a reader who had seen the original 35. **But two much larger models did not need it**
-  (24 of 24 and 30 of 32 after seeing the original), so we claim this only for small models.
-- *Agents on three companies' models* (Nvidia, OpenAI, Qwen), 25 new lines: 17 of 20 approved, 0 unsafe. The other 3 failed when a free service stopped answering.
-- *Attacks:* later rounds got through at first (14 of 29 in one). The worst problem was not an attack: "3/4 tablet" became **4 tablets**, and all three agents agreed.
-Now any number or symbol we cannot place sends the line to a person. All 121 saved attacks now fail; new ones may work.
+- *Realistic prescriptions, 75 new lines, latest version:* 59 of 60 complete ones approved, **0 of 75 unsafe**, 15 of 15 others sent to a person, no honest agent blamed.
+  Earlier, on 130 other lines: 96 of 100, 0 unsafe; a version before that **missed a mark**, blaming honest agents on 4 lines (limit 3). Our own generator wrote all lines, so real ones may be harder.
+- *One network left running for 130 lines:* **it shut itself down.** Honest agents lost trust for small mistakes until none was left: 58 of 100 approved. A clearer prompt
+  and a way to earn trust back made it 95 on the same lines, 0 unsafe.
+- *Does blindness help?* Of 160 missing facts, the blind reader noticed 119, a reader who had seen the original 35. **But two much larger models did not need it**
+  (24 of 24 and 30 of 32), so we claim this only for small models.
+- *Agents on three companies' models* (Nvidia, OpenAI, Qwen), 25 lines: 17 of 20 approved, 0 unsafe; a free service stopped answering on the other 3.
+- *Attacks:* later rounds got through at first (14 of 29 in one). Worst, and not an attack: "3/4 tablet" became **4 tablets**, and all three agents agreed.
+  Now any number we cannot place goes to a person. All 121 saved attacks fail; new ones may work.
 
-**What we left out, and why.** "If needed", weekly and changing doses go to a person, because four facts cannot describe them. To keep it small, agents run on one computer and scores are lost on
-restart. We do not check whether medicines are safe together. One person secretly running several approved owners could still weaken trust.
+**What we left out, and why.** "If needed", weekly and changing doses go to a person: four facts cannot describe them. Agents run on one computer and scores are lost on restart. We do not check whether medicines are safe together. One person secretly running several approved owners could still weaken trust.
 
 **AI log.** Claude Code did most of the research, code, tests and this draft. Qwen2.5 1.5B runs the agents on a laptop.
 - *Got wrong:* its first safety check only listed dangerous words, so "Do not stop if stomach pain occurs" passed. We changed the rule: nothing new is allowed.
-- *Got wrong:* its log said "Chetan chose Divya", but the network had chosen. We changed it so that agents really choose and sign the choice.
-- *We rejected:* about ten other ideas, such as invoice checks and flood relief, as too complex or not new.
+- *Got wrong:* its log said "Chetan chose Divya", but the network had chosen. Now agents really choose and sign.
+- *Undone:* its "clearer" retry message cut approvals from 50 to 41 of 75, so we removed it.
+- *We rejected:* about ten other ideas, such as invoice checks, as too complex or not new.
 
 **Related work.** [TeachBack](https://github.com/HoussemDs/teachback) quizzes the *patient*; [ClearMed](https://github.com/nclfng/clearmed)'s verifier sees the source. Ours asks a *blind agent*, and expects lies.

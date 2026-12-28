@@ -1,0 +1,18 @@
+{
+ "model": "qwen1.5b.gguf",
+ "set": "desk3",
+ "lines": 130,
+ "complete": 100,
+ "approved": 95,
+ "unsafe": 0,
+ "no agent left": 0,
+ "reputation at the end": {
+  "Asha": 74,
+  "Arjun": 50,
+  "Chetan": 74,
+  "Charu": 74,
+  "Bela": 36,
+  "Divya": 66,
+  "Bharat": 36
+ }
+}

@@ -83,6 +83,7 @@ Then try **Be the bad agent** in the dashboard: write your own harmful explanati
     python -m experiments.collusion               # all three agents agree on a lie, no model needed
     python -m experiments.fuzz 5000               # random harmful edits, no model needed
     python -m experiments.run h3 desk-test        # the whole network on realistic prescriptions (needs a model)
+    python -m experiments.long_run                # one network left running for 130 prescriptions (needs a model)
     python -m experiments.mixed_team              # agents on different companies' models (settings are in the file)
 
 `experiments/PLAN.md` holds the hypotheses, pass marks, results and failures.
@@ -117,7 +118,8 @@ We have built and tested only prescriptions.
 
 ## Limits
 
-- All processes run on one computer, and reputations are lost when it restarts.
+- All processes run on one computer, and reputations are lost when it restarts. Saving them would mean storing private keys on disk, and on one computer
+  nobody could tell if an old file had been copied back.
 - A person must admit owners honestly. Several owners run by one person would weaken the independence rules.
 - It handles a fixed daily dose of one medicine per line, written in English. The card is also in Hindi, by fixed rules that a Hindi-speaking
   pharmacist has not reviewed; what the rules do not cover stays in English. It does not check whether medicines are safe together.
