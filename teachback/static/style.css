@@ -411,7 +411,7 @@ p.pad {
 .map svg {
   display: block;
   width: 100%;
-  min-width: 500px;
+  min-width: 440px;
 }
 .map text {
   fill: #fff;
@@ -475,6 +475,9 @@ p.pad {
 }
 .map .shut-out text:last-child {
   fill: #ffa99d;
+}
+.map .absent {
+  visibility: hidden;
 }
 .map .stopped {
   opacity: 0.45;

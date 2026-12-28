@@ -112,6 +112,7 @@ function storyPlayer(box, onStep = () => {}) {
 function atStep(network, steps, at) {
   const step = steps[at];
   const team = step.team.map(([from, to]) => ({ from, to, jobs: 1, latest: true }));
+  const later = new Set(steps.slice(at + 1).flatMap((one) => (one.kind === "joined" ? [one.agent] : [])));
   const chosen = new Set(steps.slice(0, at).flatMap((one) => one.team.map((pair) => pair.join())));
   for (const pair of step.team) chosen.delete(pair.join());
   const earlier = [...chosen].map((pair) => pair.split(",")).map(([from, to]) => ({ from, to, jobs: 1, latest: false }));
@@ -122,6 +123,7 @@ function atStep(network, steps, at) {
       reputation: step.reputation[agent.name] ?? agent.reputation,
       shut_out: step.out.includes(agent.name),
       stopped: false,
+      absent: later.has(agent.name), // it keeps its place, but nobody has met it yet
     })),
     links: [...earlier, ...team],
   };

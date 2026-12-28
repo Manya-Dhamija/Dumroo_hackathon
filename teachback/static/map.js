@@ -30,7 +30,8 @@ function places(network, height) {
   for (const { skill, x } of COLUMNS.slice(1)) {
     const agents = network.agents.filter((agent) => agent.skill === skill);
     const step = height / agents.length;
-    agents.forEach((agent, row) => (spots[agent.name] = { x, y: TOP + step * (row + 0.5) - 6 }));
+    const zigzag = agents.length > 4 ? 42 : 0; // a crowded column alternates left and right, so names stay readable
+    agents.forEach((agent, row) => (spots[agent.name] = { x: x + (row % 2 ? zigzag : -zigzag), y: TOP + step * (row + 0.5) - 6 }));
   }
   return spots;
 }
@@ -42,7 +43,7 @@ function agentCircle(agent, { x, y }, active) {
   const filled = (AROUND * agent.reputation) / 100;
   return shape(
     "g",
-    { class: `agent-dot ${state} ${active ? "active" : ""}` },
+    { class: `agent-dot ${state} ${active ? "active" : ""} ${agent.absent ? "absent" : ""}` },
     shape("circle", { cx: x, cy: y, r: RADIUS, class: "disc" }),
     shape("circle", { cx: x, cy: y, r: RADIUS, class: "ring", "stroke-dasharray": `${filled} ${AROUND}`, transform: `rotate(-90 ${x} ${y})` }),
     shape("text", { x, y, class: "score" }, agent.reputation),
