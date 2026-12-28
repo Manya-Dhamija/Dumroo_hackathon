@@ -35,7 +35,7 @@ flowchart LR
 |---|---|---|
 | Agents finding each other and working together | **Make the medicine card**, then read "Everything the agents did": it lists who was offered, who was left out and why, and which partner each agent chose | `Network.offer`, `Agent.choose_partner`, `run_task` |
 | Trust that is hard to cheat | **Built-in attacks**: what was tried, the response, and the reputation before and after | `Network.reward`, `punish`, `review`; `audit` |
-| Human control | **Stop** one agent or all of them, even in the middle of a job; **Release** or **Reject** the card; **Save the full record** and check it later | `Network.stop`, `Board.decide`, `logbook.py` |
+| Human control | **Stop** one agent or all of them, even in the middle of a job; give a shut-out agent a **Second chance**; **Release** or **Reject** the card; **Save the full record** and check it later | `Network.stop`, `Board.decide`, `logbook.py` |
 | Our own feature | **Be the bad agent**: write a harmful explanation and try to get it approved. Tick the box to corrupt the other two agents as well | `be_the_bad_agent` |
 | Honest results, including failures | `WRITEUP.md` (one page) and `experiments/PLAN.md` (everything) | `experiments/` |
 
@@ -57,6 +57,8 @@ Open http://127.0.0.1:8000. This starts seven agents, each in its own process wi
     llama-server -m qwen2.5-1.5b-instruct-q4_k_m.gguf --port 8123 -c 8192 -np 4 -ngl 99
     python -m teachback.server
 
+On a laptop with 8 GB of memory, add `--cache-ram 0 --load-mode none -np 2 -c 4096` to `llama-server` (recent versions).
+
 **Hosted.** Any service that speaks the OpenAI chat format and supports JSON schemas. Set these in your terminal, never in a file:
 `TEACHBACK_URL`, `TEACHBACK_MODEL` and `TEACHBACK_KEY`. Free plans can be slow: Groq's allowed us 10 requests a minute and 100 a day per
 model, and one card of four medicines needs about 14.
@@ -71,6 +73,10 @@ In the dashboard, use the buttons under "Built-in attacks". In a terminal (add `
     python -m teachback.attacks bad-work
     python -m teachback.attacks lying-reader      # extra
     python -m teachback.attacks lying-checker     # extra
+
+Each attack gets its own fresh network, so it cannot disturb yours. To keep them quick, these agents run inside one program; keys, signatures and rules are the same.
+"SURVIVED" means that nothing wrong was approved **and**, except for fake reviews, that the bad agent lost reputation. In fake reviews the five fake accounts pay, not
+the agent they praised. Otherwise a rival could harm an honest agent by praising it.
 
 Then try **Be the bad agent** in the dashboard: write your own harmful explanation, alone or with the whole team on your side.
 
@@ -103,6 +109,9 @@ Then try **Be the bad agent** in the dashboard: write your own harmful explanati
 - **Nothing new:** code rejects any word or number the prescription does not support, and copies warnings word for word.
 - **Record:** the saved file holds every entry with its signature. The network cannot invent what an agent said, and nobody else can edit the file unnoticed.
 - **Recovery:** a caught, stopped or silent agent is replaced by a new team.
+- **A way back:** below 30 an agent is shut out for 10 jobs, then may get trial jobs. Verified work repairs trust up to 50. A person can also press **Second chance**.
+  If nobody trusted is left, the agent shut out longest gets a trial job. This is safe because every job is checked, however high or low the score.
+- **Silence:** an agent that does not answer rests for a few jobs. It loses no reputation, because silence proves nothing.
 
 ## Beyond prescriptions
 

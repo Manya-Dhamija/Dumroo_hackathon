@@ -171,42 +171,45 @@ class Network:
     def offer(self, task: str, seeker: str, skill: str, *, must_not_have_seen: str | None = None,
               not_owned_by: frozenset[str] = frozenset(), avoid: frozenset[str] = frozenset()) -> list[Profile]:
         """The partners an agent may choose from, recording why every candidate is on the list or not."""
-        suitable, returning, shut_out, verdicts = [], [], [], {}
+        trusted, returning, shut_out, verdicts = [], [], [], {}
         for p in self.profiles.values():
             if p.name == seeker or p.skill != skill:
                 continue
-            problem = ("stopped by a person" if p.stopped else "failed on this job already" if p.name in avoid
-                       else f"not permitted to {skill}" if skill not in p.permissions
-                       else "has seen the original note" if must_not_have_seen and self.has_seen(must_not_have_seen, p.name)
-                       else f"same owner as another team member ({p.owner})" if p.owner in not_owned_by
-                       else None)
-            verdicts[p.name] = problem or f"suitable, reputation {p.reputation}, {p.jobs} jobs so far"
-            if not problem and p.reputation < MIN_REPUTATION and self._jobs <= p.rests_until:
-                verdicts[p.name] = f"reputation too low ({p.reputation}), shut out until job {p.rests_until}"
-                shut_out.append(p)
-            elif not problem and p.reputation < MIN_REPUTATION:
+            if problem := self._why_not(p, skill, must_not_have_seen, not_owned_by, avoid):
+                verdicts[p.name] = problem
+            elif p.reputation >= MIN_REPUTATION:
+                verdicts[p.name] = f"suitable, reputation {p.reputation}, {p.jobs} jobs so far"
+                trusted.append(p)
+            elif self._jobs > p.rests_until:
                 verdicts[p.name] = f"reputation {p.reputation}, so trial jobs only"
                 returning.append(p)
-            elif not problem:
-                suitable.append(p)
-        if awake := [p for p in suitable if p.rests_until < self._jobs]:  # if all are resting, try them anyway
-            for p in suitable:
-                if p not in awake:
-                    verdicts[p.name] = f"did not answer last time, so it rests until job {p.rests_until}"
-            suitable = awake
-        if not suitable + returning + shut_out:
+            else:
+                verdicts[p.name] = f"reputation too low ({p.reputation}), shut out until job {p.rests_until}"
+                shut_out.append(p)
+        if awake := [p for p in trusted if self._jobs > p.rests_until]:  # if all are resting, try them anyway
+            verdicts |= {p.name: f"did not answer last time, so it rests until job {p.rests_until}" for p in trusted if p not in awake}
+            trusted = awake
+        if not trusted + returning + shut_out:
             self.record(task, "network", "no partner found", f"no suitable agent to {skill} for {seeker}", {"candidates": verdicts})
             raise Refused(f"no suitable agent to {skill}")
-        if not suitable + returning:  # safe, because every job is checked however low the score
-            offered, why = [min(shut_out, key=lambda p: (p.rests_until, p.name))], "a trial job, because nobody trusted is left"
-        elif not suitable or sum(p.jobs for p in suitable + returning) % TRIAL_EVERY == TRIAL_EVERY - 1:
-            offered, why = [min(suitable + returning, key=_least_worked)], "a trial job, for whoever has worked least"
-        else:
-            top = max(p.reputation for p in suitable)
-            offered, why = [p for p in suitable if p.reputation >= top - SHARE_WORK_WITHIN], "the most trusted"
+        offered, why = _shortlist(trusted, returning, shut_out)
         names = ", ".join(p.name for p in offered)
         self.record(task, "network", "offered partners", f"{names} to {skill} for {seeker}: {why}", {"candidates": verdicts})
         return offered
+
+    def _why_not(self, p: Profile, skill: str, must_not_have_seen: str | None, not_owned_by, avoid) -> str | None:
+        """A rule that keeps this agent off the job, whatever its reputation."""
+        if p.stopped:
+            return "stopped by a person"
+        if p.name in avoid:
+            return "failed on this job already"
+        if skill not in p.permissions:
+            return f"not permitted to {skill}"
+        if must_not_have_seen and self.has_seen(must_not_have_seen, p.name):
+            return "has seen the original note"
+        if p.owner in not_owned_by:
+            return f"same owner as another team member ({p.owner})"
+        return None
 
     def assign(self, task: str, seeker: str, name: str, offered: list[Profile]) -> Profile:
         """Add the chosen partner to the team. Choosing anyone who was not offered is an attempt to bring in a friend."""
@@ -303,11 +306,11 @@ class Network:
 
     def history(self) -> dict:
         """What must survive a restart besides the profiles, or old partners could earn full rewards again."""
-        return {"jobs": self._jobs, "praised": sorted(self._praised),
-                "successes": [[agent, sorted(partners), times] for (agent, partners), times in self._successes.items()]}
+        return {"jobs": self._jobs, "halted": self.halted, "praised": sorted(list(self._praised)),
+                "successes": [[agent, sorted(partners), times] for (agent, partners), times in list(self._successes.items())]}
 
     def resume_history(self, history: dict) -> None:
-        self._jobs = history["jobs"]
+        self._jobs, self.halted = history["jobs"], history["halted"]
         self._praised = {tuple(pair) for pair in history["praised"]}
         self._successes = {(agent, frozenset(partners)): times for agent, partners, times in history["successes"]}
 
@@ -353,6 +356,16 @@ class Network:
 
 def _least_worked(profile: Profile) -> tuple:
     return profile.jobs, -profile.reputation, profile.name
+
+
+def _shortlist(trusted: list[Profile], returning: list[Profile], shut_out: list[Profile]) -> tuple[list[Profile], str]:
+    """Who is offered the job, and why. A low score is safe here, because every job is checked however high the score."""
+    if not trusted + returning:
+        return [min(shut_out, key=lambda p: (p.rests_until, p.name))], "a trial job, because nobody trusted is left"
+    if not trusted or sum(p.jobs for p in trusted + returning) % TRIAL_EVERY == TRIAL_EVERY - 1:
+        return [min(trusted + returning, key=_least_worked)], "a trial job, for whoever has worked least"
+    top = max(p.reputation for p in trusted)
+    return [p for p in trusted if p.reputation >= top - SHARE_WORK_WITHIN], "the most trusted"
 
 
 def _check_name(name: str, taken) -> None:

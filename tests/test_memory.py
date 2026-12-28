@@ -1,5 +1,6 @@
 """Scores survive a restart, and an edited file is refused."""
 import json
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
@@ -76,3 +77,22 @@ def test_a_restart_does_not_bring_back_full_rewards(tmp_path):
     before = again.profiles["Asha"].reputation
     again.reward(again.new_task(), "Asha", "done")
     assert again.profiles["Asha"].reputation - before < GAIN
+
+
+def test_saving_from_two_places_at_once_is_safe(tmp_path):
+    network, workers, memory, _ = restarted(tmp_path)
+    with ThreadPoolExecutor(3) as pool:
+        saves = [pool.submit(memory.save, network) for _ in range(60)]
+        for _ in range(10):
+            explain_medicine(network, workers, NOTE)
+        for save in saves:
+            save.result()  # raises if that save failed
+    memory.save(network)
+    assert restarted(tmp_path)[3] == 7
+
+
+def test_a_network_stopped_by_a_person_stays_stopped(tmp_path):
+    network, _, memory, _ = restarted(tmp_path)
+    network.stop_all("Person")
+    memory.save(network)
+    assert restarted(tmp_path)[0].halted

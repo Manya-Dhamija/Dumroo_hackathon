@@ -5,6 +5,7 @@ so an edited one is refused. Limit: whoever can read this folder can also read t
 """
 import json
 import os
+import threading
 from pathlib import Path
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
@@ -24,6 +25,7 @@ class Memory:
                 raise ValueError(f"{self._scores} exists, but the key that signed it is missing")
             key.write_bytes(Ed25519PrivateKey.generate().private_bytes_raw())
         self.identity = Identity(Ed25519PrivateKey.from_private_bytes(key.read_bytes()))
+        self._one_at_a_time = threading.Lock()  # a person may press Stop while a card is being saved
         self._agents: dict[str, dict] = {}  # also agents that are not here now, so leaving does not wipe a record
 
     def restore(self, network: Network) -> int:
@@ -46,8 +48,9 @@ class Memory:
         return back
 
     def save(self, network: Network) -> None:
-        self._agents |= {p.name: {field: getattr(p, field) for field in _KEPT} for p in list(network.profiles.values())}
-        scores = {"agents": self._agents, "history": network.history()}
-        draft = self._scores.with_suffix(".new")  # written in full first, so a crash cannot leave half a file
-        draft.write_text(json.dumps({"scores": scores, "signature": self.identity.sign(scores)}, indent=1), "utf-8")
-        os.replace(draft, self._scores)
+        with self._one_at_a_time:
+            self._agents |= {p.name: {field: getattr(p, field) for field in _KEPT} for p in list(network.profiles.values())}
+            scores = {"agents": self._agents, "history": network.history()}
+            draft = self._scores.with_suffix(".new")  # written in full first, so a crash cannot leave half a file
+            draft.write_text(json.dumps({"scores": scores, "signature": self.identity.sign(scores)}, indent=1), "utf-8")
+            os.replace(draft, self._scores)

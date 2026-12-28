@@ -1,4 +1,17 @@
-# Experiment plan (written before any run)
+# Experiments: plan, results and failures
+
+This is a log in the order things happened. Each pass mark was written before its run. The short version:
+
+| Question | Answer | Section |
+|---|---|---|
+| Is the network useful and safe on new lines? | Two sets of 75: 59 of 60 complete lines approved each time, 0 of 150 unsafe, 30 of 30 unclear ones sent to a person | H13, H14 |
+| Did it ever miss a mark? | Yes, four times: H2, H4, H5 (honest agents blamed on 5 notes, limit 4) and H9 (4 lines, limit 3) | H2, H4, H5, H9 |
+| Does a blind reader help? | With our small model, yes, for missing facts (119 against 35 of 160). With two large models, no | H6, H10 |
+| Can it run for long? | Not at first: it shut itself down after about 80 lines. Now 98 of 100 on the same lines | Round 18, H14 |
+| Can agents run on different companies' models? | Yes, 17 of 20 approved, 0 unsafe; a free service failed on the other 3 | H12 |
+| What got past us? | 21 of our first 24 attacks, 14 of 29 in a later round. All 121 saved attacks are blocked now | Red team rounds |
+
+## The plan, written before any run
 
 All notes are made up. `dev` notes may be used for tuning. `test` notes are scored once and never tuned on.
 Model: Qwen2.5 1.5B Instruct (Q4), local, temperature 0 for reading.
@@ -380,3 +393,11 @@ In simulation (240 jobs, 4 runs each), Explainers wrong in about 1 of 5 jobs now
 could not read back ("Take 30 minutes before meals"), so it went to a person.
 
 Long run repeated on this version (old lines): **98 of 100 approved**, 0 unsafe, never without an agent (round 18: 95; before it: 58).
+
+## Strict audit as an outside judge (28 December, afternoon)
+
+- **Bug, ours, one hour old:** with `--keep`, pressing Stop while a card was being saved could fail (395 errors in a stress test). Now 0, with a test.
+- **Weak claim:** "SURVIVED" for impersonation and bad work did not require that the bad agent lost reputation. Now it does. All five attacks still pass, also with the real model.
+- **Hard to read:** the function that lists partners had grown to three jobs. Split into three; 6 random histories give exactly the same choices and scores as before.
+- **Out of date:** the README did not explain rests, trial jobs or second chances, or why fake reviews cost the praised agent nothing.
+- **Not saved:** "Stop all agents" was forgotten after a restart with `--keep`. Now it is kept.

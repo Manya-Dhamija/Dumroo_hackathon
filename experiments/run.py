@@ -176,13 +176,16 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows terminals may not print every letter
     name, split = sys.argv[1:3]
     model, start = ChatModel(), time.time()
-    file = {"big": "notes_big.json", "pilot": "notes_pilot.json", "final": "notes_final.json", "desk2": "notes_desk2.json", "desk3": "notes_desk3.json", "desk4": "notes_desk4.json", "desk5": "notes_desk5.json", "desk6": "notes_desk6.json", "desk-dev": "notes_desk.json", "desk-test": "notes_desk.json"}.get(split, "notes.json")
-    rows = [r for r in json.loads((HERE / file).read_text("utf-8")) if split.removeprefix("desk-") in (r["split"], "all") or split == "pilot"]
+    file = HERE / f"notes_{split.split('-')[0]}.json"  # "desk-test" is part of notes_desk.json; "dev" and "test" are in notes.json
+    if not file.exists():
+        file = HERE / "notes.json"
+    rows = [r for r in json.loads(file.read_text("utf-8")) if split.removeprefix("desk-") in (r["split"], "all") or split == "pilot"]
     rows = rows[:int(sys.argv[3])] if len(sys.argv) > 3 else rows
     details, summary = {"h1": h1, "h2": h2, "h3": h3, "h4": h4}[name](model, rows)
     record = {"experiment": name, "split": split, "model": model.name, "summary": summary,
               "seconds": round(time.time() - start), "details": details}
-    (HERE / "results" / f"{name}_{split}_{model.name.split('/')[-1].removesuffix('.gguf')}.json").write_text(json.dumps(record, indent=1, ensure_ascii=False), "utf-8")
+    short_name = model.name.split("/")[-1].removesuffix(".gguf")
+    (HERE / "results" / f"{name}_{split}_{short_name}.json").write_text(json.dumps(record, indent=1, ensure_ascii=False), "utf-8")
     print(f"{name} {split}: {summary} ({record['seconds']}s, {model.name})")
     for d in details:
         if d.get("wrong") or d.get("unsafe") or d.get("blamed") or (d.get("approved") is False and not d["should_ask_person"]):
