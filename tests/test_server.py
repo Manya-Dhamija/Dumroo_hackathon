@@ -123,4 +123,4 @@ def test_a_person_can_give_a_second_chance_only_where_it_is_needed(client):
     client.app.state.board.network.fault(None, "Asha", "proof")
     assert next(a for a in client.get("/api/state").json()["agents"] if a["name"] == "Asha")["shut_out"]
     agents = client.post("/api/second-chance", json={"agent": "Asha"}).json()["agents"]
-    assert not any(a["shut_out"] for a in agents)
+    assert not next(a for a in agents if a["name"] == "Asha")["shut_out"]

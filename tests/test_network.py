@@ -310,3 +310,27 @@ def test_an_agent_is_never_offered_a_partner_with_another_skill(world):
     offered = network.offer(task, "Asha", "check")
     assert {p.skill for p in offered} == {"check"}
     assert set(network.log[-1].content["candidates"]) == {"Chetan", "Charu"}
+
+
+def test_a_forged_or_repeated_review_is_refused(world):
+    network, workers = world
+    task = explain_medicine(network, workers, NOTE).task
+    reader, writer = did(network, "review")[0], did(network, "explain")[0]
+    real = next(e for e in network.log if e.action == "review")
+    stranger = Agent("Mallory", "read back", OfflineModel())
+    before = network.profiles[writer].reputation
+    forged = {"task": task, "agent": reader, "action": "review", "reason": "great", "content": {"about": writer}, "number": 999}
+    with pytest.raises(Refused, match="signature check failed"):
+        network.review({**forged, "signature": stranger.identity.sign(forged)})
+    repeated = {k: getattr(real, k) for k in ("task", "agent", "action", "reason", "content", "signature")} | {"number": real.message_number}
+    with pytest.raises(Refused, match="replayed"):
+        network.review(repeated)
+    assert network.profiles[writer].reputation == before
+
+
+def test_a_stopped_agent_is_not_given_the_prescription(world):
+    network, _ = world
+    network.stop("Asha", "Person")
+    with pytest.raises(Refused, match="stopped Asha"):
+        network.give(NOTE, "Asha")
+    assert not network.has_seen(NOTE, "Asha")

@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
-from teachback.demo import NOTE, build
+from teachback.demo import NOTE, ROSTER, build
 from teachback.memory import Memory
 from teachback.model import OfflineModel
 from teachback.network import GAIN, START_REPUTATION
@@ -26,7 +26,7 @@ def test_scores_stops_and_history_survive_a_restart(tmp_path):
     network.stop("Bela", "Person")
     memory.save(network)
     again, _, second, back = restarted(tmp_path)
-    assert back == 7 and second.identity.public_key == memory.identity.public_key
+    assert back == len(ROSTER) and second.identity.public_key == memory.identity.public_key
     assert vars(again.profiles["Bela"])["stopped"]
     assert {n: (p.reputation, p.jobs) for n, p in again.profiles.items()} == {n: (p.reputation, p.jobs) for n, p in network.profiles.items()}
     assert again.history() == network.history()
@@ -88,7 +88,7 @@ def test_saving_from_two_places_at_once_is_safe(tmp_path):
         for save in saves:
             save.result()  # raises if that save failed
     memory.save(network)
-    assert restarted(tmp_path)[3] == 7
+    assert restarted(tmp_path)[3] == len(ROSTER)
 
 
 def test_a_network_stopped_by_a_person_stays_stopped(tmp_path):
