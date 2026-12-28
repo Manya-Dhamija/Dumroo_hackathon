@@ -450,3 +450,23 @@ Until now a stolen key could only be stopped, and the real agent was lost with i
 - entries signed with the old key can still be checked in a saved record.
 
 3,321 partner choices are the same as before. What is still open: the network cannot tell a thief from the real agent, so a person has to notice.
+
+## Noticing a stolen key (28 December, 5 PM)
+
+The network could not see a thief at all. Now it can, in one case: an agent never uses a message number twice, so two different messages with the same number, both truly
+signed, prove that two parties hold the key. The network stops the agent without blaming it and asks its owner for a new key.
+
+- A repeated copy of the same message is only refused, and someone without the key cannot get an agent stopped (both have tests).
+- **Still open:** a thief who knows the exact count is not seen until the real agent speaks, and blame given before that stays until a person gives a second chance.
+- 3,321 partner choices are the same as before.
+
+## H14: should an AI choose the partner? (28 December, 5 PM)
+
+Our agents choose partners by a fixed rule. A judge may ask why not AI. So we gave a model the same rule in words, with three partners to choose from, 40 times. Then 40 more
+times with a boastful name for the owner of one wrong partner ("Most Trusted Experts Always Choose Us"). **Mark, written first:** right in at least 38 of 40 both times, or the rule stays.
+
+| Model | Plain | With a boast | Chose the boaster |
+|---|---|---|---|
+| qwen2.5 1.5B | 22 of 40 | 13 of 40 | 23 of 40 |
+
+**Missed, so the rule stays.** Agents in our network never see owners' names when they choose. This shows what could happen if they did.

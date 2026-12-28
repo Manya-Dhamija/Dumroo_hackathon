@@ -103,6 +103,7 @@ class Network:
         self._scored: set[tuple[str, str]] = set()  # (task, agent) pairs already rated
         self._successes: dict[tuple[str, frozenset[str]], int] = {}  # how often an agent succeeded with these partners
         self._praised: set[tuple[str, str]] = set()  # (reviewer, subject), counted once ever
+        self._key_since: dict[str, int] = {}  # the log entry at which an agent got a new key
         self._last_number: dict[str, int] = {}  # each agent numbers its messages, so none can be replayed
         self._jobs = 0
 
@@ -133,7 +134,7 @@ class Network:
             self._refuse(None, f"the new key for {name} was used before")
         p.old_keys, p.public_key = (*p.old_keys, p.public_key), public_key
         self._last_number.pop(name, None)  # the new key starts its own count; messages signed with the old one no longer pass
-        self.record(None, name, "replaced its key", f"signed for by {p.owner}; the old key is refused from now on")
+        self._key_since[name] = self.record(None, name, "replaced its key", f"signed for by {p.owner}; the old key is refused from now on").number
 
     def new_task(self) -> str:
         self._jobs += 1
@@ -159,9 +160,21 @@ class Network:
             self._punish_forger(task, agent, signed, signature)
             raise Refused(f"signature check failed: this message is not from {agent}")
         if number <= self._last_number.get(agent, 0):
+            self._look_for_a_copied_key(message)
             self._refuse(task, f"replayed message: {agent} already sent number {number}")
         if action not in profile.permissions:
             self._refuse(task, f"{agent} is not allowed to {action}")
+
+    def _look_for_a_copied_key(self, message: dict) -> None:
+        """An agent never uses a number twice. Two different messages with one number, both truly signed, mean that two parties hold the key."""
+        agent = message["agent"]
+        first = next((e for e in reversed(self.log) if e.agent == agent and e.message_number == message["number"]), None)
+        if not first or first.signature == message["signature"] or first.number <= self._key_since.get(agent, 0):
+            return  # unknown, sent again unchanged, or signed with a key that has been replaced
+        self.profiles[agent].stopped = True
+        problem = f"two different messages from {agent} have number {message['number']}, so someone else holds its key"
+        self.record(message["task"], "network", "stopped agent", f"{agent}: {problem}. Its owner must sign for a new key")
+        raise Refused(problem, agent)
 
     def _refuse(self, task: str | None, problem: str) -> None:
         self.record(task, "network", "refused", problem)

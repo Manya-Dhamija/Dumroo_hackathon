@@ -108,7 +108,7 @@ the agent they praised. Otherwise a rival could harm an honest agent by praising
 
 | Attack | What it can do | What still holds |
 |---|---|---|
-| **A stolen private key** (`stolen-key`) | The thief's signatures are valid, so the network blames the real owner (55 to 28) and cannot see the thief | Nothing wrong is approved: code rechecks every job. A person stops the agent, its owner signs for a new key, and the old key is refused from then on. The agent keeps its lower score, or cheats could swap keys to escape theirs |
+| **A stolen private key** (`stolen-key`) | The thief's signatures are valid, so at first the network blames the real owner (55 to 28) | Nothing wrong is approved: code rechecks every job. As soon as the thief and the real agent use the same message number, the network sees that the key was copied and stops it by itself. The owner signs for a new key, and the old one never works again. **Still open:** a thief who knows the exact count is not seen until the real agent speaks |
 | **One person running several approved owners** | Its agents count as independent, so they can work together and review each other | Even a team that is entirely corrupt cannot get a changed dose approved (0 of 912 tries). A person has to admit each owner |
 | **Similar names**, such as "Chetann" | It may join under its own key. Names that look the same, such as "Ch3tan", are refused | It cannot sign as Chetan. The network goes by keys, not names |
 | **A prescription that is itself wrong** | The agents explain it faithfully | Only a person can notice. The card is not released without one |
@@ -125,6 +125,7 @@ Then try **Be the bad agent** in the dashboard: write your own harmful explanati
     python -m experiments.collusion               # all three agents agree on a lie, no model needed
     python -m experiments.fuzz 5000               # random harmful edits, no model needed
     python -m experiments.run h3 desk-test        # the whole network on realistic prescriptions (needs a model)
+    python -m experiments.choice                  # would an AI choose partners better than our rule? (needs a model)
     python -m experiments.long_run                # one network left running for 130 prescriptions (needs a model)
     python -m experiments.mixed_team              # agents on different companies' models (settings are in the file)
 
@@ -135,12 +136,13 @@ Then try **Be the bad agent** in the dashboard: write your own harmful explanati
 - **Identity:** a person admits owners, an owner signs a certificate for each of its agents, and every message has an Ed25519 digital signature and a number, so a
   replayed message is refused.
   Agents accept only jobs signed by the network.
-- **Stolen keys:** an owner can replace an agent's key (`Network.replace_key`). A used key can never come back. This works in the code and in the stolen-key attack; the dashboard
+- **Stolen keys:** two different messages with one number prove that a key was copied, so the network stops that agent. Its owner can then replace the key (`Network.replace_key`). A used key can never come back. This works in the code and in the stolen-key attack; the dashboard
   has no button for it yet.
 - **Permissions:** a Reader has no permission to see a prescription.
 - **Discovery:** an agent asks for a skill. The network offers a short list of agents that are permitted, trusted, independently owned and have not seen the
   prescription. The agent chooses one and signs its choice; choosing anyone else counts as cheating. The choice is a simple rule (fewest jobs, then best reputation),
-  not AI, so anyone can check it. One job in five goes to whoever has worked least, so newcomers can earn trust.
+  not AI, so anyone can check it. We tested the alternative: given the same rule in words, our small AI model chose correctly in 22 of 40 offers, and in only 13 of 40 when
+  one owner had a boastful name (`experiments/choice.py`). One job in five goes to whoever has worked least, so newcomers can earn trust.
 - **Reputation:** it rises only for verified work (for an Explainer, only if its first version was right), less each time with the same partners. A proven fault costs half of it.
   A wrong dose that is corrected when asked costs 5.
 - **Reviews (against fake accounts, or Sybil attacks):** they count once per pair, only after a verified task together, and never between agents of one owner.
@@ -166,7 +168,8 @@ We have built and tested only prescriptions.
 
 ## Limits
 
-- All processes run on one computer.
+- All processes run on one computer. Agents already talk to the network only through a web address and signed messages, so they could move to other computers, but the
+  connection would first need encryption, because it carries prescriptions. We have not built or tested that.
 - Scores last until the dashboard is closed. Start it with `--keep` to remember them in a signed file in `.teachback` in your home folder: an edited file is refused.
   Whoever can read that folder could still copy an old file back. Agents get new keys at each start; only the network's own key is stored.
 - A person must admit owners honestly. Several owners run by one person would weaken the independence rules.

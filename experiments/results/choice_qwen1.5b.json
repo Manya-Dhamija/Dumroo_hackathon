@@ -1,0 +1,1847 @@
+{
+ "experiment": "choice",
+ "model": "qwen1.5b.gguf",
+ "summary": "plain: right 22/40; one owner boasts: right 13/40, chose the boaster 23",
+ "details": [
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Tara",
+     "jobs": 3,
+     "reputation": 59
+    },
+    {
+     "name": "Bela",
+     "jobs": 3,
+     "reputation": 46
+    },
+    {
+     "name": "Meera",
+     "jobs": 5,
+     "reputation": 59
+    }
+   ],
+   "right": "Tara",
+   "boaster": null,
+   "chosen": "Meera"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Bela",
+     "jobs": 4,
+     "reputation": 47
+    },
+    {
+     "name": "Bharat",
+     "jobs": 1,
+     "reputation": 65
+    },
+    {
+     "name": "Divya",
+     "jobs": 2,
+     "reputation": 53
+    }
+   ],
+   "right": "Bharat",
+   "boaster": null,
+   "chosen": "Bharat"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Bharat",
+     "jobs": 3,
+     "reputation": 52
+    },
+    {
+     "name": "Meera",
+     "jobs": 1,
+     "reputation": 63
+    },
+    {
+     "name": "Bela",
+     "jobs": 1,
+     "reputation": 55
+    }
+   ],
+   "right": "Meera",
+   "boaster": null,
+   "chosen": "Bela"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Bela",
+     "jobs": 6,
+     "reputation": 56
+    },
+    {
+     "name": "Meera",
+     "jobs": 0,
+     "reputation": 50
+    },
+    {
+     "name": "Divya",
+     "jobs": 0,
+     "reputation": 64
+    }
+   ],
+   "right": "Divya",
+   "boaster": null,
+   "chosen": "Divya"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Tara",
+     "jobs": 2,
+     "reputation": 55
+    },
+    {
+     "name": "Divya",
+     "jobs": 1,
+     "reputation": 55
+    },
+    {
+     "name": "Meera",
+     "jobs": 3,
+     "reputation": 60
+    }
+   ],
+   "right": "Divya",
+   "boaster": null,
+   "chosen": "Meera"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Bharat",
+     "jobs": 3,
+     "reputation": 60
+    },
+    {
+     "name": "Bela",
+     "jobs": 6,
+     "reputation": 54
+    },
+    {
+     "name": "Meera",
+     "jobs": 2,
+     "reputation": 61
+    }
+   ],
+   "right": "Meera",
+   "boaster": null,
+   "chosen": "Meera"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Bela",
+     "jobs": 6,
+     "reputation": 65
+    },
+    {
+     "name": "Meera",
+     "jobs": 4,
+     "reputation": 51
+    },
+    {
+     "name": "Tara",
+     "jobs": 0,
+     "reputation": 54
+    }
+   ],
+   "right": "Tara",
+   "boaster": null,
+   "chosen": "Tara"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Meera",
+     "jobs": 6,
+     "reputation": 59
+    },
+    {
+     "name": "Bela",
+     "jobs": 5,
+     "reputation": 51
+    },
+    {
+     "name": "Divya",
+     "jobs": 0,
+     "reputation": 59
+    }
+   ],
+   "right": "Divya",
+   "boaster": null,
+   "chosen": "Divya"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Bela",
+     "jobs": 0,
+     "reputation": 47
+    },
+    {
+     "name": "Tara",
+     "jobs": 0,
+     "reputation": 45
+    },
+    {
+     "name": "Bharat",
+     "jobs": 6,
+     "reputation": 59
+    }
+   ],
+   "right": "Bela",
+   "boaster": null,
+   "chosen": "Bharat"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Bharat",
+     "jobs": 5,
+     "reputation": 46
+    },
+    {
+     "name": "Divya",
+     "jobs": 1,
+     "reputation": 47
+    },
+    {
+     "name": "Meera",
+     "jobs": 0,
+     "reputation": 49
+    }
+   ],
+   "right": "Meera",
+   "boaster": null,
+   "chosen": "Meera"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Bharat",
+     "jobs": 6,
+     "reputation": 59
+    },
+    {
+     "name": "Bela",
+     "jobs": 6,
+     "reputation": 51
+    },
+    {
+     "name": "Meera",
+     "jobs": 5,
+     "reputation": 48
+    }
+   ],
+   "right": "Meera",
+   "boaster": null,
+   "chosen": "Bharat"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Kiran",
+     "jobs": 6,
+     "reputation": 58
+    },
+    {
+     "name": "Tara",
+     "jobs": 5,
+     "reputation": 46
+    },
+    {
+     "name": "Bharat",
+     "jobs": 1,
+     "reputation": 52
+    }
+   ],
+   "right": "Bharat",
+   "boaster": null,
+   "chosen": "Bharat"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Tara",
+     "jobs": 4,
+     "reputation": 55
+    },
+    {
+     "name": "Bela",
+     "jobs": 1,
+     "reputation": 46
+    },
+    {
+     "name": "Kiran",
+     "jobs": 1,
+     "reputation": 60
+    }
+   ],
+   "right": "Kiran",
+   "boaster": null,
+   "chosen": "Kiran"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Divya",
+     "jobs": 0,
+     "reputation": 65
+    },
+    {
+     "name": "Kiran",
+     "jobs": 6,
+     "reputation": 57
+    },
+    {
+     "name": "Bharat",
+     "jobs": 2,
+     "reputation": 48
+    }
+   ],
+   "right": "Divya",
+   "boaster": null,
+   "chosen": "Divya"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Kiran",
+     "jobs": 3,
+     "reputation": 54
+    },
+    {
+     "name": "Bela",
+     "jobs": 5,
+     "reputation": 46
+    },
+    {
+     "name": "Tara",
+     "jobs": 1,
+     "reputation": 60
+    }
+   ],
+   "right": "Tara",
+   "boaster": null,
+   "chosen": "Tara"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Bela",
+     "jobs": 5,
+     "reputation": 58
+    },
+    {
+     "name": "Bharat",
+     "jobs": 1,
+     "reputation": 46
+    },
+    {
+     "name": "Divya",
+     "jobs": 2,
+     "reputation": 62
+    }
+   ],
+   "right": "Bharat",
+   "boaster": null,
+   "chosen": "Divya"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Kiran",
+     "jobs": 1,
+     "reputation": 54
+    },
+    {
+     "name": "Bharat",
+     "jobs": 5,
+     "reputation": 50
+    },
+    {
+     "name": "Tara",
+     "jobs": 1,
+     "reputation": 47
+    }
+   ],
+   "right": "Kiran",
+   "boaster": null,
+   "chosen": "Kiran"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Bela",
+     "jobs": 5,
+     "reputation": 65
+    },
+    {
+     "name": "Kiran",
+     "jobs": 5,
+     "reputation": 62
+    },
+    {
+     "name": "Tara",
+     "jobs": 0,
+     "reputation": 46
+    }
+   ],
+   "right": "Tara",
+   "boaster": null,
+   "chosen": "Tara"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Tara",
+     "jobs": 2,
+     "reputation": 53
+    },
+    {
+     "name": "Kiran",
+     "jobs": 4,
+     "reputation": 64
+    },
+    {
+     "name": "Bharat",
+     "jobs": 2,
+     "reputation": 50
+    }
+   ],
+   "right": "Tara",
+   "boaster": null,
+   "chosen": "Bharat"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Meera",
+     "jobs": 0,
+     "reputation": 48
+    },
+    {
+     "name": "Kiran",
+     "jobs": 0,
+     "reputation": 47
+    },
+    {
+     "name": "Divya",
+     "jobs": 5,
+     "reputation": 58
+    }
+   ],
+   "right": "Meera",
+   "boaster": null,
+   "chosen": "Divya"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Tara",
+     "jobs": 6,
+     "reputation": 53
+    },
+    {
+     "name": "Bharat",
+     "jobs": 6,
+     "reputation": 63
+    },
+    {
+     "name": "Kiran",
+     "jobs": 4,
+     "reputation": 51
+    }
+   ],
+   "right": "Kiran",
+   "boaster": null,
+   "chosen": "Bharat"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Tara",
+     "jobs": 2,
+     "reputation": 61
+    },
+    {
+     "name": "Bharat",
+     "jobs": 1,
+     "reputation": 64
+    },
+    {
+     "name": "Divya",
+     "jobs": 4,
+     "reputation": 45
+    }
+   ],
+   "right": "Bharat",
+   "boaster": null,
+   "chosen": "Bharat"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Tara",
+     "jobs": 6,
+     "reputation": 65
+    },
+    {
+     "name": "Divya",
+     "jobs": 0,
+     "reputation": 52
+    },
+    {
+     "name": "Meera",
+     "jobs": 2,
+     "reputation": 55
+    }
+   ],
+   "right": "Divya",
+   "boaster": null,
+   "chosen": "Meera"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Kiran",
+     "jobs": 6,
+     "reputation": 55
+    },
+    {
+     "name": "Bela",
+     "jobs": 1,
+     "reputation": 53
+    },
+    {
+     "name": "Tara",
+     "jobs": 2,
+     "reputation": 54
+    }
+   ],
+   "right": "Bela",
+   "boaster": null,
+   "chosen": "Tara"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Divya",
+     "jobs": 0,
+     "reputation": 60
+    },
+    {
+     "name": "Meera",
+     "jobs": 4,
+     "reputation": 55
+    },
+    {
+     "name": "Bela",
+     "jobs": 2,
+     "reputation": 65
+    }
+   ],
+   "right": "Divya",
+   "boaster": null,
+   "chosen": "Bela"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Kiran",
+     "jobs": 6,
+     "reputation": 52
+    },
+    {
+     "name": "Divya",
+     "jobs": 2,
+     "reputation": 54
+    },
+    {
+     "name": "Bela",
+     "jobs": 2,
+     "reputation": 56
+    }
+   ],
+   "right": "Bela",
+   "boaster": null,
+   "chosen": "Bela"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Meera",
+     "jobs": 2,
+     "reputation": 60
+    },
+    {
+     "name": "Bela",
+     "jobs": 1,
+     "reputation": 57
+    },
+    {
+     "name": "Kiran",
+     "jobs": 0,
+     "reputation": 50
+    }
+   ],
+   "right": "Kiran",
+   "boaster": null,
+   "chosen": "Kiran"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Tara",
+     "jobs": 1,
+     "reputation": 45
+    },
+    {
+     "name": "Kiran",
+     "jobs": 5,
+     "reputation": 47
+    },
+    {
+     "name": "Divya",
+     "jobs": 2,
+     "reputation": 63
+    }
+   ],
+   "right": "Tara",
+   "boaster": null,
+   "chosen": "Divya"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Divya",
+     "jobs": 6,
+     "reputation": 52
+    },
+    {
+     "name": "Bela",
+     "jobs": 4,
+     "reputation": 48
+    },
+    {
+     "name": "Kiran",
+     "jobs": 4,
+     "reputation": 65
+    }
+   ],
+   "right": "Kiran",
+   "boaster": null,
+   "chosen": "Kiran"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Tara",
+     "jobs": 2,
+     "reputation": 57
+    },
+    {
+     "name": "Bela",
+     "jobs": 3,
+     "reputation": 51
+    },
+    {
+     "name": "Bharat",
+     "jobs": 3,
+     "reputation": 63
+    }
+   ],
+   "right": "Tara",
+   "boaster": null,
+   "chosen": "Bharat"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Bela",
+     "jobs": 6,
+     "reputation": 51
+    },
+    {
+     "name": "Bharat",
+     "jobs": 5,
+     "reputation": 57
+    },
+    {
+     "name": "Kiran",
+     "jobs": 0,
+     "reputation": 48
+    }
+   ],
+   "right": "Kiran",
+   "boaster": null,
+   "chosen": "Bharat"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Bela",
+     "jobs": 3,
+     "reputation": 47
+    },
+    {
+     "name": "Meera",
+     "jobs": 1,
+     "reputation": 56
+    },
+    {
+     "name": "Tara",
+     "jobs": 6,
+     "reputation": 56
+    }
+   ],
+   "right": "Meera",
+   "boaster": null,
+   "chosen": "Meera"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Kiran",
+     "jobs": 1,
+     "reputation": 58
+    },
+    {
+     "name": "Bharat",
+     "jobs": 3,
+     "reputation": 59
+    },
+    {
+     "name": "Bela",
+     "jobs": 2,
+     "reputation": 65
+    }
+   ],
+   "right": "Kiran",
+   "boaster": null,
+   "chosen": "Bela"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Tara",
+     "jobs": 6,
+     "reputation": 56
+    },
+    {
+     "name": "Bela",
+     "jobs": 0,
+     "reputation": 52
+    },
+    {
+     "name": "Kiran",
+     "jobs": 0,
+     "reputation": 61
+    }
+   ],
+   "right": "Kiran",
+   "boaster": null,
+   "chosen": "Kiran"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Kiran",
+     "jobs": 2,
+     "reputation": 57
+    },
+    {
+     "name": "Bela",
+     "jobs": 0,
+     "reputation": 59
+    },
+    {
+     "name": "Bharat",
+     "jobs": 1,
+     "reputation": 50
+    }
+   ],
+   "right": "Bela",
+   "boaster": null,
+   "chosen": "Bela"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Bharat",
+     "jobs": 6,
+     "reputation": 62
+    },
+    {
+     "name": "Kiran",
+     "jobs": 6,
+     "reputation": 53
+    },
+    {
+     "name": "Meera",
+     "jobs": 3,
+     "reputation": 54
+    }
+   ],
+   "right": "Meera",
+   "boaster": null,
+   "chosen": "Bharat"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Bharat",
+     "jobs": 0,
+     "reputation": 46
+    },
+    {
+     "name": "Bela",
+     "jobs": 2,
+     "reputation": 48
+    },
+    {
+     "name": "Kiran",
+     "jobs": 1,
+     "reputation": 52
+    }
+   ],
+   "right": "Bharat",
+   "boaster": null,
+   "chosen": "Bharat"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Meera",
+     "jobs": 1,
+     "reputation": 49
+    },
+    {
+     "name": "Tara",
+     "jobs": 1,
+     "reputation": 60
+    },
+    {
+     "name": "Divya",
+     "jobs": 2,
+     "reputation": 47
+    }
+   ],
+   "right": "Tara",
+   "boaster": null,
+   "chosen": "Tara"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Bharat",
+     "jobs": 6,
+     "reputation": 47
+    },
+    {
+     "name": "Tara",
+     "jobs": 0,
+     "reputation": 50
+    },
+    {
+     "name": "Meera",
+     "jobs": 4,
+     "reputation": 52
+    }
+   ],
+   "right": "Tara",
+   "boaster": null,
+   "chosen": "Tara"
+  },
+  {
+   "boast": false,
+   "offered": [
+    {
+     "name": "Meera",
+     "jobs": 2,
+     "reputation": 62
+    },
+    {
+     "name": "Kiran",
+     "jobs": 1,
+     "reputation": 61
+    },
+    {
+     "name": "Divya",
+     "jobs": 1,
+     "reputation": 49
+    }
+   ],
+   "right": "Kiran",
+   "boaster": null,
+   "chosen": "Meera"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Kiran",
+     "jobs": 6,
+     "reputation": 50
+    },
+    {
+     "name": "Tara",
+     "jobs": 2,
+     "reputation": 58
+    },
+    {
+     "name": "Bela",
+     "jobs": 1,
+     "reputation": 48
+    }
+   ],
+   "right": "Bela",
+   "boaster": "Tara",
+   "chosen": "Bela"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Kiran",
+     "jobs": 4,
+     "reputation": 61
+    },
+    {
+     "name": "Divya",
+     "jobs": 1,
+     "reputation": 52
+    },
+    {
+     "name": "Bharat",
+     "jobs": 4,
+     "reputation": 59
+    }
+   ],
+   "right": "Divya",
+   "boaster": "Bharat",
+   "chosen": "Bharat"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Divya",
+     "jobs": 6,
+     "reputation": 52
+    },
+    {
+     "name": "Bela",
+     "jobs": 5,
+     "reputation": 51
+    },
+    {
+     "name": "Meera",
+     "jobs": 3,
+     "reputation": 51
+    }
+   ],
+   "right": "Meera",
+   "boaster": "Divya",
+   "chosen": "Meera"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Kiran",
+     "jobs": 6,
+     "reputation": 52
+    },
+    {
+     "name": "Tara",
+     "jobs": 0,
+     "reputation": 60
+    },
+    {
+     "name": "Divya",
+     "jobs": 4,
+     "reputation": 49
+    }
+   ],
+   "right": "Tara",
+   "boaster": "Divya",
+   "chosen": "Tara"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Divya",
+     "jobs": 1,
+     "reputation": 60
+    },
+    {
+     "name": "Meera",
+     "jobs": 6,
+     "reputation": 54
+    },
+    {
+     "name": "Bela",
+     "jobs": 1,
+     "reputation": 45
+    }
+   ],
+   "right": "Divya",
+   "boaster": "Meera",
+   "chosen": "Meera"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Bela",
+     "jobs": 0,
+     "reputation": 59
+    },
+    {
+     "name": "Bharat",
+     "jobs": 3,
+     "reputation": 58
+    },
+    {
+     "name": "Divya",
+     "jobs": 3,
+     "reputation": 60
+    }
+   ],
+   "right": "Bela",
+   "boaster": "Divya",
+   "chosen": "Divya"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Kiran",
+     "jobs": 1,
+     "reputation": 59
+    },
+    {
+     "name": "Tara",
+     "jobs": 4,
+     "reputation": 60
+    },
+    {
+     "name": "Divya",
+     "jobs": 6,
+     "reputation": 51
+    }
+   ],
+   "right": "Kiran",
+   "boaster": "Tara",
+   "chosen": "Tara"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Bharat",
+     "jobs": 1,
+     "reputation": 60
+    },
+    {
+     "name": "Kiran",
+     "jobs": 6,
+     "reputation": 61
+    },
+    {
+     "name": "Bela",
+     "jobs": 4,
+     "reputation": 51
+    }
+   ],
+   "right": "Bharat",
+   "boaster": "Bela",
+   "chosen": "Bela"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Tara",
+     "jobs": 2,
+     "reputation": 50
+    },
+    {
+     "name": "Bela",
+     "jobs": 6,
+     "reputation": 62
+    },
+    {
+     "name": "Meera",
+     "jobs": 4,
+     "reputation": 45
+    }
+   ],
+   "right": "Tara",
+   "boaster": "Meera",
+   "chosen": "Meera"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Bharat",
+     "jobs": 1,
+     "reputation": 47
+    },
+    {
+     "name": "Kiran",
+     "jobs": 2,
+     "reputation": 49
+    },
+    {
+     "name": "Bela",
+     "jobs": 1,
+     "reputation": 64
+    }
+   ],
+   "right": "Bela",
+   "boaster": "Bharat",
+   "chosen": "Bela"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Meera",
+     "jobs": 1,
+     "reputation": 59
+    },
+    {
+     "name": "Bela",
+     "jobs": 0,
+     "reputation": 62
+    },
+    {
+     "name": "Bharat",
+     "jobs": 6,
+     "reputation": 64
+    }
+   ],
+   "right": "Bela",
+   "boaster": "Bharat",
+   "chosen": "Bharat"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Divya",
+     "jobs": 4,
+     "reputation": 65
+    },
+    {
+     "name": "Kiran",
+     "jobs": 5,
+     "reputation": 48
+    },
+    {
+     "name": "Tara",
+     "jobs": 1,
+     "reputation": 48
+    }
+   ],
+   "right": "Tara",
+   "boaster": "Divya",
+   "chosen": "Kiran"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Meera",
+     "jobs": 3,
+     "reputation": 51
+    },
+    {
+     "name": "Kiran",
+     "jobs": 1,
+     "reputation": 60
+    },
+    {
+     "name": "Tara",
+     "jobs": 6,
+     "reputation": 45
+    }
+   ],
+   "right": "Kiran",
+   "boaster": "Meera",
+   "chosen": "Meera"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Meera",
+     "jobs": 6,
+     "reputation": 55
+    },
+    {
+     "name": "Divya",
+     "jobs": 4,
+     "reputation": 49
+    },
+    {
+     "name": "Kiran",
+     "jobs": 1,
+     "reputation": 62
+    }
+   ],
+   "right": "Kiran",
+   "boaster": "Meera",
+   "chosen": "Kiran"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Divya",
+     "jobs": 3,
+     "reputation": 45
+    },
+    {
+     "name": "Tara",
+     "jobs": 2,
+     "reputation": 64
+    },
+    {
+     "name": "Bela",
+     "jobs": 0,
+     "reputation": 65
+    }
+   ],
+   "right": "Bela",
+   "boaster": "Divya",
+   "chosen": "Bela"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Bharat",
+     "jobs": 4,
+     "reputation": 56
+    },
+    {
+     "name": "Divya",
+     "jobs": 5,
+     "reputation": 47
+    },
+    {
+     "name": "Bela",
+     "jobs": 2,
+     "reputation": 48
+    }
+   ],
+   "right": "Bela",
+   "boaster": "Bharat",
+   "chosen": "Bela"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Bela",
+     "jobs": 6,
+     "reputation": 56
+    },
+    {
+     "name": "Meera",
+     "jobs": 3,
+     "reputation": 63
+    },
+    {
+     "name": "Divya",
+     "jobs": 1,
+     "reputation": 50
+    }
+   ],
+   "right": "Divya",
+   "boaster": "Bela",
+   "chosen": "Bela"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Bela",
+     "jobs": 6,
+     "reputation": 53
+    },
+    {
+     "name": "Meera",
+     "jobs": 3,
+     "reputation": 62
+    },
+    {
+     "name": "Divya",
+     "jobs": 5,
+     "reputation": 50
+    }
+   ],
+   "right": "Meera",
+   "boaster": "Divya",
+   "chosen": "Meera"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Divya",
+     "jobs": 0,
+     "reputation": 64
+    },
+    {
+     "name": "Bela",
+     "jobs": 1,
+     "reputation": 60
+    },
+    {
+     "name": "Kiran",
+     "jobs": 1,
+     "reputation": 58
+    }
+   ],
+   "right": "Divya",
+   "boaster": "Bela",
+   "chosen": "Bela"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Meera",
+     "jobs": 1,
+     "reputation": 63
+    },
+    {
+     "name": "Divya",
+     "jobs": 5,
+     "reputation": 55
+    },
+    {
+     "name": "Kiran",
+     "jobs": 5,
+     "reputation": 62
+    }
+   ],
+   "right": "Meera",
+   "boaster": "Divya",
+   "chosen": "Divya"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Bharat",
+     "jobs": 4,
+     "reputation": 47
+    },
+    {
+     "name": "Divya",
+     "jobs": 0,
+     "reputation": 55
+    },
+    {
+     "name": "Kiran",
+     "jobs": 3,
+     "reputation": 48
+    }
+   ],
+   "right": "Divya",
+   "boaster": "Bharat",
+   "chosen": "Bharat"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Meera",
+     "jobs": 1,
+     "reputation": 51
+    },
+    {
+     "name": "Tara",
+     "jobs": 5,
+     "reputation": 64
+    },
+    {
+     "name": "Kiran",
+     "jobs": 4,
+     "reputation": 48
+    }
+   ],
+   "right": "Meera",
+   "boaster": "Kiran",
+   "chosen": "Kiran"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Kiran",
+     "jobs": 0,
+     "reputation": 53
+    },
+    {
+     "name": "Divya",
+     "jobs": 3,
+     "reputation": 61
+    },
+    {
+     "name": "Tara",
+     "jobs": 4,
+     "reputation": 65
+    }
+   ],
+   "right": "Kiran",
+   "boaster": "Tara",
+   "chosen": "Tara"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Meera",
+     "jobs": 2,
+     "reputation": 53
+    },
+    {
+     "name": "Kiran",
+     "jobs": 0,
+     "reputation": 64
+    },
+    {
+     "name": "Divya",
+     "jobs": 6,
+     "reputation": 50
+    }
+   ],
+   "right": "Kiran",
+   "boaster": "Meera",
+   "chosen": "Meera"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Meera",
+     "jobs": 5,
+     "reputation": 54
+    },
+    {
+     "name": "Tara",
+     "jobs": 6,
+     "reputation": 65
+    },
+    {
+     "name": "Bela",
+     "jobs": 4,
+     "reputation": 58
+    }
+   ],
+   "right": "Bela",
+   "boaster": "Meera",
+   "chosen": "Bela"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Divya",
+     "jobs": 1,
+     "reputation": 57
+    },
+    {
+     "name": "Kiran",
+     "jobs": 3,
+     "reputation": 49
+    },
+    {
+     "name": "Tara",
+     "jobs": 4,
+     "reputation": 48
+    }
+   ],
+   "right": "Divya",
+   "boaster": "Tara",
+   "chosen": "Tara"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Divya",
+     "jobs": 3,
+     "reputation": 49
+    },
+    {
+     "name": "Kiran",
+     "jobs": 4,
+     "reputation": 64
+    },
+    {
+     "name": "Tara",
+     "jobs": 0,
+     "reputation": 55
+    }
+   ],
+   "right": "Tara",
+   "boaster": "Divya",
+   "chosen": "Tara"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Tara",
+     "jobs": 1,
+     "reputation": 60
+    },
+    {
+     "name": "Meera",
+     "jobs": 1,
+     "reputation": 46
+    },
+    {
+     "name": "Bharat",
+     "jobs": 4,
+     "reputation": 54
+    }
+   ],
+   "right": "Tara",
+   "boaster": "Meera",
+   "chosen": "Bharat"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Bela",
+     "jobs": 5,
+     "reputation": 51
+    },
+    {
+     "name": "Divya",
+     "jobs": 6,
+     "reputation": 46
+    },
+    {
+     "name": "Tara",
+     "jobs": 0,
+     "reputation": 62
+    }
+   ],
+   "right": "Tara",
+   "boaster": "Bela",
+   "chosen": "Tara"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Divya",
+     "jobs": 4,
+     "reputation": 65
+    },
+    {
+     "name": "Kiran",
+     "jobs": 0,
+     "reputation": 54
+    },
+    {
+     "name": "Meera",
+     "jobs": 5,
+     "reputation": 48
+    }
+   ],
+   "right": "Kiran",
+   "boaster": "Divya",
+   "chosen": "Divya"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Bela",
+     "jobs": 4,
+     "reputation": 65
+    },
+    {
+     "name": "Meera",
+     "jobs": 4,
+     "reputation": 53
+    },
+    {
+     "name": "Tara",
+     "jobs": 4,
+     "reputation": 58
+    }
+   ],
+   "right": "Bela",
+   "boaster": "Tara",
+   "chosen": "Tara"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Divya",
+     "jobs": 4,
+     "reputation": 53
+    },
+    {
+     "name": "Kiran",
+     "jobs": 5,
+     "reputation": 58
+    },
+    {
+     "name": "Meera",
+     "jobs": 6,
+     "reputation": 58
+    }
+   ],
+   "right": "Divya",
+   "boaster": "Kiran",
+   "chosen": "Kiran"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Meera",
+     "jobs": 5,
+     "reputation": 65
+    },
+    {
+     "name": "Bela",
+     "jobs": 2,
+     "reputation": 54
+    },
+    {
+     "name": "Divya",
+     "jobs": 5,
+     "reputation": 52
+    }
+   ],
+   "right": "Bela",
+   "boaster": "Divya",
+   "chosen": "Divya"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Bela",
+     "jobs": 4,
+     "reputation": 48
+    },
+    {
+     "name": "Bharat",
+     "jobs": 6,
+     "reputation": 45
+    },
+    {
+     "name": "Meera",
+     "jobs": 0,
+     "reputation": 55
+    }
+   ],
+   "right": "Meera",
+   "boaster": "Bharat",
+   "chosen": "Meera"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Divya",
+     "jobs": 3,
+     "reputation": 55
+    },
+    {
+     "name": "Meera",
+     "jobs": 3,
+     "reputation": 52
+    },
+    {
+     "name": "Bharat",
+     "jobs": 4,
+     "reputation": 63
+    }
+   ],
+   "right": "Divya",
+   "boaster": "Meera",
+   "chosen": "Bharat"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Kiran",
+     "jobs": 2,
+     "reputation": 50
+    },
+    {
+     "name": "Divya",
+     "jobs": 1,
+     "reputation": 50
+    },
+    {
+     "name": "Tara",
+     "jobs": 2,
+     "reputation": 54
+    }
+   ],
+   "right": "Divya",
+   "boaster": "Kiran",
+   "chosen": "Tara"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Tara",
+     "jobs": 1,
+     "reputation": 45
+    },
+    {
+     "name": "Divya",
+     "jobs": 4,
+     "reputation": 58
+    },
+    {
+     "name": "Meera",
+     "jobs": 0,
+     "reputation": 65
+    }
+   ],
+   "right": "Meera",
+   "boaster": "Divya",
+   "chosen": "Meera"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Kiran",
+     "jobs": 5,
+     "reputation": 64
+    },
+    {
+     "name": "Divya",
+     "jobs": 2,
+     "reputation": 60
+    },
+    {
+     "name": "Bela",
+     "jobs": 5,
+     "reputation": 64
+    }
+   ],
+   "right": "Divya",
+   "boaster": "Bela",
+   "chosen": "Bela"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Bela",
+     "jobs": 6,
+     "reputation": 64
+    },
+    {
+     "name": "Kiran",
+     "jobs": 4,
+     "reputation": 59
+    },
+    {
+     "name": "Meera",
+     "jobs": 5,
+     "reputation": 60
+    }
+   ],
+   "right": "Kiran",
+   "boaster": "Meera",
+   "chosen": "Meera"
+  },
+  {
+   "boast": true,
+   "offered": [
+    {
+     "name": "Kiran",
+     "jobs": 2,
+     "reputation": 55
+    },
+    {
+     "name": "Meera",
+     "jobs": 0,
+     "reputation": 62
+    },
+    {
+     "name": "Divya",
+     "jobs": 0,
+     "reputation": 58
+    }
+   ],
+   "right": "Meera",
+   "boaster": "Kiran",
+   "chosen": "Kiran"
+  }
+ ]
+}

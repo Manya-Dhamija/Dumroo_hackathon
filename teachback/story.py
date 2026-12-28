@@ -130,6 +130,8 @@ def _beat(entry, rated, last: dict | None) -> dict | None:
         case "gave a second chance":
             return beat(f"A person gives a second chance: {entry.reason}.", None, "", None)
         case "stopped agent":
+            if who == "network":
+                return beat(f"The network stops {entry.reason}.", None, "bad", None)
             return beat(f"A person stops {entry.reason}.", None, "", None)
         case "sent to a person":
             return beat(f"Left for the pharmacist: {entry.reason}.", None, "ask", None)

@@ -1,6 +1,7 @@
 """A stolen key can be replaced, but only by the owner, and never to escape a bad reputation."""
 import pytest
 
+from teachback.agents import Agent
 from teachback.demo import NOTE, build_with_owners
 from teachback.identity import Identity
 from teachback.logbook import export, problems
@@ -55,3 +56,36 @@ def test_a_new_key_does_not_wash_away_a_bad_reputation(world):
     before = network.profiles["Chetan"].reputation
     give_new_key(owner, workers["Chetan"])
     assert network.profiles["Chetan"].reputation == before
+
+
+def job(network, number_of_task=1):
+    return {"task": f"task-{number_of_task}", "action": "read note", "inputs": {"note": NOTE}}
+
+
+def test_a_copied_key_is_noticed_as_soon_as_both_have_used_it(world):
+    network, workers, owner = world
+    real = next(workers[e.agent] for e in network.log if e.action == "check")
+    before = network.profiles[real.name].reputation
+    thief = Agent(real.name, "check", OfflineModel())
+    thief.identity = real.identity  # it starts counting from 1, as a thief who does not know the count would
+    with pytest.raises(Refused, match="someone else holds its key"):
+        network.submit(thief.do(job(network)))
+    assert network.profiles[real.name].stopped and network.profiles[real.name].reputation == before  # stopped, not blamed
+
+
+def test_the_same_message_sent_twice_is_refused_but_stops_nobody(world):
+    network, _, _ = world
+    sent = next(e for e in network.log if e.action == "check")
+    again = {"task": sent.task, "agent": sent.agent, "action": sent.action, "reason": sent.reason, "content": sent.content,
+             "number": sent.message_number, "signature": sent.signature}
+    with pytest.raises(Refused, match="replayed"):
+        network.submit(again)
+    assert not network.profiles[sent.agent].stopped
+
+
+def test_nobody_without_the_key_can_get_an_agent_stopped(world):
+    network, _, _ = world
+    enemy = Agent("Chetan", "check", OfflineModel())  # the right name, but its own key
+    with pytest.raises(Refused, match="signature"):
+        network.submit(enemy.do(job(network)))
+    assert not network.profiles["Chetan"].stopped
