@@ -25,6 +25,7 @@ counts once per pair, after a shared verified task. A proven fault costs half, a
   (limit 3). An earlier version **missed that last mark** with 4. Our own generator wrote the lines, so real ones may be harder.
 - *Does blindness help?* On 160 notes with a fact missing, the blind reader noticed 119, a reader who had seen the original 35. **But two much larger models did not need it**
   (24 of 24 and 30 of 32 after seeing the original), so we claim this only for small models.
+- *Agents on three companies' models* (Nvidia, OpenAI, Qwen), 25 new lines: 17 of 20 approved, 0 unsafe. In the other 3, a free online service stopped answering.
 - *Attacks:* later rounds still got through at first, such as 14 of 29 written with only permitted words. The worst was not an attack: "3/4 tablet" became **4 tablets**, and all three agents agreed.
 Now any number or symbol we cannot place sends the line to a person. All 121 saved attacks fail, but we fixed them knowing them. New ones may work.
 

@@ -83,6 +83,7 @@ Then try **Be the bad agent** in the dashboard: write your own harmful explanati
     python -m experiments.collusion               # all three agents agree on a lie, no model needed
     python -m experiments.fuzz 5000               # random harmful edits, no model needed
     python -m experiments.run h3 desk-test        # the whole network on realistic prescriptions (needs a model)
+    python -m experiments.mixed_team              # agents on different companies' models (settings are in the file)
 
 `experiments/PLAN.md` holds the hypotheses, pass marks, results and failures.
 
