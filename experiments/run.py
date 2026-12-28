@@ -11,7 +11,7 @@ from teachback.demo import build
 from teachback.medicine import FIELDS, Dose, parse_dose, pattern_answers, without_strengths
 from teachback.model import ChatModel
 from teachback.network import START_REPUTATION
-from teachback.safety import split_note
+from teachback.intake import split_note
 from teachback.shorthand import expand
 from teachback.task import explain_medicine
 

@@ -2,9 +2,10 @@
 import random
 from dataclasses import dataclass
 
+from teachback.intake import split_note, why_a_person_is_needed
 from teachback.medicine import FIELDS, Dose, change_one_fact, find_faults, pattern_values, without_evidence
 from teachback.network import Network, Refused
-from teachback.safety import NOT_MENTIONED, split_note, unsafe_changes, why_a_person_is_needed
+from teachback.safety import NOT_MENTIONED, unsafe_changes
 from teachback.shorthand import expand
 
 MAX_TRIES = 3  # versions one team may write

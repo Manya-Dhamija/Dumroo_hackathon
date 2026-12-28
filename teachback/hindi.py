@@ -4,8 +4,9 @@ No model translates anything, because a small one could change a dose. What thes
 """
 import re
 
+from teachback.intake import split_note
 from teachback.medicine import Dose
-from teachback.safety import dose_details, split_note
+from teachback.safety import dose_details
 
 _UNITS = {"tablet": "गोली", "capsule": "कैप्सूल", "ml": "एमएल", "drop": "बूंद", "puff": "पफ"}
 _FOOD = {"before": "खाने से पहले", "after": "खाने के बाद"}

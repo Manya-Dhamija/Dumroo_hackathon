@@ -5,7 +5,8 @@ from experiments.redteam import ATTACKS
 from teachback.demo import NOTE, build
 from teachback.medicine import parse_dose, tidy
 from teachback.model import OfflineModel
-from teachback.safety import split_note, unsafe_changes, why_a_person_is_needed
+from teachback.intake import split_note, why_a_person_is_needed
+from teachback.safety import unsafe_changes
 from teachback.shorthand import expand
 from teachback.network import START_REPUTATION
 from teachback.task import run_task

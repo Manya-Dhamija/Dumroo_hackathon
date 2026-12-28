@@ -4,9 +4,10 @@ An agent receives a job and returns a signed message. It can run in this program
 (worker.py); either way, a signed message is the only thing it can hand back.
 """
 from teachback.identity import Identity
+from teachback.intake import split_note
 from teachback.medicine import Dose, parse_dose, without_strengths
 from teachback.model import Model
-from teachback.safety import split_note, unsafe_changes
+from teachback.safety import unsafe_changes
 from teachback.shorthand import expand
 
 NEXT_SKILL = {"explain": "check", "check": "read back"}  # who each agent needs to find

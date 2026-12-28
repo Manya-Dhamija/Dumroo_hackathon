@@ -111,7 +111,7 @@ and school notices, loan terms, government forms, or safety steps at work.
 - **Stays the same:** identity, permissions, discovery, reputation, stop controls and the signed record (`network.py`, `identity.py`, `logbook.py`), and the
   three roles.
 - **Must be written for each new subject:** which facts have to survive, and the rules that check them. For medicines these are amount, times a day, days and food
-  (`medicine.py`, `safety.py`, `shorthand.py`). For an exam notice they could be date, time, place and what to bring.
+  (`medicine.py`, `intake.py`, `safety.py`, `shorthand.py`). For an exam notice they could be date, time, place and what to bring.
 
 We have built and tested only prescriptions.
 
@@ -135,6 +135,7 @@ We have built and tested only prescriptions.
 | `logbook.py` | Saves the full signed record and checks it |
 | `shorthand.py` | Writes `1-0-1`, `BD` and `PC` in full |
 | `medicine.py` | Compares dose facts and proves who was wrong |
-| `safety.py` | Finds anything added, dropped or changed, and notes that need a person |
+| `intake.py` | Before the agents work: which lines need a person |
+| `safety.py` | After the Explainer writes: anything added, dropped or changed |
 | `identity.py`, `model.py` | Signatures, and the connection to an AI model |
 | `attacks.py`, `demo.py`, `server.py` | The attacks, the terminal demo, the dashboard (its page is in `static/`) |

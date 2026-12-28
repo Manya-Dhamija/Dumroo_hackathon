@@ -10,7 +10,8 @@ from collections import Counter
 from pathlib import Path
 
 from experiments.run import easy_text, truth
-from teachback.safety import dose_details, split_note, why_a_person_is_needed
+from teachback.intake import split_note, why_a_person_is_needed
+from teachback.safety import dose_details
 from teachback.shorthand import expand
 from teachback.task import audit
 
