@@ -25,6 +25,9 @@ flowchart LR
     N --> H[A person releases the card]
 ```
 
+**[Try it online](https://manya-dhamija.github.io/Dumroo_hackathon/)**: nothing to install. The same network code runs inside your browser, with scripted replies instead of AI and without
+separate agent processes. The first visit can take up to a minute.
+
 **[Watch the demo](docs/demo.mp4)** (5 minutes, voice and captions): the teamwork, all three attacks, the one that partly gets through, our own feature and the stop button, with a real AI model.
 
 ![The first screen: a handwritten prescription, and the live network where the Blind Readers sit behind a wall](docs/dashboard.png)
