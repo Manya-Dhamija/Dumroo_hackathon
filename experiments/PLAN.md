@@ -410,7 +410,7 @@ Long run repeated on this version (old lines): **98 of 100 approved**, 0 unsafe,
   The worst gap: no test checked that a forged review is refused. The code did refuse it. There is a test now. Most breaks still missed only change wording, a limit by one, or nothing at all.
 - **Live changes:** six likely ones were tried in a copy. All worked, and seven tests that were too strict about them were loosened.
 
-## The network map (28 December, 2:30 PM)
+## The network map (28 December, 2:20 PM)
 
 The dashboard now draws who chose whom, from the log. It must not change how the network behaves, so we compared before and after: 3,321 partner choices, scores and
 reasons were identical (the front desk's log entry now also names the partner it chose), and so were 3,119 saved safety decisions. All five attacks were stopped again with the real model.
