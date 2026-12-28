@@ -375,3 +375,8 @@ In simulation (240 jobs, 4 runs each), Explainers wrong in about 1 of 5 jobs now
 
 75 new lines (`notes_desk6.json`, seed 2033): 60 complete, 15 for a person. Local 1.5B model, one run. Pass marks: at least 57 of 60 approved, **0 of 75 unsafe**,
 15 of 15 to a person, honest agents blamed on at most 2 lines.
+
+**Result of H14 (all marks met):** 59 of 60 approved, 0 of 75 unsafe, 15 of 15 to a person, honest agents blamed on 0 lines. The one miss was a correct text that the Reader
+could not read back ("Take 30 minutes before meals"), so it went to a person.
+
+Long run repeated on this version (old lines): **98 of 100 approved**, 0 unsafe, never without an agent (round 18: 95; before it: 58).

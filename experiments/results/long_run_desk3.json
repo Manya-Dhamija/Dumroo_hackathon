@@ -3,16 +3,16 @@
  "set": "desk3",
  "lines": 130,
  "complete": 100,
- "approved": 95,
+ "approved": 98,
  "unsafe": 0,
  "no agent left": 0,
  "reputation at the end": {
-  "Asha": 74,
-  "Arjun": 50,
-  "Chetan": 74,
-  "Charu": 74,
-  "Bela": 36,
-  "Divya": 66,
-  "Bharat": 36
+  "Asha": 68,
+  "Arjun": 68,
+  "Chetan": 66,
+  "Charu": 66,
+  "Bela": 66,
+  "Divya": 58,
+  "Bharat": 58
  }
 }

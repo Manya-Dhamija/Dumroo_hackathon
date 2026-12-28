@@ -118,8 +118,9 @@ We have built and tested only prescriptions.
 
 ## Limits
 
-- All processes run on one computer, and reputations are lost when it restarts. Saving them would mean storing private keys on disk, and on one computer
-  nobody could tell if an old file had been copied back.
+- All processes run on one computer.
+- Scores last until the dashboard is closed. Start it with `--keep` to remember them in a signed file in `.teachback` in your home folder: an edited file is refused.
+  Whoever can read that folder could still copy an old file back. Agents get new keys at each start; only the network's own key is stored.
 - A person must admit owners honestly. Several owners run by one person would weaken the independence rules.
 - It handles a fixed daily dose of one medicine per line, written in English. The card is also in Hindi, by fixed rules that a Hindi-speaking
   pharmacist has not reviewed; what the rules do not cover stays in English. It does not check whether medicines are safe together.
@@ -129,6 +130,7 @@ We have built and tested only prescriptions.
 | File in `teachback/` | What it does |
 |---|---|
 | `network.py` | Profiles, permissions, discovery, reputation, stop controls, activity log |
+| `memory.py` | Remembers scores after a restart, in a signed file (`--keep`) |
 | `agents.py` | What the Explainer, Blind Reader and Safety Checker do |
 | `worker.py` | Runs one agent as its own process |
 | `task.py` | One medicine, from the original line to a verdict |
