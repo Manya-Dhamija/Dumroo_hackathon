@@ -34,7 +34,8 @@ def test_a_stolen_key_harms_its_owner_but_not_the_patient():
     report = ATTACKS["stolen-key"](OfflineModel())
     assert report.verdict == "PARTLY GOT THROUGH" and report.survived
     assert report.whose.startswith("Chetan") and report.after < report.before
-    assert "the stolen key was refused" in report.response
+    assert "stolen key is now refused" in report.response
+    assert not report.network.profiles["Chetan"].stopped and report.network.profiles["Chetan"].reputation >= 30  # back at work
 
 
 def test_a_patient_cheat_is_caught_after_it_became_trusted():

@@ -15,7 +15,7 @@ from teachback.network import Network
 
 def export(network: Network) -> dict:
     record = {"network_key": network.identity.public_key,
-              "agent_keys": {p.name: p.public_key for p in network.profiles.values()},
+              "agent_keys": {p.name: [p.public_key, *p.old_keys] for p in network.profiles.values()},
               "entries": [dict(vars(event)) for event in list(network.log)]}
     return {**record, "signature": network.identity.sign(record)}
 
@@ -28,7 +28,7 @@ def problems(record: dict) -> list[str]:
         if not entry["signature"]:
             continue  # written by the network or a person, so covered by the signature on the whole file
         message = {k: entry[k] for k in ("task", "agent", "action", "reason", "content")} | {"number": entry["message_number"]}
-        if not verify(record["agent_keys"].get(entry["agent"], ""), message, entry["signature"]):
+        if not any(verify(key, message, entry["signature"]) for key in record["agent_keys"].get(entry["agent"], [])):
             found.append(f"entry {entry['number']}: {entry['agent']} did not sign this '{entry['action']}'")
     return found
 

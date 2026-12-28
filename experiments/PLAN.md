@@ -439,3 +439,14 @@ The page now replays each job from the log, one step at a time. We then used it 
 - **It was too fast to follow, and used our own jargon.** Each step now lasts as long as its sentence takes to read, and each role says what it does.
 
 The rules for choosing partners, checking work and changing scores were not touched.
+
+## Replacing a stolen key (28 December, 5 PM)
+
+Until now a stolen key could only be stopped, and the real agent was lost with it. An owner can now sign for a new key. We tested that:
+
+- only the owner can do it: a thief who signs for its own key is refused;
+- the old key, or another agent's key, can never be used again;
+- reputation stays the same, so a cheat cannot escape a bad score by changing keys;
+- entries signed with the old key can still be checked in a saved record.
+
+3,321 partner choices are the same as before. What is still open: the network cannot tell a thief from the real agent, so a person has to notice.

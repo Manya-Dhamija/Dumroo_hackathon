@@ -1,0 +1,139 @@
+/* attacks */
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 28px;
+  align-items: start;
+}
+.lab.even {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#attacks h2 {
+  font-size: 19px;
+  margin: 0 0 10px;
+}
+#attacks .attack + h2 {
+  margin-top: 22px;
+}
+.attack {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  font-weight: 400;
+  padding: 12px 14px 11px 18px;
+  margin-bottom: 8px;
+}
+.attack strong {
+  display: block;
+  font-size: 18px;
+}
+.attack .soft {
+  font-size: 16px;
+}
+.attack.chosen {
+  border-color: var(--pen);
+  box-shadow: inset 5px 0 0 var(--pen);
+}
+#all {
+  margin-top: 14px;
+}
+.result {
+  background: var(--paper);
+  border-radius: 18px;
+  padding: 22px 24px;
+  min-height: 420px;
+  scroll-margin-top: 78px;
+}
+.empty {
+  color: var(--soft);
+  font-size: 19px;
+  max-width: 40ch;
+}
+.verdict {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.verdict h2 {
+  font-size: 40px;
+  line-height: 1.05;
+}
+.verdict .ok {
+  color: var(--ok);
+}
+.verdict .ask {
+  color: var(--ask);
+}
+.verdict .bad,
+.lost {
+  color: var(--bad);
+}
+.change {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 40px;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.change i {
+  font-style: normal;
+  font-size: 26px;
+  color: var(--soft);
+}
+.verdict h2 {
+  transform-origin: left bottom;
+}
+.cost.later {
+  visibility: hidden;
+}
+.attempt {
+  margin-top: 12px;
+  font-size: 19px;
+}
+.report h3 {
+  margin-top: 18px;
+}
+.report p {
+  overflow-wrap: anywhere;
+}
+.report .stage {
+  margin-top: 12px;
+  padding: 16px;
+}
+.report .map {
+  margin: 0;
+}
+#mine {
+  width: 100%;
+  font: inherit;
+  font-size: 19px;
+  color: inherit;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 10px 0 14px;
+  resize: vertical;
+}
+.check {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+.check input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  accent-color: var(--pen);
+}

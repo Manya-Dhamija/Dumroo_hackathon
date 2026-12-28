@@ -42,7 +42,7 @@ behind a wall because they never see the prescription. (These pictures were take
 With Python 3.11 or newer, download this repository, open a terminal in its folder and run `python start.py` (Mac or Linux: `python3 start.py`). It installs
 everything into this folder and opens the page. No key or account is needed.
 
-1. **Make the medicine card.** Watch the network: the yellow line shows each agent choosing its partner.
+1. **Make the medicine card.** Watch the network: the yellow line shows each agent choosing its partner. Below it is our experiment on **why the reader must be blind**.
 2. **Open "How this was checked"** on the first medicine: what each agent saw, and the trap that catches a reader who guesses.
 3. **Attack lab:** run Impersonation, Fake reviews and Bad work. Each shows what was tried, the response, the reputation before and after, and who was shut out.
 4. **Open "Four more attacks" and run Stolen key.** This one *partly gets through*, and the report says how.
@@ -108,7 +108,7 @@ the agent they praised. Otherwise a rival could harm an honest agent by praising
 
 | Attack | What it can do | What still holds |
 |---|---|---|
-| **A stolen private key** (`stolen-key`) | The thief's signatures are valid, so the network blames the real owner (55 to 28) and cannot see the thief | Nothing wrong is approved: code rechecks every job. Once a person stops that agent, the key is refused |
+| **A stolen private key** (`stolen-key`) | The thief's signatures are valid, so the network blames the real owner (55 to 28) and cannot see the thief | Nothing wrong is approved: code rechecks every job. A person stops the agent, its owner signs for a new key, and the old key is refused from then on. The agent keeps its lower score, or cheats could swap keys to escape theirs |
 | **One person running several approved owners** | Its agents count as independent, so they can work together and review each other | Even a team that is entirely corrupt cannot get a changed dose approved (0 of 912 tries). A person has to admit each owner |
 | **Similar names**, such as "Chetann" | It may join under its own key. Names that look the same, such as "Ch3tan", are refused | It cannot sign as Chetan. The network goes by keys, not names |
 | **A prescription that is itself wrong** | The agents explain it faithfully | Only a person can notice. The card is not released without one |
@@ -135,6 +135,8 @@ Then try **Be the bad agent** in the dashboard: write your own harmful explanati
 - **Identity:** a person admits owners, an owner signs a certificate for each of its agents, and every message has an Ed25519 digital signature and a number, so a
   replayed message is refused.
   Agents accept only jobs signed by the network.
+- **Stolen keys:** an owner can replace an agent's key (`Network.replace_key`). A used key can never come back. This works in the code and in the stolen-key attack; the dashboard
+  has no button for it yet.
 - **Permissions:** a Reader has no permission to see a prescription.
 - **Discovery:** an agent asks for a skill. The network offers a short list of agents that are permitted, trusted, independently owned and have not seen the
   prescription. The agent chooses one and signs its choice; choosing anyone else counts as cheating. The choice is a simple rule (fewest jobs, then best reputation),

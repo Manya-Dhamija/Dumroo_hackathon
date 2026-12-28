@@ -97,8 +97,9 @@ def _beat(entry, rated, last: dict | None) -> dict | None:
             partner = content.get("partner")
             chooser = "The front desk" if who == FRONT_DESK else who
             usual = re.fullmatch(r"chose .+ from (\d+): fewest jobs so far, then best reputation", entry.reason)
-            if usual and int(usual[1]) > 1:
-                return beat(f"{chooser} picks {partner}: of {usual[1]} trusted agents, the one with the least work so far.", f"I choose {partner}")
+            if usual:
+                why = f"of {usual[1]} trusted agents, the one with the least work so far" if int(usual[1]) > 1 else "the only one the network offered"
+                return beat(f"{chooser} picks {partner}: {why}.", f"I choose {partner}")
             return beat(f"{chooser} {entry.reason}.", f"I choose {partner}")
         case "read note":
             return beat(f"{who} reads the prescription.", _facts(content))
@@ -120,6 +121,10 @@ def _beat(entry, rated, last: dict | None) -> dict | None:
             return beat(f"Refused: {entry.reason}.", None, "bad", None)
         case "starting again":
             return beat(f"A new team starts again, {entry.reason}.", None, "", None)
+        case "replaced its key":
+            return beat(f"{who} gets a new key, {entry.reason}.", "New key", "good")
+        case "gave a second chance":
+            return beat(f"A person gives a second chance: {entry.reason}.", None, "", None)
         case "stopped agent":
             return beat(f"A person stops {entry.reason}.", None, "", None)
         case "sent to a person":

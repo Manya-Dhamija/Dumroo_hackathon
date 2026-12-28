@@ -4,21 +4,6 @@
 const FACTS = { amount: "Amount each time", times_per_day: "Times a day", days: "Days", food: "Food" };
 const MAX_DAYS_SHOWN = 7;
 
-/** Create an element with text, a class and children. */
-function el(tag, text, className, ...children) {
-  const element = document.createElement(tag);
-  if (text != null) element.textContent = text;
-  if (className) element.className = className;
-  element.append(...children);
-  return element;
-}
-
-function button(text, className, onClick) {
-  const element = el("button", text, className);
-  element.onclick = onClick;
-  return element;
-}
-
 function showFact(fact, value) {
   if (value == null) return "unclear";
   if (fact === "food") return `${value} food`;

@@ -1,0 +1,200 @@
+/* the stage: the live network and its replay */
+.stage {
+  background: var(--stage);
+  color: #fff;
+  border-radius: 18px;
+  padding: 22px 24px 18px;
+  display: flex;
+  flex-direction: column;
+}
+.stage .title {
+  min-height: 46px;
+}
+.stage .title button,
+.controls button {
+  color: #fff;
+  background: transparent;
+  border-color: #5d69c4;
+  padding: 7px 13px;
+}
+.stage .title button {
+  color: var(--ink);
+  background: var(--mark);
+  border-color: var(--mark);
+}
+.controls button:hover {
+  background: #28327e;
+}
+.controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.caption {
+  min-height: 3em;
+  margin-top: 10px;
+  font-size: 19px;
+  line-height: 1.45;
+  color: #e4e8ff;
+}
+.caption:empty {
+  display: none;
+}
+.caption.good {
+  color: var(--mint);
+}
+.caption.bad {
+  color: #ffb3a8;
+}
+.caption.ask {
+  color: var(--mark);
+}
+#halted {
+  min-height: 0;
+}
+.key {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 16px;
+  color: #c3cbf5;
+}
+.key i {
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--mint);
+  border-radius: 50%;
+}
+.more {
+  margin: 14px 0 6px;
+}
+.more summary {
+  padding: 6px 0;
+  margin-bottom: 6px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+.controls input {
+  flex: 1;
+  min-width: 90px;
+  accent-color: var(--mark);
+}
+.map {
+  overflow-x: auto;
+  margin: 14px 0 0;
+}
+.map svg {
+  display: block;
+  width: 100%;
+  min-width: 440px;
+}
+.map text {
+  fill: #fff;
+  font-size: 16px;
+  font-weight: 550;
+  text-anchor: middle;
+}
+.map .column {
+  font-size: 17px;
+  font-weight: 700;
+}
+.map .hint {
+  fill: #aeb7ea;
+  font-size: 13.5px;
+}
+.map .score {
+  font-size: 19px;
+  font-weight: 750;
+  dominant-baseline: central;
+}
+.map .score.small {
+  font-size: 15.5px;
+}
+.map .room {
+  fill: #0b103a;
+}
+.map .wall {
+  stroke: #7d88d8;
+  stroke-width: 3;
+  stroke-dasharray: 1 7;
+  stroke-linecap: round;
+}
+.map .disc {
+  fill: #28327e;
+  stroke: #414da6;
+  stroke-width: 5;
+}
+.map .ring {
+  fill: none;
+  stroke: var(--mint);
+  stroke-width: 5;
+  transition: stroke-dasharray 0.9s;
+}
+.map .desk {
+  fill: #28327e;
+  stroke: #7d88d8;
+  stroke-width: 2;
+}
+.map .active .disc {
+  fill: var(--pen);
+}
+.map .active .score {
+  fill: var(--mark);
+}
+.map .shut-out .disc {
+  fill: #6b1a22;
+  stroke: #a33a3a;
+}
+.map .shut-out .ring {
+  stroke: #ff8a7a;
+}
+.map .shut-out text:last-child {
+  fill: #ffa99d;
+}
+.map .absent {
+  visibility: hidden;
+}
+.map .stopped {
+  opacity: 0.45;
+}
+.map .link {
+  fill: none;
+  stroke: #6672c9;
+  stroke-width: 2;
+  opacity: 0.6;
+}
+.map .link.latest {
+  stroke: var(--mark);
+  stroke-width: 6;
+  stroke-linecap: round;
+  opacity: 1;
+}
+
+.map .bubble rect,
+.map .bubble path {
+  fill: #fff;
+}
+.map .bubble.bad rect,
+.map .bubble.bad path {
+  fill: #ff6b57;
+}
+.map .letter rect {
+  fill: var(--mark);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.map .letter path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.map .bubble text {
+  fill: var(--ink);
+  font-size: 15.5px;
+  font-weight: 650;
+  dominant-baseline: central;
+}

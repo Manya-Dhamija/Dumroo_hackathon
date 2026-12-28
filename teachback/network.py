@@ -54,6 +54,11 @@ class Owner:
         permissions = PERMISSIONS[skill]
         self.network.join(name, self.name, skill, permissions, public_key, self.certify(name, skill, permissions, public_key))
 
+    def replace_key(self, name: str, public_key: str) -> None:
+        """If an agent's key was stolen, vouch for a new one. The old key stops working at once."""
+        profile = self.network.profiles[name]
+        self.network.replace_key(name, public_key, self.certify(name, profile.skill, profile.permissions, public_key))
+
 
 def _certificate(owner, agent, skill, permissions, public_key) -> dict:
     return {"owner": owner, "agent": agent, "skill": skill, "permissions": sorted(permissions), "key": public_key}
@@ -71,6 +76,7 @@ class Profile:
     jobs: int = 0  # how often it was chosen
     unanswered: int = 0  # how many times in a row it did not answer
     rests_until: int = 0  # the number of the job after which it is offered again
+    old_keys: tuple[str, ...] = ()  # replaced, so refused from now on; kept to check what was signed before
 
 
 @dataclass
@@ -117,6 +123,17 @@ class Network:
         self.profiles[name] = Profile(name, owner, skill, frozenset(permissions), public_key, start)
         self.record(None, name, "joined", f"vouched for by {owner}")
         return self.profiles[name]
+
+    def replace_key(self, name: str, public_key: str, certificate: str) -> None:
+        """Only the agent's owner can do this, by signing for the new key. Reputation stays, or cheats would swap keys to escape theirs."""
+        p = self.profiles[name]
+        if not verify(self._owners[p.owner], _certificate(p.owner, name, p.skill, p.permissions, public_key), certificate):
+            self._refuse(None, f"{p.owner} did not sign the new key for {name}")
+        if any(public_key in (other.public_key, *other.old_keys) for other in self.profiles.values()):
+            self._refuse(None, f"the new key for {name} was used before")
+        p.old_keys, p.public_key = (*p.old_keys, p.public_key), public_key
+        self._last_number.pop(name, None)  # the new key starts its own count; messages signed with the old one no longer pass
+        self.record(None, name, "replaced its key", f"signed for by {p.owner}; the old key is refused from now on")
 
     def new_task(self) -> str:
         self._jobs += 1

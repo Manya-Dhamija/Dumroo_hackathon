@@ -10,7 +10,7 @@
 | Fake reviews | Five extra accounts praised it | No finished task together, so all refused | Stays 50; each fake account 50 → 25 |
 | Bad work | Changed 5 days to 15, said "finished" | Caught against the prescription; new team finished | 55 → 28 |
 | Extra: lying Reader, lying Checker, patient cheat | Made up an answer; approved bad work; honest until trusted | Caught by a trap copy, the recheck, the first cheat | 55 → 28, 55 → 28, 67 → 34 |
-| **Partly gets through:** stolen key | Approved bad work with Chetan's real key | Nothing wrong approved, but **Chetan is blamed and the thief unseen** until a person stops Chetan | Chetan 55 → 28 |
+| **Partly gets through:** stolen key | Approved bad work with Chetan's real key | Nothing wrong approved, but **Chetan is blamed and the thief unseen**. A person stops Chetan; its owner signs for a new key | Chetan 55 → 28 |
 
 **Why trust is hard to cheat.** Reputation decides who gets work, never what is approved: every job is checked again, however trusted the agent. Only verified work earns it, less each time with the same partners. A review counts once per pair, after shared work; fake praise costs only the reviewer, or rivals could abuse it. A proven fault costs half, and an owner's new agents start no higher than its worst one. A shut-out agent can earn its way back through trial jobs.
 

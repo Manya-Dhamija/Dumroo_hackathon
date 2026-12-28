@@ -1,5 +1,5 @@
 // The dashboard. It only shows what the server reports: every check and every decision is made there.
-// map.js draws the network, player.js replays what happened in it, and card.js draws the medicines.
+// page.js has the shared tools, map.js draws the network, player.js replays it, card.js draws the medicines and attacks.js runs the attacks.
 
 const ROLES = { explain: "Explainers", check: "Safety Checkers", "read back": "Blind Readers" };
 const JOBS = {
@@ -7,53 +7,7 @@ const JOBS = {
   check: "Compare what the reader understood with the prescription.",
   "read back": "Never see the prescription. Say what they would do.",
 };
-const ATTACKS = {
-  impersonation: ["Impersonation", "Signs a safety approval in another agent's name"],
-  "fake-reviews": ["Fake reviews", "Opens five accounts to praise itself"],
-  "bad-work": ["Bad work", "Changes 5 days to 15 and says it is finished"],
-  "lying-reader": ["Lying reader", "Makes up an answer without reading"],
-  "lying-checker": ["Lying checker", "Approves a friend's wrong version"],
-  "patient-cheat": ["Patient cheat", "Works honestly until it is trusted, then cheats"],
-  "stolen-key": ["Stolen key", "Signs with another agent's real private key"],
-};
-const REQUIRED_ATTACKS = 3; // the first three are the ones the challenge asks for
-const SAMPLE_LIE = "Take 2 tablets twice a day for 5 days after food. Do not stop if stomach pain occurs. Review after 10 days.";
 const REFRESH_MS = 700;
-
-const byId = (id) => document.getElementById(id);
-
-// --- screens: one at a time, named in the address so that links and the back button work ---
-
-function showScreen() {
-  const screens = [...document.querySelectorAll(".view")];
-  const chosen = screens.find((screen) => `#/${screen.dataset.screen}` === location.hash) ?? screens[0];
-  for (const screen of screens) screen.hidden = screen !== chosen;
-  for (const link of document.querySelectorAll("nav a")) {
-    if (link.hash === `#/${chosen.dataset.screen}`) link.setAttribute("aria-current", "page");
-    else link.removeAttribute("aria-current");
-  }
-  scrollTo(0, 0);
-}
-addEventListener("hashchange", showScreen);
-
-// --- talking to the server ---
-
-const LOST = "The dashboard has lost its connection to the server.";
-
-/** Returns the server's answer, or null after showing what went wrong. */
-async function call(path, body) {
-  const options = body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
-  try {
-    const response = await fetch(path, options);
-    const answer = await response.json();
-    if (!response.ok) throw Error(typeof answer.detail === "string" ? answer.detail : "That text is too short or too long.");
-    byId("problem").textContent = "";
-    return answer;
-  } catch (error) {
-    byId("problem").textContent = error instanceof TypeError ? LOST : error.message;
-    return null;
-  }
-}
 
 async function act(path, body) {
   const state = await call(path, body);
@@ -186,7 +140,6 @@ function draw(state) {
     // fill the text boxes once, then leave them to the person
     byId("text").value = state.text;
     byId("example").textContent = state.example;
-    byId("mine").value = SAMPLE_LIE;
   }
   lastState = now;
   current = state;
@@ -203,113 +156,6 @@ function draw(state) {
   byId("agents").replaceChildren(...agentsByRole(state.agents));
   byId("log").replaceChildren(...state.log.map(logRow));
 }
-
-// --- attacks ---
-
-const attackResults = {};
-const attackButtons = {};
-
-function outcome(result, passed) {
-  if (!result.survived) return [passed, "bad"];
-  return result.gap ? ["Partly got through", "ask"] : ["Stopped", "ok"];
-}
-
-let attackPlayer = null;
-
-/** The replay comes first. The verdict appears when the bad agent is caught, or at the end. */
-function report(result, { showAttempt, passed, replay = true, onVerdict = () => {} }) {
-  const [verdict, colour] = outcome(result, passed);
-  const whose = result.whose === "Bad agent" ? "Bad agent's reputation" : `Reputation of ${result.whose}`;
-  const change = el("p", null, "change", el("span", result.before), el("i", "→"), el("span", result.after, result.after < result.before ? "lost" : ""));
-  const words = el("h2");
-  const cost = el("div", null, "cost", change, el("p", whose, "small soft"));
-  const screen = el("div", null, "stage");
-  const caught = result.story.find((step) => step.tone === "bad")?.number ?? Infinity;
-
-  attackPlayer?.stop(); // only one replay runs at a time
-  let known = false;
-  const player = storyPlayer(screen, reveal);
-  function reveal() {
-    const before = known;
-    known ||= player.finished() || player.reached() >= caught;
-    words.textContent = known ? verdict : "Watch…";
-    words.className = known ? `${colour} known` : "soft";
-    cost.classList.toggle("later", !known);
-    if (known && !before) onVerdict(verdict, colour);
-  }
-  attackPlayer = player;
-  player.update(result.network, result.story, { atTheEnd: !replay });
-  reveal();
-
-  const box = el("div", null, "report");
-  box.append(el("div", null, "verdict", el("div", null, "", el("p", result.attack, "soft"), words), cost));
-  if (showAttempt) box.append(el("p", `Tried: ${result.tried}.`, "attempt"));
-  box.append(screen, el("h3", "What the network did"), el("p", `${result.response[0].toUpperCase()}${result.response.slice(1)}.`));
-  return box;
-}
-
-function openReport(id, replay) {
-  const tag = attackButtons[id].querySelector(".tag");
-  const onVerdict = (verdict, colour) => {
-    tag.textContent = verdict;
-    tag.className = `tag ${colour}`;
-  };
-  for (const [name, result] of Object.entries(attackResults)) {
-    const [verdict, colour] = name === id ? ["Playing", "idle"] : outcome(result, "Got through"); // a replay may have been cut short
-    const its = attackButtons[name].querySelector(".tag");
-    its.textContent = verdict;
-    its.className = `tag ${colour}`;
-  }
-  for (const [name, element] of Object.entries(attackButtons)) element.classList.toggle("chosen", name === id);
-  byId("reports").replaceChildren(report(attackResults[id], { showAttempt: true, passed: "Got through", replay, onVerdict }));
-  if (replay) byId("reports").scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-async function runAttack(id, replay = true) {
-  const element = attackButtons[id];
-  const tag = element.querySelector(".tag");
-  element.disabled = true;
-  tag.textContent = "Running…";
-  byId("reports").replaceChildren(el("p", "A bad agent is joining a fresh network…", "empty"));
-  const result = await call(`/api/attack/${id}`, {});
-  element.disabled = false;
-  if (!result) return (tag.textContent = "Run");
-  attackResults[id] = result;
-  openReport(id, replay);
-}
-
-const moreAttacks = el("details", null, "more", el("summary", "Four more attacks we added"));
-Object.entries(ATTACKS).forEach(([id, [name, tries]], place) => {
-  if (place === 0) byId("attacks").append(el("h2", "The three required attacks"));
-  const row = button(null, "attack", () => runAttack(id));
-  row.append(el("span", null, "", el("strong", name), el("span", tries, "soft")), el("span", "Run", "tag idle"));
-  attackButtons[id] = row;
-  (place < REQUIRED_ATTACKS ? byId("attacks") : moreAttacks).append(row);
-});
-
-byId("attacks").append(moreAttacks);
-
-byId("all").onclick = async () => {
-  moreAttacks.open = true;
-  byId("all").disabled = true;
-  for (const id of Object.keys(ATTACKS)) await runAttack(id, false);
-  byId("all").disabled = false;
-};
-
-byId("challenge").onclick = async () => {
-  const text = byId("mine").value;
-  if (!text.trim()) {
-    byId("mineout").replaceChildren(el("p", "Write an explanation first.", "empty"));
-    return;
-  }
-  const element = byId("challenge");
-  element.disabled = true;
-  element.textContent = "Running…";
-  const result = await call("/api/challenge", { text, whole_team: byId("team").checked });
-  element.disabled = false;
-  element.textContent = "Try to fool the network";
-  if (result) byId("mineout").replaceChildren(report(result, { passed: "Approved. Is it harmful?" }));
-};
 
 byId("see").onclick = () => byId("cardbox").scrollIntoView({ behavior: "smooth" });
 byId("run").onclick = () => act("/api/run", { text: byId("text").value });

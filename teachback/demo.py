@@ -23,12 +23,17 @@ ROSTER = (("Asha", "explain", "City Clinic"), ("Arjun", "explain", "Village Heal
 
 def build(model: Model | dict[str, Model]) -> tuple[Network, dict[str, Agent]]:
     """The whole network inside this program, for tests and attacks. Give one model, or one for each skill."""
+    return build_with_owners(model)[:2]
+
+
+def build_with_owners(model: Model | dict[str, Model]) -> tuple[Network, dict[str, Agent], dict[str, Owner]]:
+    """The same, and the owners as well, who hold the keys that vouch for the agents."""
     network, workers = Network(), {}
     owners = {owner: Owner(network, owner) for owner in dict.fromkeys(owner for _, _, owner in ROSTER)}
     for name, skill, owner in ROSTER:
         workers[name] = Agent(name, skill, model[skill] if isinstance(model, dict) else model)
         owners[owner].enrol(workers[name])
-    return network, workers
+    return network, workers, owners
 
 
 def launch(offline: bool, identity: Identity | None = None) -> tuple[Network, dict, list[AgentProcess]]:

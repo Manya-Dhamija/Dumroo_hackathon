@@ -113,7 +113,7 @@ def test_the_card_is_also_in_hindi_only_where_it_was_verified(client):
 
 def test_the_page_and_its_files_load(client):
     page = client.get("/").text
-    for file in ("style.css", "app.js"):
+    for file in ("css/base.css", "css/responsive.css", "page.js", "attacks.js", "app.js"):
         assert f"/static/{file}" in page and client.get(f"/static/{file}").status_code == 200
 
 
@@ -127,7 +127,7 @@ def test_a_person_can_give_a_second_chance_only_where_it_is_needed(client):
 
 
 def test_the_browser_never_mixes_old_and_new_files(client):
-    for path in ("/", "/static/app.js", "/static/card.js", "/static/map.js", "/static/player.js", "/static/style.css", "/static/fonts/anek-latin.woff2"):
+    for path in ("/", "/static/app.js", "/static/card.js", "/static/map.js", "/static/player.js", "/static/page.js", "/static/attacks.js", "/static/css/base.css", "/static/css/responsive.css", "/static/fonts/anek-latin.woff2"):
         response = client.get(path)
         assert response.status_code == 200 and response.headers["cache-control"] == "no-cache"
 

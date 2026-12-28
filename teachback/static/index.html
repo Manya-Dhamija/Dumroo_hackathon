@@ -4,7 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Teach-Back Network</title>
-    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="stylesheet" href="/static/css/base.css" />
+    <link rel="stylesheet" href="/static/css/prescription.css" />
+    <link rel="stylesheet" href="/static/css/network.css" />
+    <link rel="stylesheet" href="/static/css/card.css" />
+    <link rel="stylesheet" href="/static/css/attacks.css" />
+    <link rel="stylesheet" href="/static/css/agents.css" />
+    <link rel="stylesheet" href="/static/css/responsive.css" />
   </head>
   <body>
     <header class="bar screen">
@@ -73,6 +79,21 @@
             Checked by the Teach-Back Network and released by a person. Demonstration only, not medical advice.
           </p>
         </div>
+
+        <aside class="why screen">
+          <div>
+            <h2>Why must the reader be blind?</h2>
+            <p>
+              We took one fact out of 160 simple versions and asked the same small AI model what to do. If it had already seen the
+              prescription, it rarely noticed the gap.
+            </p>
+          </div>
+          <dl>
+            <div><dt>Blind reader noticed</dt><dd><i style="width: 74%"></i>119 of 160</dd></div>
+            <div class="other"><dt>Reader who had seen the prescription noticed</dt><dd><i style="width: 22%"></i>35 of 160</dd></div>
+          </dl>
+          <p class="small soft">Two much larger AI models noticed nearly every gap either way, so this matters most for small, cheap ones.</p>
+        </aside>
       </section>
 
       <section class="view" data-screen="attacks" hidden>
@@ -143,9 +164,11 @@
         </div>
       </section>
     </main>
+    <script src="/static/page.js"></script>
     <script src="/static/map.js"></script>
     <script src="/static/player.js"></script>
     <script src="/static/card.js"></script>
+    <script src="/static/attacks.js"></script>
     <script src="/static/app.js"></script>
   </body>
 </html>
