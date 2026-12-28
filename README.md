@@ -25,7 +25,9 @@ flowchart LR
     N --> H[A person releases the card]
 ```
 
-![The dashboard: three medicines were understood correctly, one is marked for the pharmacist, and a person decides](docs/dashboard.png)
+**[Watch the demo](docs/demo.mp4)** (captions, no sound): the teamwork, all three attacks, our own feature and the stop button, with a real AI model.
+
+![Part of a medicine card: each medicine in simple English and Hindi, with boxes to tick and the original line](docs/dashboard.png)
 
 ## For judges
 
@@ -33,8 +35,8 @@ flowchart LR
 |---|---|---|
 | Agents finding each other and working together | **Make the medicine card**, then read "Everything the agents did": it lists why each agent was chosen or passed over | `Network.discover`, `run_task` |
 | Trust that is hard to cheat | **Built-in attacks**: what was tried, the response, and the reputation before and after | `Network.reward`, `punish`, `review`; `audit` |
-| Human control | **Stop** one agent or all of them, even in the middle of a job; **Release** or **Reject** the card | `Network.stop`, `Board.decide` |
-| Our own feature | **Be the bad agent**: write a harmful explanation and try to get it approved | `be_the_bad_agent` |
+| Human control | **Stop** one agent or all of them, even in the middle of a job; **Release** or **Reject** the card; **Save the full record** and check it later | `Network.stop`, `Board.decide`, `logbook.py` |
+| Our own feature | **Be the bad agent**: write a harmful explanation and try to get it approved. Tick the box to corrupt the other two agents as well | `be_the_bad_agent` |
 | Honest results, including failures | `WRITEUP.md` (one page) and `experiments/PLAN.md` (everything) | `experiments/` |
 
 ## Start it (Python 3.11 or newer)
@@ -70,11 +72,12 @@ In the dashboard, use the buttons under "Built-in attacks". In a terminal (add `
     python -m teachback.attacks lying-reader      # extra
     python -m teachback.attacks lying-checker     # extra
 
-Then try **Be the bad agent** in the dashboard: write your own harmful explanation and see if the network approves it.
+Then try **Be the bad agent** in the dashboard: write your own harmful explanation, alone or with the whole team on your side.
 
 ## Everything else
 
     python -m teachback.demo --offline            # one prescription in the terminal, with every step printed
+    python -m teachback.logbook record.json       # check a record saved from the dashboard; change a word in it first
     python -m pytest
     python -m experiments.redteam                 # every attack we have tried, no model needed
     python -m experiments.collusion               # all three agents agree on a lie, no model needed
@@ -95,13 +98,15 @@ Then try **Be the bad agent** in the dashboard: write your own harmful explanati
 - **Reviews:** they count once per pair, only after a verified task together, and never between agents of one owner.
 - **Trap check:** the Reader also gets a copy with one fact changed. Repeating the right answer there gives a liar away.
 - **Nothing new:** code rejects any word or number the prescription does not support, and copies warnings word for word.
+- **Record:** the saved file holds every entry with its signature. The network cannot invent what an agent said, and nobody else can edit the file unnoticed.
 - **Recovery:** a caught, stopped or silent agent is replaced by a new team.
 
 ## Limits
 
 - All processes run on one computer, and reputations are lost when it restarts.
 - A person must admit owners honestly. Several owners run by one person would weaken the independence rules.
-- It handles a fixed daily dose of one medicine per line, in English. It does not check whether medicines are safe together.
+- It handles a fixed daily dose of one medicine per line, written in English. The card is also in Hindi, by fixed rules that a Hindi-speaking
+  pharmacist has not reviewed; what the rules do not cover stays in English. It does not check whether medicines are safe together.
 
 ## Where things are
 
@@ -112,8 +117,10 @@ Then try **Be the bad agent** in the dashboard: write your own harmful explanati
 | `worker.py` | Runs one agent as its own process |
 | `task.py` | One medicine, from the original line to a verdict |
 | `card.py` | A whole prescription |
+| `hindi.py` | The card in Hindi, from proven facts only |
+| `logbook.py` | Saves the full signed record and checks it |
 | `shorthand.py` | Writes `1-0-1`, `BD` and `PC` in full |
 | `medicine.py` | Compares dose facts and proves who was wrong |
 | `safety.py` | Finds anything added, dropped or changed, and notes that need a person |
 | `identity.py`, `model.py` | Signatures, and the connection to an AI model |
-| `attacks.py`, `demo.py`, `server.py` | The attacks, the terminal demo, the dashboard |
+| `attacks.py`, `demo.py`, `server.py` | The attacks, the terminal demo, the dashboard (its page is in `static/`) |

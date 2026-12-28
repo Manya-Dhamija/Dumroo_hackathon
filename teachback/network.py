@@ -75,6 +75,7 @@ class Event:
     reason: str
     content: dict = field(default_factory=dict)
     signature: str = ""
+    message_number: int | None = None  # the agent's own count, needed to check its signature again
 
 
 class Network:
@@ -143,7 +144,7 @@ class Network:
 
     def _accept(self, message: dict) -> Event:
         self._last_number[message["agent"]] = message["number"]
-        return self.record(*(message[k] for k in ("task", "agent", "action", "reason", "content", "signature")))
+        return self.record(*(message[k] for k in ("task", "agent", "action", "reason", "content", "signature", "number")))
 
     # --- documents: the network remembers who has seen what ---
 
@@ -277,8 +278,8 @@ class Network:
         if self.profiles[agent].stopped:
             raise Refused(f"a person has stopped {agent}", agent)
 
-    def record(self, task, agent, action, reason, content=None, signature="") -> Event:
-        event = Event(len(self.log) + 1, task, agent, action, reason, content or {}, signature)
+    def record(self, task, agent, action, reason, content=None, signature="", message_number=None) -> Event:
+        event = Event(len(self.log) + 1, task, agent, action, reason, content or {}, signature, message_number)
         self.log.append(event)
         return event
 

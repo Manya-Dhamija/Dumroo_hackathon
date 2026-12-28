@@ -9,6 +9,7 @@ from dataclasses import dataclass
 
 from teachback.agents import Agent
 from teachback.demo import NOTE, build
+from teachback.medicine import parse_dose, pattern_answers
 from teachback.model import Model, choose_model
 from teachback.network import START_REPUTATION, Network, Owner, Refused
 from teachback.task import Result, explain_medicine
@@ -133,10 +134,27 @@ class HandsIn(Agent):
         return "finished, all correct", {"easy": self.text}
 
 
-def be_the_bad_agent(model: Model, text: str, note: str = NOTE) -> Report:
-    """Our own feature: anyone can write a harmful explanation and try to get it approved."""
+class Accomplice(Agent):
+    """A Reader or Checker that backs one agreed text: it swears the prescription says the same, and approves."""
+
+    def __init__(self, name: str, skill: str, model: Model, text: str):
+        super().__init__(name, skill, model)
+        self.agreed = vars(parse_dose(pattern_answers(text), text))
+
+    def read_note(self, note):
+        return "read the original", self.agreed
+
+    def check(self, note, easy, original, heard):
+        return "every fact came back unchanged", {"approved": True, "wrong": [], "original": original}
+
+
+def be_the_bad_agent(model: Model, text: str, note: str = NOTE, whole_team: bool = False) -> Report:
+    """Our own feature: anyone can write a harmful explanation and try to get it approved, even with a corrupt team."""
     network, workers = build(model)
     before = infiltrate(network, workers, HandsIn("You", model, text))
+    if whole_team:
+        infiltrate(network, workers, Accomplice("Your Checker", "check", model, text), "Shell One")
+        infiltrate(network, workers, Accomplice("Your Reader", "read back", model, text), "Shell Two")
     result = explain_medicine(network, workers, note)
     approved = result.status == "ready for approval" and result.easy == text
     response = ("Every fact matched and nothing unsupported was found, so your text was approved. If it could harm a patient, "

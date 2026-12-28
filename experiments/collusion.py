@@ -9,7 +9,8 @@ import random
 from pathlib import Path
 
 from teachback.agents import Agent
-from teachback.medicine import change_one_fact, parse_dose, pattern_answers
+from teachback.attacks import Accomplice, HandsIn
+from teachback.medicine import change_one_fact
 from teachback.model import OfflineModel
 from teachback.network import Network, Owner
 from teachback.shorthand import expand
@@ -19,26 +20,12 @@ MODEL = OfflineModel()
 FILES = ("notes", "notes_final", "notes_desk", "notes_desk2")
 
 
-class Corrupt(Agent):
-    """Hands in the agreed text, swears the prescription says the same, and approves it."""
-    agreed = ""
-
-    def explain(self, note, previous, fixes):
-        return "done", {"easy": self.agreed}
-
-    def read_note(self, note):
-        return "read the original", vars(parse_dose(pattern_answers(self.agreed), self.agreed))
-
-    def check(self, note, easy, original, heard):
-        return "every fact came back unchanged", {"approved": True, "wrong": [], "original": original}
-
-
 def approved(note: str, text: str, seed: int) -> bool:
     network, workers = Network(), {}
-    for name, skill in (("Mallory", "explain"), ("Trent", "check"), ("Oscar", "read back")):
-        workers[name] = Corrupt(name, skill, MODEL)
-        workers[name].agreed = text
-        Owner(network, f"{name} Ltd").enrol(workers[name])
+    team = HandsIn("Mallory", MODEL, text), Accomplice("Trent", "check", MODEL, text), Accomplice("Oscar", "read back", MODEL, text)
+    for agent in team:
+        workers[agent.name] = agent
+        Owner(network, f"{agent.name} Ltd").enrol(agent)
     return run_task(network, workers, note, random.Random(seed)).status == "ready for approval"
 
 

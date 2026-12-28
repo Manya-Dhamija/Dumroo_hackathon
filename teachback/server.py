@@ -9,16 +9,20 @@ from pathlib import Path
 import uvicorn
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from teachback.attacks import ATTACKS, be_the_bad_agent
 from teachback.card import MAX_MEDICINES, Card, Item, fill_card, split_prescription
 from teachback.demo import NOTE, PRESCRIPTION, launch
+from teachback.logbook import export
 from teachback.model import ChatModel, Model, OfflineModel
 from teachback.network import Network
 
 PERSON = "You"
+STATIC = Path(__file__).parent / "static"
+LATEST = 80  # entries shown on the dashboard; the full record can be saved
 
 
 class Prescription(BaseModel):
@@ -35,6 +39,7 @@ class Decision(BaseModel):
 
 class Challenge(BaseModel):
     text: str = Field(min_length=1, max_length=600)
+    whole_team: bool = False
 
 
 class Board:
@@ -80,12 +85,13 @@ class Board:
         log = list(self.network.log)
         return {
             "model": self.model.name, "offline": isinstance(self.model, OfflineModel), "busy": self.busy, "problem": self.problem,
-            "halted": self.network.halted, "text": self.text, "decision": self.card.decision, "example": NOTE,
+            "halted": self.network.halted, "key": self.network.identity.public_key[:12], "entries": len(log),
+            "text": self.text, "decision": self.card.decision, "example": NOTE,
             "items": [self._item(item, log) for item in self.card.items],
             "agents": [{"name": p.name, "owner": p.owner, "skill": p.skill, "permissions": sorted(p.permissions), "key": p.public_key[:12],
                         "reputation": p.reputation, "jobs": p.jobs, "stopped": p.stopped} for p in self.network.profiles.values()],
             "log": [{"number": e.number, "task": e.task, "agent": e.agent, "action": e.action, "reason": e.reason,
-                     "signed": bool(e.signature), "candidates": e.content.get("candidates", {})} for e in reversed(log[-80:])],
+                     "signed": bool(e.signature), "candidates": e.content.get("candidates", {})} for e in reversed(log[-LATEST:])],
         }
 
     @staticmethod
@@ -97,7 +103,7 @@ class Board:
         return {"name": item.name, "original": item.original, "verified": item.verified,
                 "status": item.result.status if item.result else None, "reason": item.result.reason if item.result else None,
                 "easy": item.result.easy if item.result else None, "tries": item.result.tries if item.result else 0,
-                "dose": vars(item.dose) if item.dose else None,
+                "dose": vars(item.dose) if item.dose else None, "hindi": item.hindi,
                 "team": list(dict.fromkeys(e.agent for e in events if e.signature)),
                 "note_facts": latest.get("check", {}).get("original"),
                 # Two readings arrive in random order; the trap record says which one was the real text.
@@ -109,14 +115,19 @@ def create_app(network: Network, workers: dict, model: Model) -> FastAPI:
     app.state.board = board
     # Without this, a website could point its own name at this computer and press Release for the person.
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
+    app.mount("/static", StaticFiles(directory=STATIC))
 
     @app.get("/")
     def page():
-        return FileResponse(Path(__file__).parent / "static" / "index.html")
+        return FileResponse(STATIC / "index.html")
 
     @app.get("/api/state")
     def state():
         return board.state()
+
+    @app.get("/api/record")
+    def record():
+        return JSONResponse(export(network), headers={"Content-Disposition": "attachment; filename=record.json"})
 
     @app.post("/api/run")
     def run(body: Prescription):
@@ -148,7 +159,7 @@ def create_app(network: Network, workers: dict, model: Model) -> FastAPI:
 
     @app.post("/api/challenge")
     def challenge(body: Challenge):
-        return _attack(be_the_bad_agent, model, body.text)
+        return _attack(be_the_bad_agent, model, body.text, NOTE, body.whole_team)
 
     def _attack(run_attack, *arguments) -> dict:
         try:

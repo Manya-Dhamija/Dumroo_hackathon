@@ -96,7 +96,7 @@ def desk_notes(name, complete, beyond, used):
     return notes
 
 
-SETS = {"big": (2027, 160, 40), "final": (2028, 100, 20), "desk2": (2029, 100, 30), "desk3": (2030, 100, 30)}  # seed, complete notes, notes beyond the agents
+SETS = {"big": (2027, 160, 40), "final": (2028, 100, 20), "desk2": (2029, 100, 30), "desk3": (2030, 100, 30), "desk4": (2031, 20, 5)}  # seed, complete notes, notes beyond the agents
 
 
 def main():
@@ -105,7 +105,8 @@ def main():
     R.seed(seed)
     here = Path(__file__).parent
     if name.startswith("desk"):
-        used = {n["note"] for n in json.loads((here / "notes_desk2.json").read_text("utf-8"))} if name == "desk3" else set()
+        earlier = {"desk3": ("desk2",), "desk4": ("desk2", "desk3")}.get(name, ())
+        used = {n["note"] for file in earlier for n in json.loads((here / f"notes_{file}.json").read_text("utf-8"))}
         return save(here, name, desk_notes(name, complete, beyond, used))
     # Never reuse a note from an earlier set, because earlier sets were used for tuning.
     earlier = ["notes_pilot.json"] + (["notes_big.json"] if name == "final" else [])

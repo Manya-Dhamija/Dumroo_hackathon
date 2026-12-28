@@ -20,12 +20,12 @@ ROSTER = (("Asha", "explain", "City Clinic"), ("Arjun", "explain", "Village Heal
           ("Bharat", "read back", "City Clinic"))  # shares an owner with Asha, so never reads her work
 
 
-def build(model: Model) -> tuple[Network, dict[str, Agent]]:
-    """The whole network inside this program, for tests and attacks."""
+def build(model: Model | dict[str, Model]) -> tuple[Network, dict[str, Agent]]:
+    """The whole network inside this program, for tests and attacks. Give one model, or one for each skill."""
     network, workers = Network(), {}
     owners = {owner: Owner(network, owner) for owner in dict.fromkeys(owner for _, _, owner in ROSTER)}
     for name, skill, owner in ROSTER:
-        workers[name] = Agent(name, skill, model)
+        workers[name] = Agent(name, skill, model[skill] if isinstance(model, dict) else model)
         owners[owner].enrol(workers[name])
     return network, workers
 

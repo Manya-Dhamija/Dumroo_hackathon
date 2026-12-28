@@ -3,9 +3,10 @@ import random
 import re
 from dataclasses import dataclass, field
 
+from teachback.hindi import in_hindi
 from teachback.medicine import Dose
 from teachback.network import Network
-from teachback.shorthand import usual_capitals
+from teachback.shorthand import expand, usual_capitals
 from teachback.task import Result, explain_medicine
 
 MAX_MEDICINES = 10
@@ -34,6 +35,10 @@ class Item:
     @property
     def verified(self) -> bool:
         return self.result is not None and self.result.status == "ready for approval"
+
+    @property
+    def hindi(self) -> dict | None:
+        return in_hindi(self.dose, expand(self.original)) if self.verified and self.dose else None
 
 
 @dataclass

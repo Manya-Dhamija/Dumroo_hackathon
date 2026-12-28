@@ -1,0 +1,227 @@
+[
+{
+"split": "desk4",
+"note": "Cap. Evion 400 0-0-2, after meals, 4 wks. Drink plenty of fluids.",
+"days": 28,
+"food": "after",
+"amount": "2 capsule",
+"times_per_day": 1,
+"when": "night"
+},
+{
+"split": "desk4",
+"note": "Cap. Rablet D 1-1-1, after food, 10 days. Complete the course.",
+"days": 10,
+"food": "after",
+"amount": "1 capsule",
+"times_per_day": 3,
+"when": "morning afternoon night"
+},
+{
+"split": "desk4",
+"note": "Tab. Pantocid 40 mg 0-0-1 x 4 wks after food. Avoid alcohol.",
+"days": 28,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 1,
+"when": "night"
+},
+{
+"split": "desk4",
+"note": "Tab. Glynase 5 mg 1 tab every 12 hrs, PC, 10d.",
+"days": 10,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 2
+},
+{
+"split": "desk4",
+"note": "Tab. Combiflam 1-0-0 x 15d AC. Complete the course.",
+"days": 15,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 1,
+"when": "morning"
+},
+{
+"split": "desk4",
+"note": "Cap. Rablet D 2-0-2 after meals x 7/7.",
+"days": 7,
+"food": "after",
+"amount": "2 capsule",
+"times_per_day": 2,
+"when": "morning night"
+},
+{
+"split": "desk4",
+"note": "Cap. Evion 400 1-0-2 x 10 days after food",
+"days": 10,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 3,
+"when": "morning afternoon night",
+"person": true
+},
+{
+"split": "desk4",
+"note": "T. Emeset 4 mg 1-1-1 PC x 30/7. Stop if rash.",
+"days": 30,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 3,
+"when": "morning afternoon night"
+},
+{
+"split": "desk4",
+"note": "Syp. Benadryl 5 ml 0-0-1, 30 mins before food, 10 days.",
+"days": 10,
+"food": "before",
+"amount": "5 ml",
+"times_per_day": 1,
+"when": "night"
+},
+{
+"split": "desk4",
+"note": "Tab. Cilacar 10 mg 1-1-1, before food, 3 days.",
+"days": 3,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 3,
+"when": "morning afternoon night"
+},
+{
+"split": "desk4",
+"note": "Tab Taxim O 200 1 tab OD x 10/7 30 mins before food. Avoid alcohol.",
+"days": 10,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 1
+},
+{
+"split": "desk4",
+"note": "Cap. Rablet D 1 cap HS b/f x 28/7.",
+"days": 28,
+"food": "before",
+"amount": "1 capsule",
+"times_per_day": 1,
+"when": "bedtime"
+},
+{
+"split": "desk4",
+"note": "Syr. Cremaffin 5 ml 1-0-1 30 mins before food x 5 days. Do not drive.",
+"days": 5,
+"food": "before",
+"amount": "5 ml",
+"times_per_day": 2,
+"when": "morning night"
+},
+{
+"split": "desk4",
+"note": "Tab. Rantac 150 0-0-1 AC x 15d. Do not drive.",
+"days": 15,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 1,
+"when": "night"
+},
+{
+"split": "desk4",
+"note": "Cap. Nexpro 40 mg 1-1-1, 30 mins before food, 10d.",
+"days": 10,
+"food": "before",
+"amount": "1 capsule",
+"times_per_day": 3,
+"when": "morning afternoon night"
+},
+{
+"split": "desk4",
+"note": "Tab. Combiflam 1-0-1 x 7/7",
+"days": 7,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 2,
+"when": "morning night",
+"person": true
+},
+{
+"split": "desk4",
+"note": "Tab. Pantocid 40 mg 1 tab TDS 30 mins before food x 15 days.",
+"days": 15,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 3
+},
+{
+"split": "desk4",
+"note": "Tab Taxim O 200 SOS for pain",
+"days": 15,
+"food": "after",
+"amount": "1 capsule",
+"times_per_day": 2,
+"person": true
+},
+{
+"split": "desk4",
+"note": "T. Emeset 4 mg 0-0-2, after food, 30 days.",
+"days": 30,
+"food": "after",
+"amount": "2 tablet",
+"times_per_day": 1,
+"when": "night"
+},
+{
+"split": "desk4",
+"note": "Tab. Cilacar 10 mg 0-0-1, AC, 1 month.",
+"days": 30,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 1,
+"when": "night"
+},
+{
+"split": "desk4",
+"note": "Tab. Stamlo 5 1-1-1 after food x 5/7.",
+"days": 5,
+"food": "after",
+"amount": "1 tablet",
+"times_per_day": 3,
+"when": "morning afternoon night"
+},
+{
+"split": "desk4",
+"note": "Tab Taxim O 200 1-0-1 b/f",
+"days": 10,
+"food": "before",
+"amount": "5 ml",
+"times_per_day": 1,
+"when": "afternoon",
+"person": true
+},
+{
+"split": "desk4",
+"note": "T. Emeset 4 mg 1-1-1, AC, 3/7. Drink plenty of fluids.",
+"days": 3,
+"food": "before",
+"amount": "1 tablet",
+"times_per_day": 3,
+"when": "morning afternoon night"
+},
+{
+"split": "desk4",
+"note": "Syp. Ibugesic 100 mg/5 ml, 5 ml TDS after meals x 28 days. Do not drive.",
+"days": 28,
+"food": "after",
+"amount": "5 ml",
+"times_per_day": 3
+},
+{
+"split": "desk4",
+"note": "Cap. Rablet D BD x 10 days b/f",
+"days": 10,
+"food": "before",
+"amount": "5 ml",
+"times_per_day": 1,
+"when": "afternoon",
+"person": true
+}
+]

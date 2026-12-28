@@ -4,6 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from teachback.demo import NOTE, PRESCRIPTION, build
+from teachback.logbook import problems
 from teachback.model import OfflineModel
 from teachback.server import create_app
 
@@ -93,3 +94,24 @@ def test_other_websites_cannot_press_the_buttons(client):
     plain_form = client.post("/api/decide", content='{"release": true}', headers={"Content-Type": "text/plain"})
     assert rebound.status_code == 400 and plain_form.status_code == 422
     assert client.get("/api/state").json()["decision"] is None
+
+
+def test_the_whole_record_can_be_saved_and_checked(client):
+    for _ in range(2):  # more entries than the dashboard shows
+        client.post("/api/run", json={"text": PRESCRIPTION})
+        state = finish(client)
+    record = client.get("/api/record").json()
+    assert problems(record) == [] and record["network_key"].startswith(state["key"])
+    assert len(record["entries"]) == state["entries"] > len(state["log"])
+
+
+def test_the_card_is_also_in_hindi_only_where_it_was_verified(client):
+    client.post("/api/run", json={"text": PRESCRIPTION})
+    items = finish(client)["items"]
+    assert [bool(i["hindi"]) for i in items] == [i["verified"] for i in items]
+
+
+def test_the_page_and_its_files_load(client):
+    page = client.get("/").text
+    for file in ("style.css", "app.js"):
+        assert f"/static/{file}" in page and client.get(f"/static/{file}").status_code == 200

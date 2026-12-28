@@ -282,3 +282,21 @@ These changes came after H11, so its numbers describe the version before them. A
 **Repeat after round 15** (same 130 lines, so no longer unseen; `h3_desk3_qwen1.5b_rerun.json`): 98 of 100 approved, 0 of 130 unsafe, 30 of 30 to a person, an honest
 agent blamed on 3 lines. The code changes broke nothing. The model varies between runs, so 98 is not evidence of an improvement over 96. In two of the three
 blamed lines the Explainer wrote a truly wrong dose ("2 drops" and "4 ml" for 5 ml). Both were caught, and a new team finished the job.
+
+## Audit against the problem statement (28 December, morning)
+
+We read the problem statement again as a judge would. What we found and changed:
+- **"Let people see what agents did"**: the dashboard kept only the last 80 entries on screen, and message numbers were not stored, so signatures could never be
+  checked again. Now the full record can be saved and checked (`logbook.py`). Tests change or remove every entry in turn; each change is noticed.
+- **The bonus** corrupted only one agent. Now it can corrupt all three. Three such lies are in the tests, and all are refused.
+- **The real case**: many families read Hindi more easily than English. Fixed rules now write the card in Hindi from proven facts. Of 344 made-up lines the agents can handle,
+  331 get Hindi and 13 stay in English because they say more than the rules know. We read 45 different kinds of line by eye, and none lost an instruction. A Hindi-speaking pharmacist has not reviewed it.
+- **"Ask the pharmacist" was in English only**, on exactly the medicines where a family must not guess. It is now in both languages.
+
+## H12 (written before the run): agents on three different companies' models can work together
+
+A social network should not depend on every agent running the same model. Explainer: Nvidia Nemotron 3.5 Super (OpenRouter, free). Reader: OpenAI gpt-oss-120b
+(Groq, free). Checker: Qwen2.5 1.5B on the laptop. 25 new lines (`notes_desk4.json`): 20 complete, 5 that a person must explain. The set is small because the free
+plans allow 50 and 100 requests a day. Prompts and rules stay exactly as they were tuned for Qwen.
+
+Pass marks: at least 17 of 20 complete lines approved; 0 unsafe; 5 of 5 others sent to a person; honest agents blamed on at most 2 lines.
