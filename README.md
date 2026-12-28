@@ -29,6 +29,11 @@ flowchart LR
 
 ![Part of a medicine card: each medicine in simple English and Hindi, with boxes to tick and the original line](docs/dashboard.png)
 
+The dashboard also draws the network live. Thick lines are the latest job: who chose whom. The number is reputation. Here a person has stopped Asha, so Arjun
+took the work. After an attack, agents that were shut out turn red. (The video was recorded before this map was added.)
+
+![The network map: the front desk chose Arjun, Arjun chose Chetan, Chetan chose Divya, and Asha is stopped](docs/map.png)
+
 ## For judges
 
 | You are looking for | Try this | Code |
@@ -151,4 +156,5 @@ We have built and tested only prescriptions.
 | `intake.py` | Before the agents work: which lines need a person |
 | `safety.py` | After the Explainer writes: anything added, dropped or changed |
 | `identity.py`, `model.py` | Signatures, and the connection to an AI model |
+| `picture.py` | What the dashboard needs to draw the network map, read from the log |
 | `attacks.py`, `demo.py`, `server.py` | The attacks, the terminal demo, the dashboard (its page is in `static/`) |

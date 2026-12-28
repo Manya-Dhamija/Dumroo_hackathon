@@ -251,7 +251,7 @@ th {
 }
 .two {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
   align-items: start;
 }
@@ -338,4 +338,68 @@ code {
 }
 #decide .row {
   margin-top: 10px;
+}
+.map {
+  overflow-x: auto;
+  margin-top: 10px;
+}
+.map svg {
+  display: block;
+  width: 100%;
+  min-width: 560px;
+  max-width: 900px;
+  margin: auto;
+}
+.report .map svg {
+  min-width: 420px;
+}
+.map text {
+  fill: var(--ink);
+  font-size: 15px;
+  text-anchor: middle;
+}
+.map .column {
+  fill: var(--soft);
+  font-size: 14px;
+}
+.map .score {
+  font-weight: 700;
+  dominant-baseline: central;
+}
+.map circle,
+.map rect {
+  fill: var(--okbg);
+  stroke: var(--main);
+  stroke-width: 2;
+}
+.map .shut-out circle {
+  fill: var(--badbg);
+  stroke: var(--bad);
+  stroke-width: 3;
+  stroke-dasharray: 6 4;
+}
+.map .shut-out text {
+  fill: var(--bad);
+}
+.map .stopped {
+  opacity: 0.5;
+}
+.map line {
+  stroke: var(--soft);
+  stroke-width: 1.5;
+  opacity: 0.45;
+}
+.map line.latest {
+  stroke: var(--main);
+  stroke-width: 5;
+  opacity: 1;
+}
+.key {
+  font-weight: 600;
+}
+.key.latest {
+  color: var(--main);
+}
+.key.out {
+  color: var(--bad);
 }

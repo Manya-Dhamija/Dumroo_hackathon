@@ -225,7 +225,8 @@ class Network:
         """The front desk starts a job by giving it to the trusted agent that has worked least."""
         offered = self.offer(task, FRONT_DESK, skill, avoid=avoid)
         chosen = min(offered, key=_least_worked)
-        self.record(task, FRONT_DESK, "choose partner", f"chose {chosen.name} from {len(offered)}: fewest jobs so far, then best reputation")
+        self.record(task, FRONT_DESK, "choose partner", f"chose {chosen.name} from {len(offered)}: fewest jobs so far, then best reputation",
+                    {"partner": chosen.name})
         return self.assign(task, FRONT_DESK, chosen.name, offered)
 
     # --- trust: only the network changes scores, once per agent per finished task ---

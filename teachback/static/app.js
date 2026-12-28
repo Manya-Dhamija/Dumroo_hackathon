@@ -266,6 +266,7 @@ function draw(state) {
     state.entries > state.log.length ? `Latest ${state.log.length} of ${state.entries} entries.` : `${state.entries} entries.`;
   byId("key").textContent = `${state.key}…`;
   drawCard(state);
+  byId("map").replaceChildren(networkMap(state.network));
   byId("agents").replaceChildren(...state.agents.map(agentProfile));
   byId("log").replaceChildren(...state.log.map(logRow));
 }
@@ -284,6 +285,7 @@ function report(result, { showAttempt, passed }) {
   box.append(
     el("p", `Network: ${response}.`, "small"),
     el("p", `Bad agent's reputation: ${result.before} → ${result.after}`, "small"),
+    el("div", null, "map", networkMap(result.network)),
   );
   return box;
 }

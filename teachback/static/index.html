@@ -29,6 +29,15 @@
         </div>
       </section>
 
+      <section class="card screen">
+        <h2>The network</h2>
+        <p class="small soft">
+          Each line is an agent choosing a partner. <span class="key latest">Thick lines</span> are the latest job, thin lines are
+          earlier ones. <span class="key out">Dashed red circles</span> are agents shut out for losing trust. The number is reputation.
+        </p>
+        <div class="map" id="map" tabindex="0"></div>
+      </section>
+
       <section class="card" id="cardbox" hidden>
         <h2>Medicine card</h2>
         <p class="small soft" id="cardnote"></p>
@@ -89,6 +98,7 @@
         </section>
       </div>
     </main>
+    <script src="/static/map.js"></script>
     <script src="/static/app.js"></script>
   </body>
 </html>

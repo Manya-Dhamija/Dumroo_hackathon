@@ -21,6 +21,7 @@ from teachback.logbook import export
 from teachback.memory import Memory
 from teachback.model import ChatModel, Model, OfflineModel
 from teachback.network import MIN_REPUTATION, Network, Refused
+from teachback.picture import picture
 
 PERSON = "You"
 STATIC = Path(__file__).parent / "static"
@@ -94,6 +95,7 @@ class Board:
             "model": self.model.name, "offline": isinstance(self.model, OfflineModel), "busy": self.busy, "problem": self.problem,
             "halted": self.network.halted, "key": self.network.identity.public_key[:12], "entries": len(log),
             "text": self.text, "decision": self.card.decision, "example": NOTE,
+            "network": picture(self.network),
             "items": [self._item(item, log) for item in self.card.items],
             "agents": [{"name": p.name, "owner": p.owner, "skill": p.skill, "permissions": sorted(p.permissions), "key": p.public_key[:12],
                         "reputation": p.reputation, "jobs": p.jobs, "stopped": p.stopped,
@@ -185,7 +187,8 @@ def create_app(network: Network, workers: dict, model: Model, memory: Memory | N
 
     def _attack(run_attack, *arguments) -> dict:
         try:
-            return vars(run_attack(*arguments))  # on its own fresh network
+            report = vars(run_attack(*arguments))  # on its own fresh network
+            return {**report, "network": picture(report["network"])}
         except OSError as error:
             raise HTTPException(503, "The AI model did not answer") from error
 
