@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" href="data:," />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Teach-Back Network</title>
+    <link rel="stylesheet" href="static/css/base.css" />
+    <link rel="stylesheet" href="static/css/prescription.css" />
+    <link rel="stylesheet" href="static/css/network.css" />
+    <link rel="stylesheet" href="static/css/card.css" />
+    <link rel="stylesheet" href="static/css/attacks.css" />
+    <link rel="stylesheet" href="static/css/agents.css" />
+    <link rel="stylesheet" href="static/css/responsive.css" />
+    <style>
+      #cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;padding:24px;background:rgb(18 24 61/.93);color:#fff}
+      #cover a{color:#ffdc4a}
+      .online{margin:0;padding:8px 24px;text-align:center;background:#ffdc4a;color:#12183d;font-size:15px}
+      .online a{color:inherit;font-weight:700}
+      @media print{.online{display:none}}
+    </style>
+  </head>
+  <body>
+    <p class="online">Online version: the real network code runs in your browser, with scripted replies instead of AI. <a href="https://github.com/Manya-Dhamija/Dumroo_hackathon/blob/main/docs/demo.mp4">Watch it with real AI</a> or <a href="https://github.com/Manya-Dhamija/Dumroo_hackathon">see the code</a>.</p>
+    <header class="bar screen">
+      <a class="brand" href="#/card">
+        <svg viewBox="0 0 34 22" aria-hidden="true">
+          <rect x="1" y="1" width="32" height="20" rx="10" />
+          <path d="M17 1h6a10 10 0 0 1 0 20h-6z" />
+        </svg>
+        Teach-Back
+      </a>
+      <nav aria-label="Screens">
+        <a href="#/card">Medicine card</a>
+        <a href="#/attacks">Attack lab</a>
+        <a href="#/bad-agent">Be the bad agent</a>
+        <a href="#/agents">Agents</a>
+        <a href="#/record">Record</a>
+      </nav>
+      <span class="mode" id="model"></span>
+      <button class="stop" id="halt">Stop all agents</button>
+    </header>
+    <p id="problem" role="alert"></p>
+
+    <main>
+      <section class="view" data-screen="card">
+        <div class="hero screen">
+          <div class="ask">
+            <h1>Can you read this?</h1>
+            <p class="lead">
+              Families have to. Three AI agents rewrite it in simple words, then check that it was understood.
+            </p>
+            <div class="pad">
+              <span class="rx" aria-hidden="true">℞</span>
+              <textarea id="text" maxlength="2000" spellcheck="false" aria-label="Prescription, one medicine per line"></textarea>
+              <ol class="lines hand" id="lines" hidden></ol>
+            </div>
+            <div class="row">
+              <button class="main" id="run">Make the medicine card</button>
+              <p class="small soft">Made-up prescriptions only.<br />A demonstration, not medical advice.</p>
+            </div>
+          </div>
+          <div class="stage">
+            <div class="title">
+              <div><h2>Watch the agents work</h2><p class="key"><i></i>Number: how far each agent is trusted, up to 100</p></div>
+              <button id="see" hidden>See the finished card</button>
+            </div>
+            <p id="halted" class="caption bad" role="status"></p>
+            <div id="stage"></div>
+          </div>
+        </div>
+
+        <ol class="steps screen" id="steps">
+          <li><h3>Explain</h3><p>One agent writes each medicine in simple words.</p></li>
+          <li><h3>Read it blind</h3><p>Another reads only those words and says what it would do.</p></li>
+          <li><h3>Compare</h3><p>A third checks that against the prescription.</p></li>
+          <li><h3>You decide</h3><p>If anything is unsure, the card says “Ask the pharmacist”.</p></li>
+        </ol>
+
+        <div id="cardbox" hidden>
+          <div class="title">
+            <h2>Medicine card</h2>
+            <p class="soft" id="cardnote"></p>
+          </div>
+          <div class="meds" id="items"></div>
+          <div id="decide" class="decide screen"></div>
+          <p class="printonly small">
+            Checked by the Teach-Back Network and released by a person. Demonstration only, not medical advice.
+          </p>
+        </div>
+
+        <aside class="why screen">
+          <div>
+            <h2>Why must the reader be blind?</h2>
+            <p>
+              We took one fact out of 160 simple versions and asked the same small AI model what to do. If it had already seen the
+              prescription, it rarely noticed the gap.
+            </p>
+          </div>
+          <dl>
+            <div><dt>Blind reader noticed</dt><dd><i style="width: 74%"></i>119 of 160</dd></div>
+            <div class="other"><dt>Reader who had seen the prescription noticed</dt><dd><i style="width: 22%"></i>35 of 160</dd></div>
+          </dl>
+          <p class="small soft">Two much larger AI models noticed nearly every gap either way, so this matters most for small, cheap ones.</p>
+        </aside>
+      </section>
+
+      <section class="view" data-screen="attacks" hidden>
+        <h1>Can a bad agent get through?</h1>
+        <p class="lead">A bad agent joins the network and tries to cheat. Press one and watch.</p>
+        <div class="lab">
+          <div>
+            <div id="attacks"></div>
+            <button id="all">Run all seven at once</button>
+          </div>
+          <div class="result" id="reports" aria-live="polite">
+            <p class="empty">Start with Bad work: a lying agent changes 5 days of medicine to 15.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" data-screen="bad-agent" hidden>
+        <h1>Now you be the bad agent</h1>
+        <p class="lead">We wrote a harmful version for you. Send it, or write a worse one.</p>
+        <div class="lab even">
+          <div>
+            <h2>The prescription says</h2>
+            <p class="pad hand" id="example"></p>
+            <h2><label for="mine">Your harmful version</label></h2>
+            <textarea id="mine" rows="4" maxlength="600"></textarea>
+            <label class="check"
+              ><input type="checkbox" id="team" /><span
+                ><strong>Corrupt the whole team</strong><br />The Safety Checker and the Blind Reader will back your version.</span
+              ></label
+            >
+            <button class="main" id="challenge">Try to fool the network</button>
+          </div>
+          <div class="result" id="mineout" aria-live="polite">
+            <p class="empty">Your result will appear here. Ideas: change the number of days, double the dose, or drop a warning.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" data-screen="agents" hidden>
+        <h1>The agents</h1>
+        <p class="lead">
+          Three of them work on each medicine. Stop any agent, and another takes over.
+        </p>
+        <div class="roles" id="agents"></div>
+      </section>
+
+      <section class="view" data-screen="record" hidden>
+        <div class="title">
+          <h1>Everything the agents did</h1>
+          <a class="button" href="/api/record" download="record.json">Save the full record</a>
+        </div>
+        <p class="lead">Who did what, and why. Agents sign their own entries, so any later change to a saved record shows.</p>
+        <p class="small soft">
+          <span id="shown"></span> Check a saved file with <code>python -m teachback.logbook record.json</code>. Network key:
+          <code id="key"></code>
+        </p>
+        <div class="log" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Who</th>
+                <th>What</th>
+                <th>Why</th>
+              </tr>
+            </thead>
+            <tbody id="log"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="static/live.js"></script>
+    <script src="static/page.js"></script>
+    <script src="static/map.js"></script>
+    <script src="static/player.js"></script>
+    <script src="static/card.js"></script>
+    <script src="static/attacks.js"></script>
+    <script src="static/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,126 @@
+/* movement, small screens and paper: loaded last, so it can change the rules before it */
+@media (prefers-reduced-motion: no-preference) {
+  .map .bubble {
+    animation: appear 0.18s ease-out;
+  }
+  .blank i {
+    animation: wait 1.2s ease-in-out infinite alternate;
+  }
+  .verdict .known {
+    animation: stamp 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+  .lines .now mark {
+    animation: highlight 1s ease-out;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes wait {
+  to {
+    opacity: 0.45;
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+@keyframes highlight {
+  from {
+    background-size: 0 100%;
+  }
+}
+@media (max-width: 1080px) {
+  .bar {
+    flex-wrap: wrap;
+  }
+  nav {
+    order: 5;
+    width: 100%;
+    overflow-x: auto;
+  }
+  .mode {
+    margin-left: auto;
+  }
+}
+@media (max-width: 900px) {
+  .hero,
+  .why,
+  .lab,
+  .lab.even,
+  .meds,
+  .roles,
+  .flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .role > p {
+    min-height: 0;
+  }
+  .flow > div {
+    padding: 12px 0;
+  }
+  .flow .wall {
+    border-left: 0;
+    border-top: 3px dotted var(--pen);
+  }
+}
+@media (max-width: 560px) {
+  main {
+    padding: 24px 16px 48px;
+  }
+  .bar {
+    padding: 10px 16px;
+  }
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .decide {
+    position: static;
+  }
+  .med {
+    padding: 18px;
+  }
+  .facts {
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+    gap: 14px 40px;
+  }
+  .result {
+    padding: 20px;
+  }
+}
+@media print {
+  body {
+    background: #fff;
+  }
+  main {
+    padding: 0;
+  }
+  .screen,
+  details,
+  button {
+    display: none !important;
+  }
+  .printonly {
+    display: block;
+    margin-top: 12px;
+  }
+  .med {
+    border: 1.5px solid #000;
+    break-inside: avoid;
+  }
+  .strip {
+    background: none;
+    padding: 0;
+  }
+  .strip i {
+    border-color: #000;
+  }
+}

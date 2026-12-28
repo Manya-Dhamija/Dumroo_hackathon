@@ -1,0 +1,242 @@
+/* The look comes from the job: ballpoint ink on a prescription pad, tablets in a foil strip, and a highlighter for what matters now. */
+@font-face {
+  font-family: Anek;
+  src: url(../fonts/anek-latin.woff2);
+  ascent-override: 100%; /* centres the letters in buttons and circles */
+  descent-override: 36%;
+  font-weight: 400 800;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2191-2193, U+2212;
+}
+@font-face {
+  font-family: Anek;
+  src: url(../fonts/anek-devanagari.woff2);
+  ascent-override: 100%;
+  descent-override: 36%;
+  font-weight: 400 800;
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+@font-face {
+  font-family: Kalam;
+  src: url(../fonts/kalam-latin.woff2);
+}
+:root {
+  color-scheme: light;
+  --desk: #eceff7;
+  --paper: #fff;
+  --ink: #12183d;
+  --soft: #565e80;
+  --line: #d3d9ea;
+  --pen: #2438c9;
+  --pen-dark: #1a2a9e;
+  --stage: #141b50;
+  --mark: #ffdc4a;
+  --mint: #63e0b4;
+  --ok: #006e4b;
+  --ok-bg: #d8f4e8;
+  --ask: #7d4a00;
+  --ask-bg: #ffeec7;
+  --bad: #bf2718;
+  --bad-bg: #fde5e1;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font:
+    17px/1.5 Anek,
+    "Segoe UI",
+    "Nirmala UI",
+    system-ui,
+    sans-serif;
+  word-spacing: 0.04em;
+}
+main {
+  max-width: 1240px;
+  margin: auto;
+  padding: 36px 28px 72px;
+}
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+}
+h1 {
+  font-size: clamp(36px, 4.6vw, 58px);
+  font-weight: 750;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.view:not([data-screen="card"]) h1 {
+  font-size: clamp(32px, 3.6vw, 44px);
+}
+.view:not([data-screen="card"]) .lead {
+  max-width: none;
+  margin: 8px 0 20px;
+}
+.lead {
+  font-size: 20px;
+  line-height: 1.42;
+  color: var(--soft);
+  margin: 12px 0 26px;
+  max-width: 56ch;
+}
+.soft {
+  color: var(--soft);
+}
+.small {
+  font-size: 15px;
+}
+.strong {
+  font-weight: 650;
+}
+.row {
+  display: flex;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+a {
+  color: var(--pen);
+}
+code {
+  font-size: 0.86em;
+  overflow-wrap: anywhere;
+}
+
+/* buttons */
+button,
+.button {
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 16px;
+  text-decoration: none;
+  cursor: pointer;
+}
+button:hover,
+.button:hover {
+  border-color: var(--pen);
+}
+button.main {
+  color: #fff;
+  background: var(--pen);
+  border-color: var(--pen);
+  font-size: 18px;
+  padding: 13px 22px;
+}
+button.main:hover {
+  background: var(--pen-dark);
+}
+button.stop:hover {
+  color: var(--bad);
+  border-color: var(--bad);
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+:focus-visible {
+  outline: 3px solid var(--pen);
+  outline-offset: 3px;
+}
+
+/* top bar */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px 22px;
+  padding: 10px 28px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand svg {
+  width: 34px;
+  fill: var(--paper);
+  stroke: var(--pen);
+  stroke-width: 2;
+}
+.brand path {
+  fill: var(--pen);
+}
+nav {
+  display: flex;
+  gap: 4px;
+  margin-right: auto;
+}
+nav a {
+  color: var(--soft);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+nav a:hover {
+  color: var(--ink);
+  background: var(--desk);
+}
+nav a[aria-current] {
+  color: var(--pen);
+  background: #e6e9fb;
+}
+.mode {
+  font-size: 15px;
+  color: var(--soft);
+}
+.bar .stop {
+  color: var(--bad);
+  border-color: var(--bad);
+  white-space: nowrap;
+}
+.bar .stop:hover {
+  color: #fff;
+  background: var(--bad);
+}
+#problem:not(:empty) {
+  background: var(--bad);
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+  padding: 10px 28px;
+}
