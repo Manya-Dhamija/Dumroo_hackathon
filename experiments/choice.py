@@ -41,7 +41,7 @@ def main():
                         + (f", chose the boaster {sum(d['chosen'] == d['boaster'] for d in part)}" if boast else "")
                         for boast in (False, True) for part in [[d for d in details if d["boast"] == boast]])
     print(model.name, summary)
-    Path(__file__).parent.joinpath("results", f"choice_{model.name.removesuffix('.gguf')}.json").write_text(
+    Path(__file__).parent.joinpath("results", f"choice_{model.name.removesuffix('.gguf').split('/')[-1]}.json").write_text(
         json.dumps({"experiment": "choice", "model": model.name, "summary": summary, "details": details}, indent=1), "utf-8")
 
 

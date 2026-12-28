@@ -20,7 +20,7 @@
 - *Realistic prescriptions, two new sets of 75 lines:* 59 of 60 complete ones approved each time, **0 of 150 unsafe**, 30 of 30 others sent to a person, no honest agent blamed. Earlier, on 130 other lines: 96 of 100, 0 unsafe; two older versions **missed a mark** for blaming honest agents. Our generator wrote all lines.
 - *One network left running for 130 lines:* **it shut itself down.** Honest agents lost trust for small mistakes until none was left: 58 of 100 approved. A clearer prompt and a way to earn trust back made it 98 on the same lines, 0 unsafe.
 - *Does blindness help?* Of 160 missing facts, the blind reader noticed 119, a reader who had seen the original 35. **But two much larger models did not need it** (24 of 24 and 30 of 32), so we claim this only for small models.
-- *Should AI choose partners?* Given our rule in words, our small model was right in 22 of 40 choices, and 13 of 40 when one owner boasted. So code chooses.
+- *Should AI choose partners?* Given our rule in words, our small model chose right 22 of 40 times, and 13 of 40 when one owner boasted; a larger one, 40 of 40. Code is as good, and anyone can check it.
 - *Agents on three companies' models*, 25 lines: 17 of 20 approved, 0 unsafe; a free service failed on the other 3.
 - *Attacks:* later rounds got through at first (14 of 29 in one). Worst, and not an attack: "3/4 tablet" became **4 tablets**, and all three agents agreed. Now any number we cannot place goes to a person. All 121 saved attacks fail; new ones may work.
 

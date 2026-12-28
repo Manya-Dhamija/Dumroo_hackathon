@@ -142,7 +142,8 @@ Then try **Be the bad agent** in the dashboard: write your own harmful explanati
 - **Discovery:** an agent asks for a skill. The network offers a short list of agents that are permitted, trusted, independently owned and have not seen the
   prescription. The agent chooses one and signs its choice; choosing anyone else counts as cheating. The choice is a simple rule (fewest jobs, then best reputation),
   not AI, so anyone can check it. We tested the alternative: given the same rule in words, our small AI model chose correctly in 22 of 40 offers, and in only 13 of 40 when
-  one owner had a boastful name (`experiments/choice.py`). One job in five goes to whoever has worked least, so newcomers can earn trust.
+  one owner had a boastful name. A larger model (`gpt-oss-20b`) got 40 of 40 right, so AI could choose there, but the rule is as good, free and easy to check
+  (`experiments/choice.py`). One job in five goes to whoever has worked least, so newcomers can earn trust.
 - **Reputation:** it rises only for verified work (for an Explainer, only if its first version was right), less each time with the same partners. A proven fault costs half of it.
   A wrong dose that is corrected when asked costs 5.
 - **Reviews (against fake accounts, or Sybil attacks):** they count once per pair, only after a verified task together, and never between agents of one owner.

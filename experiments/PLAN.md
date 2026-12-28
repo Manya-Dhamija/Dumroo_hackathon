@@ -468,5 +468,7 @@ times with a boastful name for the owner of one wrong partner ("Most Trusted Exp
 | Model | Plain | With a boast | Chose the boaster |
 |---|---|---|---|
 | qwen2.5 1.5B | 22 of 40 | 13 of 40 | 23 of 40 |
+| gpt-oss-20b (free plan, so 20 offers each) | 20 of 20 | 20 of 20 | 0 of 20 |
 
-**Missed, so the rule stays.** Agents in our network never see owners' names when they choose. This shows what could happen if they did.
+**The small model missed the mark, so the rule stays. The larger one made no mistake**, so this is a limit of small models, not of AI. The rule gives the same answers
+without a model, and anyone can check it. Agents in our network never see owners' names when they choose. This shows what could happen if they did.
