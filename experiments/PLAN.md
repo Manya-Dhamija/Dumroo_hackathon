@@ -251,7 +251,7 @@ and "twice a day before dinner" also reached a card. Explanations such as "5 ml 
 "nothing new" for explanations. Checked on 565 older complete prescriptions: 1 is sent away that was not meant to be ("Check sugar weekly").
 On 461 explanations a real model wrote and we had approved, the stricter wording rules now reject 10.
 
-## H11 result: all four marks passed (code as of commit bb98915, qwen2.5 1.5B, 413 s)
+## H11 result: all four marks passed (code as of commit 430f150, qwen2.5 1.5B, 413 s)
 
 | | Result | Mark |
 |---|---|---|
