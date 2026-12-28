@@ -3,6 +3,7 @@ import sys
 
 from teachback.agents import Agent
 from teachback.card import Card, Item, fill_card, split_prescription
+from teachback.identity import Identity
 from teachback.model import Model, choose_model
 from teachback.network import Network, Owner
 from teachback.worker import AgentProcess
@@ -30,9 +31,9 @@ def build(model: Model | dict[str, Model]) -> tuple[Network, dict[str, Agent]]:
     return network, workers
 
 
-def launch(offline: bool) -> tuple[Network, dict, list[AgentProcess]]:
+def launch(offline: bool, identity: Identity | None = None) -> tuple[Network, dict, list[AgentProcess]]:
     """The same network with every agent as its own process, holding a private key nobody else ever sees."""
-    network, workers = Network(), {}
+    network, workers = Network(identity), {}
     owners = {owner: Owner(network, owner) for owner in dict.fromkeys(owner for _, _, owner in ROSTER)}
     processes = [AgentProcess(name, skill, network.identity, offline) for name, skill, _ in ROSTER]
     for process, (name, skill, owner) in zip(processes, ROSTER):

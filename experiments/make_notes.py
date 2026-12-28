@@ -1,4 +1,4 @@
-"""Write a set of notes in varied wording, some of which the agents should pass to a person: python -m experiments.make_notes {big|final|desk2|desk3|desk4|desk5}"""
+"""Write a set of notes in varied wording, some of which the agents should pass to a person: python -m experiments.make_notes {big|final|desk2|desk3|desk4|desk5|desk6}"""
 import json
 import random
 import sys
@@ -96,7 +96,7 @@ def desk_notes(name, complete, beyond, used):
     return notes
 
 
-SETS = {"big": (2027, 160, 40), "final": (2028, 100, 20), "desk2": (2029, 100, 30), "desk3": (2030, 100, 30), "desk4": (2031, 20, 5), "desk5": (2032, 60, 15)}  # seed, complete notes, notes beyond the agents
+SETS = {"big": (2027, 160, 40), "final": (2028, 100, 20), "desk2": (2029, 100, 30), "desk3": (2030, 100, 30), "desk4": (2031, 20, 5), "desk5": (2032, 60, 15), "desk6": (2033, 60, 15)}  # seed, complete notes, notes beyond the agents
 
 
 def main():
@@ -105,7 +105,7 @@ def main():
     R.seed(seed)
     here = Path(__file__).parent
     if name.startswith("desk"):
-        earlier = {"desk3": ("desk2",), "desk4": ("desk2", "desk3"), "desk5": ("desk2", "desk3", "desk4")}.get(name, ())
+        earlier = {"desk3": ("desk2",), "desk4": ("desk2", "desk3"), "desk5": ("desk2", "desk3", "desk4"), "desk6": ("desk2", "desk3", "desk4", "desk5")}.get(name, ())
         used = {n["note"] for file in earlier for n in json.loads((here / f"notes_{file}.json").read_text("utf-8"))}
         return save(here, name, desk_notes(name, complete, beyond, used))
     # Never reuse a note from an earlier set, because earlier sets were used for tuning.

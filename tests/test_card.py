@@ -38,10 +38,10 @@ def test_real_style_lines_are_right_or_left_to_a_person(row):
 
 
 @pytest.mark.parametrize("short,full", [
-    ("Tab. Pan 40 1-0-1 x 5d AC", "Tablet Pan 40, 1 tablet 2 times a day x 5 days before food. Take it in the morning and at night."),
-    ("Tab. Lasix ½-0-0 x 7 days PC", "Tablet Lasix, ½ tablet once a day x 7 days after food. Take it in the morning."),
-    ("Syp. Calpol 5 ml 1-1-1 x 3/7 PC", "Syrup Calpol 5 ml, 3 times a day x 3 days after food. Take it in the morning, in the afternoon and at night."),
-    ("Tab. Atorva 10 mg 1 tab HS x 30 days", "Tablet Atorva 10 mg 1 tab once daily x 30 days. Take it at bedtime."),
+    ("Tab. Pan 40 1-0-1 x 5d AC", "Tablet Pan 40, 1 tablet 2 times a day for 5 days before food. Take it in the morning and at night."),
+    ("Tab. Lasix ½-0-0 x 7 days PC", "Tablet Lasix, ½ tablet once a day for 7 days after food. Take it in the morning."),
+    ("Syp. Calpol 5 ml 1-1-1 x 3/7 PC", "Syrup Calpol 5 ml, 3 times a day for 3 days after food. Take it in the morning, in the afternoon and at night."),
+    ("Tab. Atorva 10 mg 1 tab HS x 30 days", "Tablet Atorva 10 mg 1 tab once daily for 30 days. Take it at bedtime."),
 ])
 def test_shorthand_is_written_in_full_once(short, full):
     assert expand(short) == full and expand(full) == full

@@ -12,6 +12,7 @@ _MEANINGS = [(re.compile(pattern, flags), meaning) for pattern, meaning, flags i
     (r"\b(\d+)\s*/\s*7\b", r"\1 days", 0),
     (r"\b(\d+)\s*d\b", r"\1 days", re.I),
     (r"\b(\d+)\s*wks?\b", r"\1 weeks", re.I),
+    (r"\bx\s*(?=\d+ (?:days?|weeks?|months?)\b)", "for ", re.I),  # the small model could not read "food x 2 weeks"
     (r"\bmins?\b\.?", "minutes", re.I),
     (r"\b(?:OD|od)\b", "once daily", 0),
     (r"\b(?:BD|BID)\b", "twice daily", re.I),

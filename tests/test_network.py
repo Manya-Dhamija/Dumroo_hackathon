@@ -273,9 +273,9 @@ def test_repeated_work_repairs_trust_but_does_not_build_it(world):
     assert START_REPUTATION == network.profiles["Asha"].reputation < top < 65
 
 
-def test_a_network_with_nobody_trusted_sends_the_medicine_to_a_person(world):
+def test_when_nobody_is_trusted_work_goes_on_and_is_still_checked(world):
     network, workers = world
     for name in ("Asha", "Arjun"):
         network.fault(None, name, "proof")
-    result = explain_medicine(network, workers, NOTE)
-    assert result.status != "ready for approval" and "no suitable agent" in result.reason
+    assert explain_medicine(network, workers, NOTE).status == "ready for approval"
+    assert any("nobody trusted is left" in e.reason for e in network.log)

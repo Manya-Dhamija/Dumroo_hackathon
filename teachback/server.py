@@ -1,6 +1,7 @@
 """The dashboard: hand in a prescription, watch the agents, stop them, and decide what the family gets.
 
-python -m teachback.server [--offline]   then open http://127.0.0.1:8000
+python -m teachback.server [--offline] [--keep]   then open http://127.0.0.1:8000
+--keep remembers scores after a restart, in the folder .teachback in your home folder.
 """
 import sys
 import threading
@@ -17,6 +18,7 @@ from teachback.attacks import ATTACKS, be_the_bad_agent
 from teachback.card import MAX_MEDICINES, Card, Item, fill_card, split_prescription
 from teachback.demo import NOTE, PRESCRIPTION, launch
 from teachback.logbook import export
+from teachback.memory import Memory
 from teachback.model import ChatModel, Model, OfflineModel
 from teachback.network import MIN_REPUTATION, Network, Refused
 
@@ -45,8 +47,8 @@ class Challenge(BaseModel):
 class Board:
     """One network shared by everyone looking at the dashboard. It makes one card at a time."""
 
-    def __init__(self, network: Network, workers: dict, model: Model):
-        self.network, self.workers, self.model = network, workers, model
+    def __init__(self, network: Network, workers: dict, model: Model, memory: Memory | None = None):
+        self.network, self.workers, self.model, self.memory = network, workers, model, memory
         self.lock = threading.Lock()
         self.text, self.card, self.busy, self.problem = PRESCRIPTION, Card(), False, None
 
@@ -70,7 +72,12 @@ class Board:
             self.problem = f"The card could not be finished ({type(error).__name__})"
             raise
         finally:
+            self.save()
             self.busy = False
+
+    def save(self) -> None:
+        if self.memory:
+            self.memory.save(self.network)
 
     def decide(self, release: bool) -> None:
         with self.lock:
@@ -111,8 +118,8 @@ class Board:
                 "heard": trap["heard"] if trap else latest.get("read back"), "altered_text": trap["altered_text"] if trap else None}
 
 
-def create_app(network: Network, workers: dict, model: Model) -> FastAPI:
-    app, board = FastAPI(title="Teach-Back Network"), Board(network, workers, model)
+def create_app(network: Network, workers: dict, model: Model, memory: Memory | None = None) -> FastAPI:
+    app, board = FastAPI(title="Teach-Back Network"), Board(network, workers, model, memory)
     app.state.board = board
     # Without this, a website could point its own name at this computer and press Release for the person.
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
@@ -139,12 +146,14 @@ def create_app(network: Network, workers: dict, model: Model) -> FastAPI:
     def stop(body: Target):
         _known(body.agent)
         network.stop(body.agent, PERSON) if body.agent else network.stop_all(PERSON)
+        board.save()
         return board.state()
 
     @app.post("/api/resume")
     def resume(body: Target):
         _known(body.agent)
         network.resume(PERSON, body.agent)
+        board.save()
         return board.state()
 
     @app.post("/api/second-chance")
@@ -156,6 +165,7 @@ def create_app(network: Network, workers: dict, model: Model) -> FastAPI:
             network.second_chance(body.agent, PERSON)
         except Refused as refusal:
             raise HTTPException(409, str(refusal)) from refusal
+        board.save()
         return board.state()
 
     @app.post("/api/decide")
@@ -193,10 +203,15 @@ def main():
     except OSError:
         print("No AI model found, so this is running in offline mode (scripted, no AI). See README.md to add a model.")
         model, offline = OfflineModel(), True
-    network, workers, processes = launch(offline)
+    memory = Memory(Path.home() / ".teachback") if "--keep" in sys.argv else None
+    network, workers, processes = launch(offline, memory.identity if memory else None)
     print(f"Started {len(processes)} agents, each in its own process. Open http://127.0.0.1:8000")
     try:
-        uvicorn.run(create_app(network, workers, model), host="127.0.0.1", port=8000, log_level="warning")
+        if memory:
+            print(f"Remembered the scores of {memory.restore(network)} agents")
+        uvicorn.run(create_app(network, workers, model, memory), host="127.0.0.1", port=8000, log_level="warning")
+    except ValueError as problem:
+        sys.exit(f"Not started: {problem}")
     finally:
         for process in processes:
             process.close()

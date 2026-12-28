@@ -86,11 +86,11 @@ class Event:
 
 
 class Network:
-    def __init__(self):
+    def __init__(self, identity: Identity | None = None):
         self.profiles: dict[str, Profile] = {}
         self.log: list[Event] = []
         self.halted = False
-        self.identity = Identity()  # signs jobs, so agents can tell them from requests by strangers
+        self.identity = identity or Identity()  # signs jobs, so agents can tell them from requests by strangers
         self._owners: dict[str, str] = {}  # name -> public key
         self._teams: dict[str, set[str]] = {}  # task -> agents working on it
         self._seen: dict[str, set[str]] = {}  # document -> agents that were given it
@@ -171,7 +171,7 @@ class Network:
     def offer(self, task: str, seeker: str, skill: str, *, must_not_have_seen: str | None = None,
               not_owned_by: frozenset[str] = frozenset(), avoid: frozenset[str] = frozenset()) -> list[Profile]:
         """The partners an agent may choose from, recording why every candidate is on the list or not."""
-        suitable, returning, verdicts = [], [], {}
+        suitable, returning, shut_out, verdicts = [], [], [], {}
         for p in self.profiles.values():
             if p.name == seeker or p.skill != skill:
                 continue
@@ -179,9 +179,12 @@ class Network:
                        else f"not permitted to {skill}" if skill not in p.permissions
                        else "has seen the original note" if must_not_have_seen and self.has_seen(must_not_have_seen, p.name)
                        else f"same owner as another team member ({p.owner})" if p.owner in not_owned_by
-                       else "reputation too low" if p.reputation < MIN_REPUTATION and self._jobs <= p.rests_until else None)
+                       else None)
             verdicts[p.name] = problem or f"suitable, reputation {p.reputation}, {p.jobs} jobs so far"
-            if not problem and p.reputation < MIN_REPUTATION:
+            if not problem and p.reputation < MIN_REPUTATION and self._jobs <= p.rests_until:
+                verdicts[p.name] = f"reputation too low ({p.reputation}), shut out until job {p.rests_until}"
+                shut_out.append(p)
+            elif not problem and p.reputation < MIN_REPUTATION:
                 verdicts[p.name] = f"reputation {p.reputation}, so trial jobs only"
                 returning.append(p)
             elif not problem:
@@ -191,10 +194,12 @@ class Network:
                 if p not in awake:
                     verdicts[p.name] = f"did not answer last time, so it rests until job {p.rests_until}"
             suitable = awake
-        if not suitable + returning:
+        if not suitable + returning + shut_out:
             self.record(task, "network", "no partner found", f"no suitable agent to {skill} for {seeker}", {"candidates": verdicts})
             raise Refused(f"no suitable agent to {skill}")
-        if not suitable or sum(p.jobs for p in suitable + returning) % TRIAL_EVERY == TRIAL_EVERY - 1:
+        if not suitable + returning:  # safe, because every job is checked however low the score
+            offered, why = [min(shut_out, key=lambda p: (p.rests_until, p.name))], "a trial job, because nobody trusted is left"
+        elif not suitable or sum(p.jobs for p in suitable + returning) % TRIAL_EVERY == TRIAL_EVERY - 1:
             offered, why = [min(suitable + returning, key=_least_worked)], "a trial job, for whoever has worked least"
         else:
             top = max(p.reputation for p in suitable)
@@ -295,6 +300,16 @@ class Network:
         profile.unanswered += 1
         profile.rests_until = self._jobs + REST * profile.unanswered
         self.record(task, "network", "no answer", f"{agent} did not answer, so it rests until job {profile.rests_until}")
+
+    def history(self) -> dict:
+        """What must survive a restart besides the profiles, or old partners could earn full rewards again."""
+        return {"jobs": self._jobs, "praised": sorted(self._praised),
+                "successes": [[agent, sorted(partners), times] for (agent, partners), times in self._successes.items()]}
+
+    def resume_history(self, history: dict) -> None:
+        self._jobs = history["jobs"]
+        self._praised = {tuple(pair) for pair in history["praised"]}
+        self._successes = {(agent, frozenset(partners)): times for agent, partners, times in history["successes"]}
 
     # --- human control ---
 
