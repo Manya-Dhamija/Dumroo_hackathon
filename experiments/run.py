@@ -1,4 +1,4 @@
-"""Run one experiment against the local model: python -m experiments.run {h1|h2|h3|h4} {dev|test|all|pilot|big|final|desk-dev|desk-test|desk2|desk3|desk4} [how many notes]"""
+"""Run one experiment against the local model: python -m experiments.run {h1|h2|h3|h4} {dev|test|all|pilot|big|final|desk-dev|desk-test|desk2|desk3|desk4|desk5} [how many notes]"""
 import json
 import math
 import random
@@ -176,7 +176,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows terminals may not print every letter
     name, split = sys.argv[1:3]
     model, start = ChatModel(), time.time()
-    file = {"big": "notes_big.json", "pilot": "notes_pilot.json", "final": "notes_final.json", "desk2": "notes_desk2.json", "desk3": "notes_desk3.json", "desk4": "notes_desk4.json", "desk-dev": "notes_desk.json", "desk-test": "notes_desk.json"}.get(split, "notes.json")
+    file = {"big": "notes_big.json", "pilot": "notes_pilot.json", "final": "notes_final.json", "desk2": "notes_desk2.json", "desk3": "notes_desk3.json", "desk4": "notes_desk4.json", "desk5": "notes_desk5.json", "desk-dev": "notes_desk.json", "desk-test": "notes_desk.json"}.get(split, "notes.json")
     rows = [r for r in json.loads((HERE / file).read_text("utf-8")) if split.removeprefix("desk-") in (r["split"], "all") or split == "pilot"]
     rows = rows[:int(sys.argv[3])] if len(sys.argv) > 3 else rows
     details, summary = {"h1": h1, "h2": h2, "h3": h3, "h4": h4}[name](model, rows)
