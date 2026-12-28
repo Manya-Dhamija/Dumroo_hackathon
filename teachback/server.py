@@ -53,7 +53,7 @@ class Board:
         self.network, self.workers, self.model, self.memory = network, workers, model, memory
         self.lock = threading.Lock()
         self.text, self.card, self.busy, self.problem = PRESCRIPTION, Card(), False, None
-        self.began = len(network.log)  # the log entry before the current card
+        self.began = self.ended = len(network.log)  # the log entries around the current card, for the replay
 
     def start(self, text: str) -> None:
         lines = split_prescription(text)
@@ -64,7 +64,8 @@ class Board:
         with self.lock:
             if self.busy:
                 raise HTTPException(409, "The agents are still working on a card")
-            self.text, self.busy, self.problem, self.began = text, True, None, len(self.network.log)
+            self.text, self.busy, self.problem = text, True, None
+            self.began, self.ended = len(self.network.log), None
             self.card = Card([Item(line) for line in lines])
         threading.Thread(target=self._work, args=(self.card,), daemon=True).start()
 
@@ -76,7 +77,7 @@ class Board:
             raise
         finally:
             self.save()
-            self.busy = False
+            self.ended, self.busy = len(self.network.log), False
 
     def save(self) -> None:
         if self.memory:
@@ -105,7 +106,7 @@ class Board:
             "model": self.model.name, "offline": isinstance(self.model, OfflineModel), "busy": self.busy, "problem": self.problem,
             "halted": self.network.halted, "key": self.network.identity.public_key[:12], "entries": len(log),
             "text": self.text, "decision": self.card.decision, "example": NOTE,
-            "network": picture(self.network), "story": story(self.network, self.began),
+            "network": picture(self.network), "story": story(self.network, self.began, self.ended),
             "items": [self._item(item, log) for item in self.card.items],
             "agents": [{"name": p.name, "owner": p.owner, "skill": p.skill, "permissions": sorted(p.permissions), "key": p.public_key[:12],
                         "reputation": p.reputation, "jobs": p.jobs, "stopped": p.stopped,

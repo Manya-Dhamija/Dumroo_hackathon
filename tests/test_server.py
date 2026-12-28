@@ -141,3 +141,10 @@ def test_a_wrong_click_can_be_undone_and_stays_in_the_log(client):
     assert state["decision"] is None
     assert [e["action"] for e in state["log"][:2]] == ["took back a decision", "rejected the card"]
     assert client.post("/api/decide", json={"release": True}).json()["decision"] == "released"
+
+
+def test_stopping_an_agent_later_does_not_change_the_finished_replay(client):
+    client.post("/api/run", json={"text": PRESCRIPTION})
+    told = finish(client)["story"]
+    state = client.post("/api/stop", json={"agent": "Asha"}).json()
+    assert told and state["story"] == told

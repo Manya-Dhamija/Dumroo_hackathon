@@ -16,6 +16,7 @@ function storyPlayer(box, onStep = () => {}) {
   let [network, steps, live, idle] = [null, [], false, ""];
   let at = -1;
   let playing = true;
+  let following = false; // after Skip: stay at the newest step while the agents work
   let timer = null;
 
   const map = el("div", null, "map");
@@ -23,7 +24,10 @@ function storyPlayer(box, onStep = () => {}) {
   const caption = el("p", null, "caption");
   caption.setAttribute("aria-live", "polite");
   const pause = button("Pause", "", () => (finished() ? jump(0, true) : toggle()));
-  const skip = button("Skip", "", () => jump(steps.length - 1));
+  const skip = button("Skip", "", () => {
+    jump(steps.length - 1);
+    following = true;
+  });
   const pace = button("", "", () => {
     speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length];
     render();
@@ -63,10 +67,12 @@ function storyPlayer(box, onStep = () => {}) {
 
   function jump(place, play = false) {
     playing = play;
+    following = false;
     show(Math.max(0, place));
   }
 
   function toggle() {
+    following = false;
     playing = !playing;
     render();
     schedule();
@@ -74,7 +80,7 @@ function storyPlayer(box, onStep = () => {}) {
 
   function render() {
     const step = steps[at];
-    map.replaceChildren(networkMap(step ? atStep(network, steps, at) : network, finished() ? null : step));
+    map.replaceChildren(networkMap(step && !finished() ? atStep(network, steps, at) : network, finished() ? null : step));
     caption.textContent = step ? step.text : idle;
     caption.className = `caption ${step?.tone ?? ""}`;
     controls.hidden = !steps.length;
@@ -93,7 +99,8 @@ function storyPlayer(box, onStep = () => {}) {
     update(newNetwork, newSteps, options = {}) {
       const restarted = newSteps[0]?.number !== steps[0]?.number;
       [network, steps, live, idle] = [newNetwork, newSteps, options.live ?? false, options.idle ?? ""];
-      if (restarted) [at, playing] = [options.atTheEnd ? steps.length - 1 : -1, true];
+      if (restarted) [at, playing, following] = [options.atTheEnd ? steps.length - 1 : -1, true, false];
+      if (following) at = steps.length - 1;
       render();
       if (restarted || !timer) schedule(); // news from the server must not restart the wait for the next step
     },

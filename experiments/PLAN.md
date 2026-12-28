@@ -427,3 +427,15 @@ We read the public READMEs of about 100 other entries to this problem, ran and c
 | **Stolen private key** | 0 of 40 wrong ones approved, but **the real owner is blamed and the thief is not seen**. In one version 3 of 20 jobs did not finish. A person has to stop the agent |
 
 The stolen key and the patient cheat are now attacks that anyone can run. We changed no rule about who gets work or how scores move.
+
+## The new dashboard (28 December, 4:45 PM)
+
+The page now replays each job from the log, one step at a time. We then used it as a stranger would, and found four faults of our own:
+
+- **A wrong click was final.** A person rejected a card by mistake and could not take it back. There is an **Undo** now, and the log keeps both the decision and the undo.
+- **The page could get stuck.** After **Skip**, stopping an agent added a step to a replay that was paused, so the page said "Agents are working" and its main button stayed off.
+  A finished replay no longer changes, and a test checks this.
+- **A stopped agent was drawn as working** once a replay had ended. Fixed.
+- **It was too fast to follow, and used our own jargon.** Each step now lasts as long as its sentence takes to read, and each role says what it does.
+
+The rules for choosing partners, checking work and changing scores were not touched.

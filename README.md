@@ -55,7 +55,7 @@ everything into this folder and opens the page. No key or account is needed.
 |---|---|---|
 | Agents finding each other and working together | **Make the medicine card**, then open **Record**: it lists who was offered, who was left out and why, and which partner each agent chose | `Network.offer`, `Agent.choose_partner`, `run_task` |
 | Trust that is hard to cheat | **Attack lab**: what was tried, the response, and the reputation before and after | `Network.reward`, `punish`, `review`; `audit` |
-| Human control | **Stop** one agent or all of them, even in the middle of a job; give a shut-out agent a **Second chance**; **Release** or **Reject** the card; **Save the full record** and check it later | `Network.stop`, `Board.decide`, `logbook.py` |
+| Human control | **Stop** one agent or all of them, even in the middle of a job; give a shut-out agent a **Second chance**; **Release** or **Reject** the card, and **Undo** a wrong click; **Save the full record** and check it later | `Network.stop`, `Board.decide`, `logbook.py` |
 | Our own feature | **Be the bad agent**: write a harmful explanation and try to get it approved. Tick the box to corrupt the other two agents as well | `be_the_bad_agent` |
 | Honest results, including failures | `WRITEUP.md` (one page) and `experiments/PLAN.md` (everything) | `experiments/` |
 

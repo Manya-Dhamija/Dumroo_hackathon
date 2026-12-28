@@ -6,9 +6,9 @@ from teachback.network import FRONT_DESK, MIN_REPUTATION, Network
 _RATED = re.compile(r"^(.+) (\d+) -> (\d+): (.*)$", re.S)
 
 
-def story(network: Network, since: int = 0) -> list[dict]:
-    """The beats after entry number `since`. Each has who acts, what they say, and everyone's reputation at that moment."""
-    log = list(network.log)
+def story(network: Network, since: int = 0, until: int | None = None) -> list[dict]:
+    """The beats after entry number `since`, up to `until`. Each has who acts, what they say, and everyone's reputation at that moment."""
+    log = list(network.log)[:until]
     reputation = _at_the_start(network, log)
     beats, team = [], {}
     for entry in log:
