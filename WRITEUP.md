@@ -2,7 +2,7 @@
 
 **The job.** Families leave hospital with lines like `Tab. Pan 40 1-0-1 x 5d AC`. Our agents turn a prescription into a medicine card the family
 can follow. Doctors check understanding by asking people to repeat instructions back, so our agents do too: an **Explainer** simplifies, a **Blind Reader** that never saw the prescription
-says what it would do, and a **Safety Checker** compares. Anything unproven says "Ask the pharmacist", and a person releases the card. It is in English and Hindi; fixed rules write the Hindi from proven facts. All data is made up; this is not medical advice.
+says what it would do, and a **Safety Checker** compares. Anything unproven says "Ask the pharmacist", and a person releases the card. **Prescriptions are our example:** the same network could check exam notices or loan terms, given new fact rules (not built). The card is in English and Hindi; fixed rules write the Hindi from proven facts. All data is made up; this is not medical advice.
 
 **Design.** Each agent is a separate process with its own private key, and a profile (skill, owner, permissions, reputation) signed by its owner.
 Agents ask for a skill; the network offers partners that are permitted, trusted, independently owned and have not seen the prescription. Every message is
@@ -35,7 +35,7 @@ restart; we spent the time on attacks instead. We do not check whether medicines
 **AI log.** Claude Code did most of the research, code, tests and this draft. Qwen2.5 1.5B runs the agents on a laptop.
 - *Got wrong:* its first safety check listed dangerous words, and "Do not stop if stomach pain occurs" passed. Now nothing new is allowed.
 - *Got wrong:* a trap copy contradicted itself, so an honest agent was punished. A larger model exposed it.
-- *We rejected:* about ten other ideas (invoice checks, flood relief, correcting false facts) as too complex, not new enough, or too hard for a small model.
+- *We rejected:* about ten other ideas (invoice checks, flood relief, correcting false facts) as too complex, not new, or too hard for a small model.
 
-**Related work.** [TeachBack](https://github.com/HoussemDs/teachback) (another hackathon's project) simplifies discharge letters, then quizzes the *patient*. [ClearMed](https://github.com/nclfng/clearmed) uses a team of agents whose
+**Related work.** [TeachBack](https://github.com/HoussemDs/teachback) (another hackathon's project) quizzes the *patient*. [ClearMed](https://github.com/nclfng/clearmed) uses a team of agents whose
 verifier sees the source. Ours differs in asking a *blind agent* first, and in assuming that agents may lie.

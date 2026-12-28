@@ -102,6 +102,18 @@ Then try **Be the bad agent** in the dashboard: write your own harmful explanati
 - **Record:** the saved file holds every entry with its signature. The network cannot invent what an agent said, and nobody else can edit the file unnoticed.
 - **Recovery:** a caught, stopped or silent agent is replaced by a new team.
 
+## Beyond prescriptions
+
+Prescriptions are our example, chosen because a misunderstanding can do harm. The same idea fits any instruction that people must understand exactly: exam rules
+and school notices, loan terms, government forms, or safety steps at work.
+
+- **Stays the same:** identity, permissions, discovery, reputation, stop controls and the signed record (`network.py`, `identity.py`, `logbook.py`), and the
+  three roles.
+- **Must be written for each new subject:** which facts have to survive, and the rules that check them. For medicines these are amount, times a day, days and food
+  (`medicine.py`, `safety.py`, `shorthand.py`). For an exam notice they could be date, time, place and what to bring.
+
+We have built and tested only prescriptions.
+
 ## Limits
 
 - All processes run on one computer, and reputations are lost when it restarts.

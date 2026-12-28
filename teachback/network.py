@@ -166,7 +166,7 @@ class Network:
         for p in self.profiles.values():
             if p.name == seeker or p.skill != skill:
                 continue
-            problem = ("stopped by a person" if p.stopped else "failed on this medicine already" if p.name in avoid
+            problem = ("stopped by a person" if p.stopped else "failed on this job already" if p.name in avoid
                        else f"not permitted to {skill}" if skill not in p.permissions
                        else "has seen the original note" if must_not_have_seen and self.has_seen(must_not_have_seen, p.name)
                        else f"same owner as another team member ({p.owner})" if p.owner in not_owned_by
