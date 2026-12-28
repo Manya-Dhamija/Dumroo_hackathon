@@ -16,12 +16,13 @@ from pydantic import BaseModel, Field
 
 from teachback.attacks import ATTACKS, be_the_bad_agent
 from teachback.card import MAX_MEDICINES, Card, Item, fill_card, split_prescription
-from teachback.demo import NOTE, PRESCRIPTION, launch
+from teachback.demo import NOTE, PRESCRIPTION, ROSTER, launch
 from teachback.logbook import export
 from teachback.memory import Memory
 from teachback.model import ChatModel, Model, OfflineModel
 from teachback.network import MIN_REPUTATION, Network, Refused
 from teachback.picture import picture
+from teachback.story import attack_story, story
 
 PERSON = "You"
 STATIC = Path(__file__).parent / "static"
@@ -52,6 +53,7 @@ class Board:
         self.network, self.workers, self.model, self.memory = network, workers, model, memory
         self.lock = threading.Lock()
         self.text, self.card, self.busy, self.problem = PRESCRIPTION, Card(), False, None
+        self.began = len(network.log)  # the log entry before the current card
 
     def start(self, text: str) -> None:
         lines = split_prescription(text)
@@ -62,7 +64,7 @@ class Board:
         with self.lock:
             if self.busy:
                 raise HTTPException(409, "The agents are still working on a card")
-            self.text, self.busy, self.problem = text, True, None
+            self.text, self.busy, self.problem, self.began = text, True, None, len(self.network.log)
             self.card = Card([Item(line) for line in lines])
         threading.Thread(target=self._work, args=(self.card,), daemon=True).start()
 
@@ -89,13 +91,21 @@ class Board:
             self.card.decision = "released" if release else "rejected"
             self.network.record(None, PERSON, f"{self.card.decision} the card", "decided by a person")
 
+    def undo(self) -> None:
+        """A wrong click must not be final. Both the decision and the undo stay in the log."""
+        with self.lock:
+            if self.busy or not self.card.decision:
+                raise HTTPException(409, "There is no decision to undo")
+            self.network.record(None, PERSON, "took back a decision", f"the card had been {self.card.decision}")
+            self.card.decision = None
+
     def state(self) -> dict:
         log = list(self.network.log)
         return {
             "model": self.model.name, "offline": isinstance(self.model, OfflineModel), "busy": self.busy, "problem": self.problem,
             "halted": self.network.halted, "key": self.network.identity.public_key[:12], "entries": len(log),
             "text": self.text, "decision": self.card.decision, "example": NOTE,
-            "network": picture(self.network),
+            "network": picture(self.network), "story": story(self.network, self.began),
             "items": [self._item(item, log) for item in self.card.items],
             "agents": [{"name": p.name, "owner": p.owner, "skill": p.skill, "permissions": sorted(p.permissions), "key": p.public_key[:12],
                         "reputation": p.reputation, "jobs": p.jobs, "stopped": p.stopped,
@@ -110,7 +120,8 @@ class Board:
         events = [e for e in log if item.result and item.result.task and e.task == item.result.task]
         latest = {e.action: e.content for e in events}
         trap = latest.get("trap check")
-        return {"name": item.name, "original": item.original, "verified": item.verified,
+        return {"name": item.name, "original": item.original, "task": item.result.task if item.result else None,
+                "last": events[-1].number if events else 0, "verified": item.verified,
                 "status": item.result.status if item.result else None, "reason": item.result.reason if item.result else None,
                 "easy": item.result.easy if item.result else None, "tries": item.result.tries if item.result else 0,
                 "dose": vars(item.dose) if item.dose else None, "hindi": item.hindi,
@@ -182,6 +193,11 @@ def create_app(network: Network, workers: dict, model: Model, memory: Memory | N
         board.decide(body.release)
         return board.state()
 
+    @app.post("/api/undo")
+    def undo():
+        board.undo()
+        return board.state()
+
     @app.post("/api/attack/{name}")
     def attack(name: str):
         if name not in ATTACKS:
@@ -195,7 +211,8 @@ def create_app(network: Network, workers: dict, model: Model, memory: Memory | N
     def _attack(run_attack, *arguments) -> dict:
         try:
             report = vars(run_attack(*arguments))  # on its own fresh network
-            return {**report, "network": picture(report["network"])}
+            insiders = {name for name, _, _ in ROSTER}
+            return {**report, "network": picture(report["network"]), "story": attack_story(report["network"], insiders)}
         except OSError as error:
             raise HTTPException(503, "The AI model did not answer") from error
 

@@ -38,6 +38,7 @@
             <div class="pad">
               <span class="rx" aria-hidden="true">℞</span>
               <textarea id="text" maxlength="2000" spellcheck="false" aria-label="Prescription, one medicine per line"></textarea>
+              <ol class="lines hand" id="lines" hidden></ol>
             </div>
             <div class="row">
               <button class="main" id="run">Make the medicine card</button>
@@ -45,9 +46,12 @@
             </div>
           </div>
           <div class="stage">
-            <h2>The network, live</h2>
-            <div class="map" id="map" tabindex="0"></div>
-            <p class="now" id="progress" aria-live="polite"></p>
+            <div class="title">
+              <h2>The network, live</h2>
+              <button id="see" hidden>See the finished card</button>
+            </div>
+            <p id="halted" class="caption bad" role="status"></p>
+            <div id="stage"></div>
           </div>
         </div>
 
@@ -140,6 +144,7 @@
       </section>
     </main>
     <script src="/static/map.js"></script>
+    <script src="/static/player.js"></script>
     <script src="/static/card.js"></script>
     <script src="/static/app.js"></script>
   </body>

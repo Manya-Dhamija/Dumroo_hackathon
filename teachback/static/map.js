@@ -8,11 +8,12 @@ const COLUMNS = [
 ];
 const MAP_WIDTH = 690;
 const WALL = 494; // between the agents that see the prescription and those that never do
-const TOP = 44; // room for the column titles
+const TOP = 66; // room for the column titles and a speech bubble
 const BOTTOM = 30; // room for the words under the wall
 const ROW = 112;
 const TIGHT_ROW = 70; // used when many agents share a column
 const RADIUS = 27;
+const CALM = matchMedia("(prefers-reduced-motion: reduce)");
 const AROUND = 2 * Math.PI * RADIUS;
 
 /** Create an SVG element with attributes and children. Text is added as text, never as HTML. */
@@ -49,19 +50,45 @@ function agentCircle(agent, { x, y }, active) {
   );
 }
 
-function link({ from, to, jobs, latest }, spots) {
-  const [start, end] = [spots[from], spots[to]];
+function curve(start, end) {
   const bend = (start.x + end.x) / 2;
+  return `M${start.x} ${start.y}C${bend} ${start.y} ${bend} ${end.y} ${end.x} ${end.y}`;
+}
+
+function link({ from, to, jobs, latest }, spots) {
   const line = shape("path", {
-    d: `M${start.x} ${start.y}C${bend} ${start.y} ${bend} ${end.y} ${end.x} ${end.y}`,
+    d: curve(spots[from], spots[to]),
     class: latest ? "link latest" : "link",
   });
   line.append(shape("title", {}, `${from} chose ${to}: ${jobs} ${jobs === 1 ? "time" : "times"}`));
   return line;
 }
 
-/** active is the agent that acted last, while a job is running. */
-function networkMap(network, active = null) {
+/** What an agent says, above its circle. */
+function bubble(says, { x, y }, tone) {
+  const width = says.length * 7.9 + 26;
+  const middle = Math.max(width / 2 + 4, Math.min(x, MAP_WIDTH - width / 2 - 6));
+  const bottom = y - RADIUS - 10;
+  return shape(
+    "g",
+    { class: `bubble ${tone}` },
+    shape("path", { d: `M${x - 8} ${bottom - 2}L${x} ${bottom + 8}L${x + 8} ${bottom - 2}Z` }),
+    shape("rect", { x: middle - width / 2, y: bottom - 31, width, height: 31, rx: 9 }),
+    shape("text", { x: middle, y: bottom - 15 }, says),
+  );
+}
+
+/** The job itself, handed from one agent to the next as a small sealed letter. */
+function letter(from, to) {
+  const group = shape("g", { class: "letter" }, shape("rect", { x: -13, y: -9, width: 26, height: 18, rx: 3 }), shape("path", { d: "M-12 -7L0 3L12 -7" }));
+  group.append(
+    shape("animateMotion", { path: curve(from, to), dur: "0.7s", fill: "freeze", calcMode: "spline", keyTimes: "0;1", keySplines: ".4 0 .2 1" }),
+  );
+  return group;
+}
+
+/** step is what is happening now: who acts, what they say, and whom they hand the job to. */
+function networkMap(network, step = null) {
   const tallest = Math.max(...COLUMNS.slice(1).map(({ skill }) => network.agents.filter((agent) => agent.skill === skill).length));
   const height = tallest > 4 ? TIGHT_ROW * tallest : ROW * tallest;
   const spots = places(network, height);
@@ -75,7 +102,6 @@ function networkMap(network, active = null) {
       viewBox: `0 0 ${MAP_WIDTH} ${TOP + height + BOTTOM}`,
       role: "img",
       "aria-label": summary.join(" ").trim(),
-      class: active ? "busy" : "",
     },
     shape("rect", { x: WALL, y: 0, width: MAP_WIDTH - WALL, height: TOP + height + BOTTOM, rx: 14, class: "room" }),
     shape("path", { d: `M${WALL} 0V${TOP + height + BOTTOM}`, class: "wall" }),
@@ -84,6 +110,8 @@ function networkMap(network, active = null) {
     ...[...network.links].sort((a, b) => a.latest - b.latest).map((one) => link(one, spots)), // the latest job on top
     shape("rect", { x: desk.x - 50, y: desk.y - 21, width: 100, height: 42, rx: 21, class: "desk" }),
     shape("text", { x: desk.x, y: desk.y, class: "score small" }, "Front desk"),
-    ...network.agents.map((agent) => agentCircle(agent, spots[agent.name], agent.name === active)),
+    ...network.agents.map((agent) => agentCircle(agent, spots[agent.name], agent.name === step?.agent)),
+    ...(step?.to && !CALM.matches ? [letter(spots[step.agent], spots[step.to])] : []),
+    ...(step?.says && spots[step.agent] ? [bubble(step.says, spots[step.agent], step.tone)] : []),
   );
 }

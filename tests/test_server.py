@@ -127,6 +127,17 @@ def test_a_person_can_give_a_second_chance_only_where_it_is_needed(client):
 
 
 def test_the_browser_never_mixes_old_and_new_files(client):
-    for path in ("/", "/static/app.js", "/static/card.js", "/static/map.js", "/static/style.css", "/static/fonts/anek-latin.woff2"):
+    for path in ("/", "/static/app.js", "/static/card.js", "/static/map.js", "/static/player.js", "/static/style.css", "/static/fonts/anek-latin.woff2"):
         response = client.get(path)
         assert response.status_code == 200 and response.headers["cache-control"] == "no-cache"
+
+
+def test_a_wrong_click_can_be_undone_and_stays_in_the_log(client):
+    assert client.post("/api/undo").status_code == 409  # nothing decided yet
+    client.post("/api/run", json={"text": PRESCRIPTION})
+    finish(client)
+    client.post("/api/decide", json={"release": False})
+    state = client.post("/api/undo").json()
+    assert state["decision"] is None
+    assert [e["action"] for e in state["log"][:2]] == ["took back a decision", "rejected the card"]
+    assert client.post("/api/decide", json={"release": True}).json()["decision"] == "released"

@@ -13,6 +13,12 @@ function el(tag, text, className, ...children) {
   return element;
 }
 
+function button(text, className, onClick) {
+  const element = el("button", text, className);
+  element.onclick = onClick;
+  return element;
+}
+
 function showFact(fact, value) {
   if (value == null) return "unclear";
   if (fact === "food") return `${value} food`;
@@ -121,6 +127,8 @@ function medicine(item) {
     article.append(el("p", "Do not guess. Ask the pharmacist to explain this medicine.", "easy strong"));
     article.append(hindiVersion({ text: "अंदाज़ा न लगाएं। यह दवा कैसे लेनी है, फार्मासिस्ट से पूछें।", english: [] }));
     article.append(el("p", `Why: ${item.reason}.`, "soft"));
+  } else {
+    article.append(el("div", null, "blank", el("i"), el("i"), el("i")));
   }
   if (item.heard && item.note_facts && item.easy) article.append(evidence(item));
   return article;

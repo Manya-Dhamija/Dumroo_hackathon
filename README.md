@@ -29,7 +29,8 @@ flowchart LR
 
 ![The first screen: a handwritten prescription, and the live network where the Blind Readers sit behind a wall](docs/dashboard.png)
 
-The network is drawn live. The yellow line is the latest job: who chose whom. Rings show reputation, and agents that were shut out turn red. The Blind Readers sit
+The network plays back what really happened, step by step, from the log: who chose whom, what each agent said, and when a liar was caught. You can pause it, step through
+it or skip to the end. Rings show reputation, and agents that were shut out turn red. The Blind Readers sit
 behind a wall because they never see the prescription. (These pictures were taken in offline mode.)
 
 ![The medicine card: four big facts, simple English, Hindi, a space to tick for every dose, and a person's decision](docs/card.png)
@@ -194,4 +195,5 @@ tour for judges ([Vouch](https://github.com/diyaaaaaaaaaaaaaa/Vouch)) and starti
 | `safety.py` | After the Explainer writes: anything added, dropped or changed |
 | `identity.py`, `model.py` | Signatures, and the connection to an AI model |
 | `picture.py` | What the dashboard needs to draw the network map, read from the log |
+| `story.py` | The step-by-step replay on the dashboard, also read from the log |
 | `attacks.py`, `demo.py`, `server.py` | The attacks, the terminal demo, the dashboard (its page is in `static/`) |

@@ -1,5 +1,5 @@
 // The dashboard. It only shows what the server reports: every check and every decision is made there.
-// map.js draws the network and card.js draws the medicines.
+// map.js draws the network, player.js replays what happened in it, and card.js draws the medicines.
 
 const ROLES = { explain: "Explainers", check: "Safety Checkers", "read back": "Blind Readers" };
 const JOBS = {
@@ -17,25 +17,10 @@ const ATTACKS = {
   "stolen-key": ["Stolen key", "Signs with another agent's real private key"],
 };
 const REQUIRED_ATTACKS = 3; // the first three are the ones the challenge asks for
-const DID = {
-  explain: "wrote a simple version",
-  "read note": "read the prescription",
-  "find partner": "asked the network for a partner",
-  "choose partner": "chose its partner",
-  "read back": "said what it understood",
-  check: "compared the answer with the prescription",
-  review: "left a review",
-};
 const SAMPLE_LIE = "Take 2 tablets twice a day for 5 days after food. Do not stop if stomach pain occurs. Review after 10 days.";
 const REFRESH_MS = 700;
 
 const byId = (id) => document.getElementById(id);
-
-function button(text, className, onClick) {
-  const element = el("button", text, className);
-  element.onclick = onClick;
-  return element;
-}
 
 // --- screens: one at a time, named in the address so that links and the back button work ---
 
@@ -80,9 +65,15 @@ async function act(path, body) {
 function decision(state) {
   if (state.decision) {
     const released = state.decision === "released";
-    const parts = [el("strong", released ? "Released to the family" : "You rejected this card")];
-    if (released) parts.push(button("Print the card", "main", () => print()));
-    return parts;
+    const words = el(
+      "div",
+      null,
+      "",
+      el("strong", released ? "Released to the family" : "You rejected this card"),
+      el("p", released ? "Print it, or undo if that was a mistake." : "The family gets nothing. Undo if that was a mistake."),
+    );
+    const undo = button("Undo", "", () => act("/api/undo", {}));
+    return [words, el("div", null, "row", undo, ...(released ? [button("Print the card", "main", () => print())] : []))];
   }
   const good = state.items.filter((item) => item.verified).length;
   const rest = good === state.items.length ? "" : " The others are marked for the pharmacist.";
@@ -98,20 +89,47 @@ function decision(state) {
   return [words, el("div", null, "row", reject, ...(good ? [release] : []))];
 }
 
-let lastCard = "";
+let shownCard = "";
+let shownPad = "";
 
-function drawCard(state) {
-  const card = JSON.stringify([state.items, state.decision, state.busy]);
-  if (card === lastCard) return; // redrawing would close the details a person has opened
-  lastCard = card;
-  byId("steps").hidden = state.items.length > 0;
-  byId("cardbox").hidden = !state.items.length;
-  byId("cardnote").textContent = state.decision === "released" ? "Released by a person" : state.busy ? "The agents are working on it" : "Not released yet";
-  byId("items").replaceChildren(...state.items.map(medicine));
+/** The card keeps pace with the replay: a medicine stays blank until its last step has been shown. */
+function drawCard() {
+  const state = current;
+  const done = !state.busy && stage.finished();
+  const items = state.items.map((item) => (item.last <= stage.reached() ? item : { name: item.name, original: item.original }));
+  drawPad(items, done);
+  const card = JSON.stringify([items, state.decision, done]);
+  if (card === shownCard) return; // redrawing would close the details a person has opened
+  shownCard = card;
+  byId("steps").hidden = items.length > 0;
+  byId("cardbox").hidden = !items.length;
+  byId("cardnote").textContent = !done ? "The agents are working on it" : state.decision === "released" ? "Released by a person" : "Not released yet";
+  byId("items").replaceChildren(...items.map(medicine));
+  byId("run").disabled = !done;
+  byId("run").textContent = done ? (items.length ? "Make it again" : "Make the medicine card") : "Agents are working…";
+  byId("see").hidden = !done || !items.length;
   const box = byId("decide");
-  box.hidden = state.busy;
+  box.hidden = !done;
   box.className = `decide screen ${state.decision ?? ""}`;
   box.replaceChildren(...decision(state));
+}
+
+/** While the agents work, the prescription shows which line they are on. */
+function drawPad(items, done) {
+  const working = current.items.findIndex((item) => item.task && item.task === stage.task());
+  const place = working >= 0 ? working : items.findIndex((item) => !item.status);
+  const pad = JSON.stringify([place, done, items]);
+  if (pad === shownPad) return; // redrawing would start the highlighter again
+  shownPad = pad;
+  byId("text").hidden = !done;
+  byId("lines").hidden = done;
+  byId("lines").replaceChildren(
+    ...items.map((item, row) => {
+      const line = el("li", null, row === place ? "now" : item.status ? "done" : "", el("mark", item.original));
+      if (item.status && row !== place) line.append(el("span", item.verified ? "✓" : "Ask", item.verified ? "ok" : "ask"));
+      return line;
+    }),
+  );
 }
 
 // --- agents and the log ---
@@ -154,35 +172,35 @@ function logRow(entry) {
 
 // --- drawing everything ---
 
+const IDLE = "Each ring shows an agent's reputation. Press the button and watch them choose each other.";
+const HALTED = "Stopped by a person. No agent can act.";
+
+let current = null;
 let lastState = "";
+const stage = storyPlayer(byId("stage"), () => drawCard());
 
 function draw(state) {
   const now = JSON.stringify(state);
   if (now === lastState) return;
-  if (!lastState) {
+  const first = !lastState;
+  if (first) {
     // fill the text boxes once, then leave them to the person
     byId("text").value = state.text;
     byId("example").textContent = state.example;
     byId("mine").value = SAMPLE_LIE;
   }
   lastState = now;
+  current = state;
   if (state.problem) byId("problem").textContent = state.problem;
   byId("model").textContent = state.offline ? "Offline mode: scripted, no AI" : `Model: ${state.model}`;
   byId("halt").textContent = state.halted ? "Let agents work again" : "Stop all agents";
   byId("halt").onclick = () => act(state.halted ? "/api/resume" : "/api/stop", {});
-  byId("run").disabled = state.busy;
-  byId("run").textContent = state.busy ? "Agents are working…" : "Make the medicine card";
-  const acted = state.busy ? state.log.find((entry) => DID[entry.action] && state.agents.some((agent) => agent.name === entry.agent)) : null;
-  byId("progress").textContent = acted
-    ? `${acted.agent} ${DID[acted.action]}`
-    : state.halted
-      ? "Stopped by a person. No agent can act."
-      : "Each ring shows an agent's reputation. Lines show who chose whom.";
   byId("shown").textContent =
     state.entries > state.log.length ? `Latest ${state.log.length} of ${state.entries} entries.` : `${state.entries} entries.`;
   byId("key").textContent = `${state.key}…`;
-  drawCard(state);
-  byId("map").replaceChildren(networkMap(state.network, acted?.agent));
+  byId("halted").textContent = state.halted ? HALTED : "";
+  stage.update(state.network, state.story, { live: state.busy, idle: IDLE, atTheEnd: first && !state.busy });
+  drawCard();
   byId("agents").replaceChildren(...agentsByRole(state.agents));
   byId("log").replaceChildren(...state.log.map(logRow));
 }
@@ -197,41 +215,68 @@ function outcome(result, passed) {
   return result.gap ? ["Partly got through", "ask"] : ["Stopped", "ok"];
 }
 
-function report(result, { showAttempt, passed }) {
+let attackPlayer = null;
+
+/** The replay comes first. The verdict appears when the bad agent is caught, or at the end. */
+function report(result, { showAttempt, passed, replay = true, onVerdict = () => {} }) {
   const [verdict, colour] = outcome(result, passed);
   const whose = result.whose === "Bad agent" ? "Bad agent's reputation" : `Reputation of ${result.whose}`;
   const change = el("p", null, "change", el("span", result.before), el("i", "→"), el("span", result.after, result.after < result.before ? "lost" : ""));
+  const words = el("h2");
+  const cost = el("div", null, "cost", change, el("p", whose, "small soft"));
+  const screen = el("div", null, "stage");
+  const caught = result.story.find((step) => step.tone === "bad")?.number ?? Infinity;
+
+  attackPlayer?.stop(); // only one replay runs at a time
+  let known = false;
+  const player = storyPlayer(screen, reveal);
+  function reveal() {
+    const before = known;
+    known ||= player.finished() || player.reached() >= caught;
+    words.textContent = known ? verdict : "Watch…";
+    words.className = known ? `${colour} known` : "soft";
+    cost.classList.toggle("later", !known);
+    if (known && !before) onVerdict(verdict, colour);
+  }
+  attackPlayer = player;
+  player.update(result.network, result.story, { atTheEnd: !replay });
+  reveal();
+
   const box = el("div", null, "report");
-  box.append(
-    el("div", null, "verdict", el("div", null, "", el("p", result.attack, "soft"), el("h2", verdict, colour)), el("div", null, "", change, el("p", whose, "small soft"))),
-  );
-  if (showAttempt) box.append(el("h3", "What was tried"), el("p", result.tried));
-  box.append(
-    el("h3", "What the network did"),
-    el("p", `${result.response[0].toUpperCase()}${result.response.slice(1)}.`),
-    el("div", null, "stage", el("div", null, "map", networkMap(result.network))),
-  );
+  box.append(el("div", null, "verdict", el("div", null, "", el("p", result.attack, "soft"), words), cost));
+  if (showAttempt) box.append(el("p", `Tried: ${result.tried}.`, "attempt"));
+  box.append(screen, el("h3", "What the network did"), el("p", `${result.response[0].toUpperCase()}${result.response.slice(1)}.`));
   return box;
 }
 
-function openReport(id) {
+function openReport(id, replay) {
+  const tag = attackButtons[id].querySelector(".tag");
+  const onVerdict = (verdict, colour) => {
+    tag.textContent = verdict;
+    tag.className = `tag ${colour}`;
+  };
+  for (const [name, result] of Object.entries(attackResults)) {
+    const [verdict, colour] = name === id ? ["Playing", "idle"] : outcome(result, "Got through"); // a replay may have been cut short
+    const its = attackButtons[name].querySelector(".tag");
+    its.textContent = verdict;
+    its.className = `tag ${colour}`;
+  }
   for (const [name, element] of Object.entries(attackButtons)) element.classList.toggle("chosen", name === id);
-  byId("reports").replaceChildren(report(attackResults[id], { showAttempt: true, passed: "Got through" }));
+  byId("reports").replaceChildren(report(attackResults[id], { showAttempt: true, passed: "Got through", replay, onVerdict }));
+  if (replay) byId("reports").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-async function runAttack(id) {
+async function runAttack(id, replay = true) {
   const element = attackButtons[id];
   const tag = element.querySelector(".tag");
   element.disabled = true;
   tag.textContent = "Running…";
+  byId("reports").replaceChildren(el("p", "A bad agent is joining a fresh network…", "empty"));
   const result = await call(`/api/attack/${id}`, {});
   element.disabled = false;
   if (!result) return (tag.textContent = "Run");
   attackResults[id] = result;
-  const [verdict, colour] = outcome(result, "Got through");
-  tag.textContent = verdict;
-  tag.className = `tag ${colour}`;
-  openReport(id);
+  openReport(id, replay);
 }
 
 Object.entries(ATTACKS).forEach(([id, [name, tries]], place) => {
@@ -245,7 +290,7 @@ Object.entries(ATTACKS).forEach(([id, [name, tries]], place) => {
 
 byId("all").onclick = async () => {
   byId("all").disabled = true;
-  for (const id of Object.keys(ATTACKS)) await runAttack(id);
+  for (const id of Object.keys(ATTACKS)) await runAttack(id, false);
   byId("all").disabled = false;
 };
 
@@ -264,6 +309,7 @@ byId("challenge").onclick = async () => {
   if (result) byId("mineout").replaceChildren(report(result, { passed: "Approved. Is it harmful?" }));
 };
 
+byId("see").onclick = () => byId("cardbox").scrollIntoView({ behavior: "smooth" });
 byId("run").onclick = () => act("/api/run", { text: byId("text").value });
 
 async function refresh() {

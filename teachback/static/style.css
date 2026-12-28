@@ -90,6 +90,13 @@ h3 {
   font-weight: 700;
   line-height: 1.3;
 }
+.view:not([data-screen="card"]) h1 {
+  font-size: clamp(32px, 3.6vw, 44px);
+}
+.view:not([data-screen="card"]) .lead {
+  max-width: none;
+  margin: 8px 0 20px;
+}
 .lead {
   font-size: 20px;
   line-height: 1.42;
@@ -276,6 +283,37 @@ nav a[aria-current] {
     linear-gradient(90deg, transparent 52px, #f0b9b2 52px, #f0b9b2 53px, transparent 53px),
     repeating-linear-gradient(transparent 0 33px, var(--line) 33px 34px) local 0 4px;
 }
+.lines {
+  list-style: none;
+  min-height: 246px;
+  font-size: 19px;
+  line-height: 34px;
+  padding: 4px 14px 12px 60px;
+  background:
+    linear-gradient(90deg, transparent 52px, #f0b9b2 52px, #f0b9b2 53px, transparent 53px),
+    repeating-linear-gradient(transparent 0 33px, var(--line) 33px 34px) 0 4px;
+}
+.lines li {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+.lines mark {
+  color: inherit;
+  background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 0 / 0 100%;
+}
+.lines .now mark {
+  background-size: 100% 100%;
+}
+.lines span {
+  font: 700 18px/34px Anek, sans-serif;
+}
+.lines .ok {
+  color: var(--ok);
+}
+.lines .ask {
+  color: var(--ask);
+}
 p.pad {
   font-size: 21px;
   line-height: 1.6;
@@ -290,12 +328,61 @@ p.pad {
   display: flex;
   flex-direction: column;
 }
-.now {
-  margin-top: auto;
-  padding-top: 12px;
-  font-size: 18px;
-  font-weight: 550;
-  color: #d5daf6;
+.stage .title {
+  min-height: 46px;
+}
+.stage .title button,
+.controls button {
+  color: #fff;
+  background: transparent;
+  border-color: #5d69c4;
+  padding: 7px 13px;
+}
+.stage .title button {
+  color: var(--ink);
+  background: var(--mark);
+  border-color: var(--mark);
+}
+.controls button:hover {
+  background: #28327e;
+}
+.controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.caption {
+  min-height: 3em;
+  margin-top: 10px;
+  font-size: 19px;
+  line-height: 1.45;
+  color: #e4e8ff;
+}
+.caption:empty {
+  display: none;
+}
+.caption.good {
+  color: var(--mint);
+}
+.caption.bad {
+  color: #ffb3a8;
+}
+.caption.ask {
+  color: var(--mark);
+}
+#halted {
+  min-height: 0;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+.controls input {
+  flex: 1;
+  min-width: 90px;
+  accent-color: var(--mark);
 }
 .map {
   overflow-x: auto;
@@ -385,6 +472,31 @@ p.pad {
   opacity: 1;
 }
 
+.map .bubble rect,
+.map .bubble path {
+  fill: #fff;
+}
+.map .bubble.bad rect,
+.map .bubble.bad path {
+  fill: #ff6b57;
+}
+.map .letter rect {
+  fill: var(--mark);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.map .letter path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.map .bubble text {
+  fill: var(--ink);
+  font-size: 15.5px;
+  font-weight: 650;
+  dominant-baseline: central;
+}
+
 /* before the first card */
 .steps {
   list-style: none;
@@ -415,6 +527,9 @@ p.pad {
   gap: 4px 18px;
   align-items: baseline;
   justify-content: space-between;
+}
+#cardbox {
+  scroll-margin-top: 48px;
 }
 #cardbox .title {
   margin: 48px 0 18px;
@@ -550,6 +665,19 @@ summary {
   font-weight: 650;
   color: var(--pen);
 }
+.blank i {
+  display: block;
+  height: 16px;
+  margin-top: 14px;
+  border-radius: 8px;
+  background: var(--desk);
+}
+.blank i:first-child {
+  height: 40px;
+}
+.blank i:last-child {
+  width: 60%;
+}
 .flow {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -604,6 +732,10 @@ summary {
 .decide.rejected {
   background: var(--bad);
 }
+.decide.released p,
+.decide.rejected p {
+  color: #fff;
+}
 
 /* attacks */
 .lab {
@@ -650,8 +782,9 @@ summary {
 .result {
   background: var(--paper);
   border-radius: 18px;
-  padding: 28px;
+  padding: 22px 24px;
   min-height: 420px;
+  scroll-margin-top: 78px;
 }
 .empty {
   color: var(--soft);
@@ -664,7 +797,7 @@ summary {
   gap: 12px 24px;
   justify-content: space-between;
   align-items: flex-end;
-  padding-bottom: 18px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
 }
 .verdict h2 {
@@ -695,6 +828,16 @@ summary {
   font-size: 26px;
   color: var(--soft);
 }
+.verdict h2 {
+  transform-origin: left bottom;
+}
+.cost.later {
+  visibility: hidden;
+}
+.attempt {
+  margin-top: 12px;
+  font-size: 19px;
+}
 .report h3 {
   margin-top: 18px;
 }
@@ -702,7 +845,7 @@ summary {
   overflow-wrap: anywhere;
 }
 .report .stage {
-  margin-top: 20px;
+  margin-top: 12px;
   padding: 16px;
 }
 .report .map {
@@ -846,14 +989,38 @@ td {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .map .busy .latest {
-    stroke-dasharray: 4 14;
-    animation: flow 0.6s linear infinite;
+  .map .bubble {
+    animation: appear 0.18s ease-out;
+  }
+  .blank i {
+    animation: wait 1.2s ease-in-out infinite alternate;
+  }
+  .verdict .known {
+    animation: stamp 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+  .lines .now mark {
+    animation: highlight 0.5s ease-out;
   }
 }
-@keyframes flow {
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes wait {
   to {
-    stroke-dashoffset: -18;
+    opacity: 0.45;
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+@keyframes highlight {
+  from {
+    background-size: 0 100%;
   }
 }
 @media (max-width: 1080px) {
