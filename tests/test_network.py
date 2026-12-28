@@ -205,3 +205,46 @@ def test_choosing_someone_who_was_not_offered_is_punished(world, friend):
     before = infiltrate(network, workers, BringsAFriend("Mallory", "explain", OfflineModel()))
     assert explain_medicine(network, workers, NOTE).status == "ready for approval"  # by a new team
     assert network.profiles["Mallory"].reputation < before and "Mallory" not in did(network, "explain")
+
+
+def test_a_silent_agent_rests_and_then_gets_another_try(world):
+    network, workers = world
+    answer, calls = workers["Arjun"].do, []
+
+    def silent(job):
+        calls.append(job["task"])
+        raise TimeoutError
+    workers["Arjun"].do = silent
+    for _ in range(4):
+        assert explain_medicine(network, workers, NOTE).status == "ready for approval"
+    assert len(calls) == 1 and network.profiles["Arjun"].reputation == START_REPUTATION
+    workers["Arjun"].do = answer
+    for _ in range(6):
+        explain_medicine(network, workers, NOTE)
+    assert "Arjun" in did(network, "explain") and network.profiles["Arjun"].unanswered == 0
+
+
+def test_many_silent_agents_do_not_end_the_job(world):
+    network, workers = world
+
+    class Silent(Agent):
+        def do(self, job):
+            raise ConnectionError
+    for number, skill in enumerate(("explain", "check", "read back", "explain")):
+        infiltrate(network, workers, Silent(f"Quiet{'ABCD'[number]}", skill, OfflineModel()), f"Owner {number}")
+    for _ in range(10):
+        assert explain_medicine(network, workers, NOTE).status == "ready for approval"
+
+
+def test_only_a_person_gives_a_second_chance(world):
+    network, workers = world
+    network.fault(None, "Asha", "proof")
+    for _ in range(5):
+        explain_medicine(network, workers, NOTE)
+    assert "Asha" not in did(network, "explain")
+    network.second_chance("Asha", "Person")
+    network.stop("Arjun", "Person")
+    explain_medicine(network, workers, NOTE)
+    assert "Asha" in did(network, "explain")
+    with pytest.raises(Refused, match="does not need"):
+        network.second_chance("Asha", "Person")

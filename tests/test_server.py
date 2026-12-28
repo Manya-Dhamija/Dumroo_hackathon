@@ -115,3 +115,12 @@ def test_the_page_and_its_files_load(client):
     page = client.get("/").text
     for file in ("style.css", "app.js"):
         assert f"/static/{file}" in page and client.get(f"/static/{file}").status_code == 200
+
+
+def test_a_person_can_give_a_second_chance_only_where_it_is_needed(client):
+    assert client.post("/api/second-chance", json={"agent": "Asha"}).status_code == 409
+    assert client.post("/api/second-chance", json={}).status_code == 422
+    client.app.state.board.network.fault(None, "Asha", "proof")
+    assert next(a for a in client.get("/api/state").json()["agents"] if a["name"] == "Asha")["shut_out"]
+    agents = client.post("/api/second-chance", json={"agent": "Asha"}).json()["agents"]
+    assert not any(a["shut_out"] for a in agents)

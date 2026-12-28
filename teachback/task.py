@@ -4,12 +4,13 @@ from dataclasses import dataclass
 
 from teachback.intake import split_note, why_a_person_is_needed
 from teachback.medicine import FIELDS, Dose, change_one_fact, find_faults, pattern_values, without_evidence
-from teachback.network import Network, Refused
+from teachback.network import Network, NoAnswer, Refused
 from teachback.safety import NOT_MENTIONED, unsafe_changes
 from teachback.shorthand import expand
 
 MAX_TRIES = 3  # versions one team may write
-MAX_TEAMS = 2  # if an agent is caught, stopped or silent, one new team takes over
+MAX_TEAMS = 2  # if an agent is caught or stopped, one new team takes over
+MAX_SILENT = 4  # silent agents that may be replaced as well, before the medicine goes to a person
 MAX_TEXT = 1500
 _DOSE = {"amount": str, "times_per_day": int, "days": int, "food": str}
 
@@ -22,19 +23,20 @@ class Result:
     reason: str = ""
     tries: int = 0
     replace: frozenset[str] = frozenset()  # agents that should not get this medicine again
+    silent: bool = False  # the attempt ended because an agent did not answer
 
 
 def explain_medicine(network: Network, workers: dict, note: str, rng: random.Random | None = None) -> Result:
-    """Get one medicine explained. If an agent is caught, stopped or silent, a new team takes over once."""
+    """Get one medicine explained. If an agent is caught, stopped or silent, a new team takes over."""
     failed: frozenset[str] = frozenset()
-    for team in range(MAX_TEAMS):
+    teams, silent = 0, 0
+    while True:
         result = run_task(network, workers, note, rng, failed)
-        if not result.replace or network.halted:
-            break
+        teams, silent = teams + (not result.silent), silent + result.silent
+        if not result.replace or network.halted or teams == MAX_TEAMS or silent > MAX_SILENT:
+            return result
         failed |= result.replace
-        if team < MAX_TEAMS - 1:
-            network.record(result.task, "network", "starting again", f"without {', '.join(sorted(failed))}")
-    return result
+        network.record(result.task, "network", "starting again", f"without {', '.join(sorted(failed))}")
 
 
 def run_task(network: Network, workers: dict, note: str, rng: random.Random | None = None,
@@ -91,7 +93,7 @@ def run_task(network: Network, workers: dict, note: str, rng: random.Random | No
         return _settle(network, ask, Result(task, "", easy, "", tries), team, verdict, faults, slip)
     except Refused as refusal:
         network.record(task, "network", "attempt ended", str(refusal))
-        return Result(task, "stopped", "", str(refusal), tries, frozenset({refusal.agent} - {None}))
+        return Result(task, "stopped", "", str(refusal), tries, frozenset({refusal.agent} - {None}), isinstance(refusal, NoAnswer))
 
 
 def _settle(network, ask, result: Result, team: dict, verdict: dict, faults: dict, slip: str | None) -> Result:
@@ -128,7 +130,8 @@ def _ask(network: Network, workers: dict, task: str, agent: str, action: str, in
     try:
         message = workers[agent].do({"task": task, "action": action, "inputs": inputs})
     except OSError as error:
-        raise Refused(f"{agent} did not answer ({type(error).__name__})", agent) from error
+        network.no_answer(task, agent)
+        raise NoAnswer(f"{agent} did not answer ({type(error).__name__})", agent) from error
     if not _well_formed(message):
         network.fault(task, agent, "sent an answer that cannot be used")
         raise Refused(f"{agent} sent an answer that cannot be used", agent)

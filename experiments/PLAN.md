@@ -319,3 +319,18 @@ agent chooses and signs its choice. That freedom could be abused, so we tested i
 Choosing someone who was not offered (same owner, unknown, itself) is refused and costs reputation; this is in the tests.
 With the real model on 25 lines (`notes_desk4.json`): 18 of 20 approved, 0 unsafe, 5 of 5 sent to a person, an honest agent blamed on 1 line. Both misses were "30 mins before food",
 where the 1.5B model kept leaving out the minutes. The larger model in H12 handled those lines.
+
+## Round 17: a network that keeps running
+
+All earlier experiments used a fresh network for every line, so they could not show slow damage. Two weaknesses came out:
+- **Silent agents wasted jobs.** With six silent agents beside seven honest ones, only 14 of 40 jobs finished. Now an agent that does not answer rests for 5 jobs, then 10, then 15, and does not
+  use up the job's one replacement team. Finished: 37 of 40. With one to three silent agents: 40 of 40 (before: 33 to 40). It costs no reputation, because silence proves nothing.
+- **One early fault ended an agent's career.** An agent at 50 falls to 25 and is never offered work again, even if it was blamed wrongly. Now a person can give it a second chance:
+  it returns with 30, the lowest score that gets work. No agent can do this for itself.
+
+What we read before choosing (abstracts only):
+- A [study of ERC-8004](https://arxiv.org/abs/2606.26028), a public registry for agent reputation, found that feedback was rarely tied to verifiable work and that 59% to 91% of reviewers
+  looked like coordinated fake accounts. Our reviews count only after a verified job together.
+- [Deliberative Curation](https://arxiv.org/abs/2606.00007) treats a broken agent differently from a dishonest one. So do we now.
+- [Emergent Collusion](https://arxiv.org/abs/2609.24967): agents that work together for long drift into collusion, and less history reduces it. We had planned to let agents
+  remember favourite partners, and dropped the idea.

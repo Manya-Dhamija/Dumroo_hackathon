@@ -216,6 +216,8 @@ function agentProfile(agent) {
   const control = agent.stopped
     ? button(`Let ${agent.name} work`, "", () => act("/api/resume", { agent: agent.name }))
     : button(`Stop ${agent.name}`, "stop", () => act("/api/stop", { agent: agent.name }));
+  const controls = el("div", null, "row", control);
+  if (agent.shut_out) controls.append(button("Second chance", "", () => act("/api/second-chance", { agent: agent.name })));
   return el(
     "div",
     null,
@@ -225,9 +227,9 @@ function agentProfile(agent) {
     el("p", `Owner: ${agent.owner}`, "small"),
     el("p", `Allowed to: ${agent.permissions.join(", ")}`, "small"),
     el("p", `Key: ${agent.key}…`, "small soft"),
-    el("p", `Reputation: ${agent.reputation}, jobs: ${agent.jobs}`, "small"),
+    el("p", `Reputation: ${agent.reputation}${agent.shut_out ? " (too low for work)" : ""}, jobs: ${agent.jobs}`, "small"),
     el("div", null, "bar", level),
-    control,
+    controls,
   );
 }
 

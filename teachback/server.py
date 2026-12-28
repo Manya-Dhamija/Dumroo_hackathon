@@ -18,7 +18,7 @@ from teachback.card import MAX_MEDICINES, Card, Item, fill_card, split_prescript
 from teachback.demo import NOTE, PRESCRIPTION, launch
 from teachback.logbook import export
 from teachback.model import ChatModel, Model, OfflineModel
-from teachback.network import Network
+from teachback.network import MIN_REPUTATION, Network, Refused
 
 PERSON = "You"
 STATIC = Path(__file__).parent / "static"
@@ -89,7 +89,8 @@ class Board:
             "text": self.text, "decision": self.card.decision, "example": NOTE,
             "items": [self._item(item, log) for item in self.card.items],
             "agents": [{"name": p.name, "owner": p.owner, "skill": p.skill, "permissions": sorted(p.permissions), "key": p.public_key[:12],
-                        "reputation": p.reputation, "jobs": p.jobs, "stopped": p.stopped} for p in self.network.profiles.values()],
+                        "reputation": p.reputation, "jobs": p.jobs, "stopped": p.stopped,
+                        "shut_out": p.reputation < MIN_REPUTATION} for p in self.network.profiles.values()],
             "log": [{"number": e.number, "task": e.task, "agent": e.agent, "action": e.action, "reason": e.reason,
                      "signed": bool(e.signature), "candidates": e.content.get("candidates", {})} for e in reversed(log[-LATEST:])],
         }
@@ -144,6 +145,17 @@ def create_app(network: Network, workers: dict, model: Model) -> FastAPI:
     def resume(body: Target):
         _known(body.agent)
         network.resume(PERSON, body.agent)
+        return board.state()
+
+    @app.post("/api/second-chance")
+    def second_chance(body: Target):
+        if not body.agent:
+            raise HTTPException(422, "Name one agent")
+        _known(body.agent)
+        try:
+            network.second_chance(body.agent, PERSON)
+        except Refused as refusal:
+            raise HTTPException(409, str(refusal)) from refusal
         return board.state()
 
     @app.post("/api/decide")

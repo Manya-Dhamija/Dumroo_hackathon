@@ -1,5 +1,4 @@
 """The network: who is registered, who may do what, who has seen what, and a signed record of every action."""
-import itertools
 import re
 from dataclasses import dataclass, field
 
@@ -13,6 +12,7 @@ OWNER_SHARE = 10  # what a proven fault costs the owner's other agents
 REVIEW_GAIN = 1
 SHARE_WORK_WITHIN = 10  # agents this close in reputation take turns
 TRIAL_EVERY = 5  # one job in this many goes to whoever has worked least, so newcomers can earn trust
+REST = 5  # an agent that does not answer is passed over for this many jobs, and longer each time it happens again
 # What each skill needs permission for. A reader has no permission to see a note, which is the point of it.
 PERMISSIONS = {
     "explain": frozenset({"see the note", "find partner", "choose partner", "explain"}),
@@ -28,6 +28,10 @@ class Refused(Exception):
     def __init__(self, reason: str, agent: str | None = None):
         super().__init__(reason)
         self.agent = agent
+
+
+class NoAnswer(Refused):
+    """An agent stayed silent. That is not proof of anything, so it is replaced without blame."""
 
 
 class Owner:
@@ -64,6 +68,8 @@ class Profile:
     reputation: int = START_REPUTATION
     stopped: bool = False
     jobs: int = 0  # how often it was chosen
+    unanswered: int = 0  # how many times in a row it did not answer
+    rests_until: int = 0  # the number of the job after which it is offered again
 
 
 @dataclass
@@ -91,7 +97,7 @@ class Network:
         self._successes: dict[tuple[str, frozenset[str]], int] = {}  # how often an agent succeeded with these partners
         self._praised: set[tuple[str, str]] = set()  # (reviewer, subject), counted once ever
         self._last_number: dict[str, int] = {}  # each agent numbers its messages, so none can be replayed
-        self._task_numbers = itertools.count(1)
+        self._jobs = 0
 
     # --- joining and proving identity ---
 
@@ -112,7 +118,8 @@ class Network:
         return self.profiles[name]
 
     def new_task(self) -> str:
-        task = f"task-{next(self._task_numbers)}"
+        self._jobs += 1
+        task = f"task-{self._jobs}"
         self._teams[task] = set()
         return task
 
@@ -144,6 +151,7 @@ class Network:
 
     def _accept(self, message: dict) -> Event:
         self._last_number[message["agent"]] = message["number"]
+        self.profiles[message["agent"]].unanswered = 0
         return self.record(*(message[k] for k in ("task", "agent", "action", "reason", "content", "signature", "number")))
 
     # --- documents: the network remembers who has seen what ---
@@ -174,6 +182,11 @@ class Network:
             verdicts[p.name] = problem or f"suitable, reputation {p.reputation}, {p.jobs} jobs so far"
             if not problem:
                 suitable.append(p)
+        if awake := [p for p in suitable if p.rests_until < self._jobs]:  # if all are resting, try them anyway
+            for p in suitable:
+                if p not in awake:
+                    verdicts[p.name] = f"did not answer last time, so it rests until job {p.rests_until}"
+            suitable = awake
         if not suitable:
             self.record(task, "network", "no partner found", f"no suitable agent to {skill} for {seeker}", {"candidates": verdicts})
             raise Refused(f"no suitable agent to {skill}")
@@ -267,6 +280,13 @@ class Network:
     def _agents_of(self, owner: str) -> list[Profile]:
         return [p for p in self.profiles.values() if p.owner == owner]
 
+    def no_answer(self, task: str, agent: str) -> None:
+        """Silence is not proof of cheating, so it costs no reputation. The agent is only passed over for a while."""
+        profile = self.profiles[agent]
+        profile.unanswered += 1
+        profile.rests_until = self._jobs + REST * profile.unanswered
+        self.record(task, "network", "no answer", f"{agent} did not answer, so it rests until job {profile.rests_until}")
+
     # --- human control ---
 
     def stop(self, agent: str, person: str) -> None:
@@ -284,6 +304,14 @@ class Network:
         else:
             self.halted = False
         self.record(None, person, "resumed", agent or "network")
+
+    def second_chance(self, agent: str, person: str) -> None:
+        """A person may let an agent that lost its reputation work again. It returns with the lowest score that gets work."""
+        profile = self.profiles[agent]
+        if profile.reputation >= MIN_REPUTATION:
+            raise Refused(f"{agent} does not need a second chance")
+        profile.reputation = MIN_REPUTATION
+        self.record(None, person, "gave a second chance", f"{agent} may work again, with reputation {MIN_REPUTATION}")
 
     def require_active(self, agent: str) -> None:
         if self.halted:
