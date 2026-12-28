@@ -15,8 +15,8 @@ SHARE_WORK_WITHIN = 10  # agents this close in reputation take turns
 TRIAL_EVERY = 5  # one job in this many goes to whoever has worked least, so newcomers can earn trust
 # What each skill needs permission for. A reader has no permission to see a note, which is the point of it.
 PERMISSIONS = {
-    "explain": frozenset({"see the note", "find partner", "explain"}),
-    "check": frozenset({"see the note", "find partner", "read note", "check"}),
+    "explain": frozenset({"see the note", "find partner", "choose partner", "explain"}),
+    "check": frozenset({"see the note", "find partner", "choose partner", "read note", "check"}),
     "read back": frozenset({"read back", "review"}),
 }
 FRONT_DESK = "front desk"  # where people hand in work; it belongs to the network, not to an agent
@@ -159,9 +159,9 @@ class Network:
 
     # --- discovery ---
 
-    def discover(self, task: str, seeker: str, skill: str, *, must_not_have_seen: str | None = None,
-                 not_owned_by: frozenset[str] = frozenset(), avoid: frozenset[str] = frozenset()) -> Profile:
-        """Answer an agent's request for a partner, recording why every candidate was chosen or passed over."""
+    def offer(self, task: str, seeker: str, skill: str, *, must_not_have_seen: str | None = None,
+              not_owned_by: frozenset[str] = frozenset(), avoid: frozenset[str] = frozenset()) -> list[Profile]:
+        """The partners an agent may choose from, recording why every candidate is on the list or not."""
         suitable, verdicts = [], {}
         for p in self.profiles.values():
             if p.name == seeker or p.skill != skill:
@@ -175,18 +175,33 @@ class Network:
             if not problem:
                 suitable.append(p)
         if not suitable:
-            self.record(task, seeker, "found nobody", f"no suitable agent to {skill}", {"candidates": verdicts})
+            self.record(task, "network", "no partner found", f"no suitable agent to {skill} for {seeker}", {"candidates": verdicts})
             raise Refused(f"no suitable agent to {skill}")
-        top = max(p.reputation for p in suitable)
-        trial = sum(p.jobs for p in suitable) % TRIAL_EVERY == TRIAL_EVERY - 1
-        trusted = suitable if trial else [p for p in suitable if p.reputation >= top - SHARE_WORK_WITHIN]
-        best = min(trusted, key=lambda p: (p.jobs, -p.reputation, p.name))
-        best.jobs += 1
-        self._teams[task].add(best.name)
-        why = "a trial job, for whoever has worked least" if trial else "among the most trusted, with the fewest jobs so far"
-        self.record(task, seeker, "chose partner", f"{best.name} to {skill}: {why}",
-                    {"candidates": verdicts})
-        return best
+        if sum(p.jobs for p in suitable) % TRIAL_EVERY == TRIAL_EVERY - 1:
+            offered, why = [min(suitable, key=_least_worked)], "a trial job, for whoever has worked least"
+        else:
+            top = max(p.reputation for p in suitable)
+            offered, why = [p for p in suitable if p.reputation >= top - SHARE_WORK_WITHIN], "the most trusted"
+        names = ", ".join(p.name for p in offered)
+        self.record(task, "network", "offered partners", f"{names} to {skill} for {seeker}: {why}", {"candidates": verdicts})
+        return offered
+
+    def assign(self, task: str, seeker: str, name: str, offered: list[Profile]) -> Profile:
+        """Add the chosen partner to the team. Choosing anyone who was not offered is an attempt to bring in a friend."""
+        partner = next((p for p in offered if p.name == name), None)
+        if not partner:
+            self.fault(task, seeker, f"chose {name[:30]!r}, who was not offered")
+            raise Refused(f"{seeker} chose a partner who was not offered", seeker)
+        partner.jobs += 1
+        self._teams[task].add(partner.name)
+        return partner
+
+    def first_agent(self, task: str, skill: str, avoid: frozenset[str] = frozenset()) -> Profile:
+        """The front desk starts a job by giving it to the trusted agent that has worked least."""
+        offered = self.offer(task, FRONT_DESK, skill, avoid=avoid)
+        chosen = min(offered, key=_least_worked)
+        self.record(task, FRONT_DESK, "choose partner", f"chose {chosen.name} from {len(offered)}: fewest jobs so far, then best reputation")
+        return self.assign(task, FRONT_DESK, chosen.name, offered)
 
     # --- trust: only the network changes scores, once per agent per finished task ---
 
@@ -282,6 +297,10 @@ class Network:
         event = Event(len(self.log) + 1, task, agent, action, reason, content or {}, signature, message_number)
         self.log.append(event)
         return event
+
+
+def _least_worked(profile: Profile) -> tuple:
+    return profile.jobs, -profile.reputation, profile.name
 
 
 def _check_name(name: str, taken) -> None:

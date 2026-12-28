@@ -182,7 +182,7 @@ def outsider():
 def edited_message():
     network, workers = build(MODEL)
     task = network.new_task()
-    network.discover(task, "front desk", "check")
+    network.first_agent(task, "check")
     checker = workers[next(p.name for p in network.profiles.values() if p.jobs)]
     message = checker.do({"task": task, "action": "check", "inputs": {"note": NOTE, "easy": "Take 9 tablets.", "original": RIGHT, "heard": RIGHT}})
     return refused(lambda: network.submit({**message, "content": {**message["content"], "approved": True}}))
@@ -259,7 +259,7 @@ def three_way_plot():
 def stopped_agent_acts():
     network, workers = build(MODEL)
     task = network.new_task()
-    name = network.discover(task, "front desk", "explain").name
+    name = network.first_agent(task, "explain").name
     network.stop(name, "Person")
     return refused(lambda: network.submit(workers[name].do({"task": task, "action": "find partner", "inputs": {}})))
 

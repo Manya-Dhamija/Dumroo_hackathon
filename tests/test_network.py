@@ -6,7 +6,7 @@ from teachback.demo import NOTE, build
 from teachback.identity import Identity
 from teachback.medicine import Dose, parse_dose, strengths
 from teachback.model import OfflineModel
-from teachback.network import FRONT_DESK, GAIN, MIN_LOSS, REVIEW_GAIN, START_REPUTATION, Refused
+from teachback.network import GAIN, MIN_LOSS, REVIEW_GAIN, START_REPUTATION, Refused
 from teachback.task import explain_medicine
 
 INCOMPLETE = "Paracetamol 650 mg, 1 tablet 3 times a day after food."
@@ -65,7 +65,7 @@ def test_discovery_prefers_reputation(world):
 def test_forged_and_replayed_messages_are_refused(world):
     network, workers = world
     task = network.new_task()
-    name = network.discover(task, FRONT_DESK, "explain").name
+    name = network.first_agent(task, "explain").name
     message = workers[name].do({"task": task, "action": "find partner", "inputs": {}})
     unsigned = {k: v for k, v in message.items() if k != "signature"}
     with pytest.raises(Refused, match="signature"):
@@ -80,7 +80,7 @@ def test_forged_and_replayed_messages_are_refused(world):
 def test_agent_cannot_act_outside_its_permissions(world):
     network, workers = world
     task = network.new_task()
-    name = network.discover(task, FRONT_DESK, "explain").name
+    name = network.first_agent(task, "explain").name
     with pytest.raises(Refused, match="not allowed"):
         network.submit(workers[name].do({"task": task, "action": "review", "inputs": {"about": "Bela", "tries": 1}}))
 
@@ -185,3 +185,23 @@ def test_a_wrong_dose_costs_something_even_when_corrected():
     result = explain_medicine(network, workers, NOTE)
     assert result.status == "ready for approval" and result.tries == 2
     assert network.profiles["Mallory"].reputation == before - GAIN
+
+
+def test_agents_choose_their_own_partners_and_sign_the_choice(world):
+    network, workers = world
+    explain_medicine(network, workers, NOTE)
+    choices = [e for e in network.log if e.action == "choose partner" and e.signature]
+    offers = [e for e in network.log if e.action == "offered partners"][1:]  # the first is the front desk's
+    assert [c.content["partner"] for c in choices] == [did(network, "check")[0], did(network, "read back")[0]]
+    assert all(c.signature and c.content["partner"] in o.reason for c, o in zip(choices, offers))
+
+
+@pytest.mark.parametrize("friend", ["Bharat", "Nobody", "Asha", ""])  # same owner, unknown, itself, empty
+def test_choosing_someone_who_was_not_offered_is_punished(world, friend):
+    class BringsAFriend(Agent):
+        def choose_partner(self, offered):
+            return "a good friend", {"partner": friend}
+    network, workers = world
+    before = infiltrate(network, workers, BringsAFriend("Mallory", "explain", OfflineModel()))
+    assert explain_medicine(network, workers, NOTE).status == "ready for approval"  # by a new team
+    assert network.profiles["Mallory"].reputation < before and "Mallory" not in did(network, "explain")

@@ -30,6 +30,11 @@ class Agent:
         skill = NEXT_SKILL[self.skill]
         return f"needs someone who can {skill}", {"skill": skill}
 
+    def choose_partner(self, offered: list[dict]) -> tuple[str, dict]:
+        """Choose from the partners the network offers. A fixed rule, not AI: share work, then prefer the best reputation."""
+        best = min(offered, key=lambda p: (p["jobs"], -p["reputation"], p["name"]))
+        return f"chose {best['name']} from {len(offered)}: fewest jobs so far, then best reputation", {"partner": best["name"]}
+
     # --- Explainer ---
 
     def explain(self, note: str, previous: str, fixes: list[str]) -> tuple[str, dict]:

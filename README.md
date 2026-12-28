@@ -33,7 +33,7 @@ flowchart LR
 
 | You are looking for | Try this | Code |
 |---|---|---|
-| Agents finding each other and working together | **Make the medicine card**, then read "Everything the agents did": it lists why each agent was chosen or passed over | `Network.discover`, `run_task` |
+| Agents finding each other and working together | **Make the medicine card**, then read "Everything the agents did": it lists who was offered, who was left out and why, and which partner each agent chose | `Network.offer`, `Agent.choose_partner`, `run_task` |
 | Trust that is hard to cheat | **Built-in attacks**: what was tried, the response, and the reputation before and after | `Network.reward`, `punish`, `review`; `audit` |
 | Human control | **Stop** one agent or all of them, even in the middle of a job; **Release** or **Reject** the card; **Save the full record** and check it later | `Network.stop`, `Board.decide`, `logbook.py` |
 | Our own feature | **Be the bad agent**: write a harmful explanation and try to get it approved. Tick the box to corrupt the other two agents as well | `be_the_bad_agent` |
@@ -92,8 +92,9 @@ Then try **Be the bad agent** in the dashboard: write your own harmful explanati
 - **Identity:** a person admits owners, an owner signs for each of its agents, and every message is signed and numbered.
   Agents accept only jobs signed by the network.
 - **Permissions:** a Reader has no permission to see a prescription.
-- **Discovery:** an agent asks for a skill. The network offers agents that are permitted, trusted, independently owned and have not seen the
-  prescription. Similar scores take turns, and one job in five goes to whoever has worked least, so newcomers can earn trust.
+- **Discovery:** an agent asks for a skill. The network offers a short list of agents that are permitted, trusted, independently owned and have not seen the
+  prescription. The agent chooses one and signs its choice; choosing anyone else counts as cheating. The choice is a simple rule (fewest jobs, then best reputation),
+  not AI, so anyone can check it. One job in five goes to whoever has worked least, so newcomers can earn trust.
 - **Reputation:** it rises only for verified work (for an Explainer, only if its first version was right), less each time with the same partners. A proven fault costs half of it.
   A wrong dose that is corrected when asked costs 5.
 - **Reviews:** they count once per pair, only after a verified task together, and never between agents of one owner.

@@ -3,7 +3,7 @@ import random
 from dataclasses import dataclass
 
 from teachback.medicine import FIELDS, Dose, change_one_fact, find_faults, pattern_values, without_evidence
-from teachback.network import FRONT_DESK, Network, Refused
+from teachback.network import Network, Refused
 from teachback.safety import NOT_MENTIONED, split_note, unsafe_changes, why_a_person_is_needed
 from teachback.shorthand import expand
 
@@ -51,10 +51,12 @@ def run_task(network: Network, workers: dict, note: str, rng: random.Random | No
     def partner(seeker: str, skill: str, **rules) -> str:
         if ask(seeker, "find partner")["skill"] != skill:
             raise Refused(f"{seeker} asked for the wrong kind of partner", seeker)
-        return network.discover(task, seeker, skill, avoid=avoid, **rules).name
+        offered = network.offer(task, seeker, skill, avoid=avoid, **rules)
+        choice = ask(seeker, "choose partner", offered=[{"name": p.name, "reputation": p.reputation, "jobs": p.jobs} for p in offered])
+        return network.assign(task, seeker, choice["partner"], offered).name
 
     try:
-        explainer = network.discover(task, FRONT_DESK, "explain", avoid=avoid).name
+        explainer = network.first_agent(task, "explain", avoid).name
         network.give(note, explainer)
         owners = {network.profiles[explainer].owner}
         checker = partner(explainer, "check", not_owned_by=frozenset(owners))
@@ -153,7 +155,8 @@ def _well_formed(message) -> bool:
     if action == "check":
         return (content.keys() == {"approved", "wrong", "original"} and type(content["approved"]) is bool and _is_dose(content["original"])
                 and isinstance(content["wrong"], list) and all(isinstance(w, str) for w in content["wrong"]))
-    return isinstance(content.get("skill" if action == "find partner" else "about"), str)
+    named = {"find partner": "skill", "choose partner": "partner", "review": "about"}
+    return action in named and isinstance(content.get(named[action]), str)
 
 
 def _is_dose(content) -> bool:
