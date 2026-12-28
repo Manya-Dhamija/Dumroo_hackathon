@@ -1,6 +1,6 @@
 # Experiments: plan, results and failures
 
-This is a log in the order things happened. Each pass mark was written before its run. The short version:
+This is a log in the order things happened. Each numbered hypothesis (H1 to H14) had its pass mark written before its run; the "rounds" are explorations without one. The short version:
 
 | Question | Answer | Section |
 |---|---|---|

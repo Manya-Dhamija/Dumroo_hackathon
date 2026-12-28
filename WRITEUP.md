@@ -15,7 +15,7 @@
 
 **Bonus: Be the bad agent.** Judges write their own harmful explanation and try to get it approved, even with the Reader and Checker on their side. The idea came from attacking ourselves: **21 of our first 24** attacks got through.
 
-**What we tested** (pass marks written first; all in `experiments/PLAN.md`).
+**What we tested** (for tests on new lines, pass marks were written first; everything is in `experiments/PLAN.md`).
 - *Realistic prescriptions, two new sets of 75 lines:* 59 of 60 complete ones approved each time, **0 of 150 unsafe**, 30 of 30 others sent to a person, no honest agent blamed. Earlier, on 130 other lines: 96 of 100, 0 unsafe; two older versions **missed a mark** for blaming honest agents. Our own generator wrote all lines, so real ones may be harder.
 - *One network left running for 130 lines:* **it shut itself down.** Honest agents lost trust for small mistakes until none was left: 58 of 100 approved. A clearer prompt and a way to earn trust back made it 98 on the same lines, 0 unsafe.
 - *Does blindness help?* Of 160 missing facts, the blind reader noticed 119, a reader who had seen the original 35. **But two much larger models did not need it** (24 of 24 and 30 of 32), so we claim this only for small models.
@@ -27,6 +27,7 @@
 **AI log.** Claude Code did most of the research, code, tests and this draft. Qwen2.5 1.5B runs the agents.
 - *Got wrong:* its first safety check only listed dangerous words, so "Do not stop if stomach pain occurs" passed. We changed the rule: nothing new is allowed.
 - *Got wrong:* its log said "Chetan chose Divya", but the network had chosen. Now agents choose and sign.
+- *Got wrong:* its code for saving scores failed if a person pressed Stop during a save. A stress test found it; now fixed.
 - *Undone:* its "clearer" retry message cut approvals from 50 to 41 of 75, so we removed it.
 - *We rejected:* about ten other ideas, such as invoice checks, as too complex or not new.
 
