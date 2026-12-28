@@ -27,12 +27,24 @@ flowchart LR
 
 **[Watch the demo](docs/demo.mp4)** (captions, no sound): the teamwork, all three attacks, our own feature and the stop button, with a real AI model.
 
-![Part of a medicine card: each medicine in simple English and Hindi, with boxes to tick and the original line](docs/dashboard.png)
+![The dashboard: the prescription, the live network with a wall that the Blind Readers cannot see past, and the medicine card in English and Hindi](docs/dashboard.png)
 
-The dashboard also draws the network live. Thick lines are the latest job: who chose whom. The number is reputation. Here a person has stopped Asha, so Arjun
+The dashboard draws the network live. Thick lines are the latest job: who chose whom. The number is reputation. Here a person has stopped Asha, so Arjun
 took the work. After an attack, agents that were shut out turn red. (The video was recorded before this map was added.)
 
 ![The network map: the front desk chose Arjun, Arjun chose Chetan, Chetan chose Divya, and Asha is stopped](docs/map.png)
+
+## Two-minute tour
+
+With Python 3.11 or newer, download this repository, open a terminal in its folder and run `python start.py` (Mac or Linux: `python3 start.py`). It installs
+everything into this folder and opens the page. No key or account is needed.
+
+1. **Make the medicine card.** Watch **The network**: each thick line is an agent choosing its partner.
+2. **Open "How this was checked"** on the first medicine: what each agent saw, and the trap that catches a reader who guesses.
+3. **Press Impersonation, Fake reviews and Bad work.** Each shows what was tried, the response, the reputation before and after, and who was shut out.
+4. **Press Stolen key.** This one *partly gets through*, and the report says how.
+5. **Be the bad agent.** Write a harmful explanation, corrupt the whole team, and try to get it approved.
+6. **Stop an agent** and make the card again: another agent takes over. Nothing reaches the family until you release it.
 
 ## For judges
 
@@ -45,6 +57,10 @@ took the work. After an attack, agents that were shut out turn red. (The video w
 | Honest results, including failures | `WRITEUP.md` (one page) and `experiments/PLAN.md` (everything) | `experiments/` |
 
 ## Start it (Python 3.11 or newer)
+
+    python start.py                   # Mac or Linux: python3 start.py
+
+It uses a local AI model if one is running (next section) and scripted replies if not; the page says which. To set it up by hand instead:
 
     python -m venv .venv
     .venv\Scripts\activate            # Mac or Linux: source .venv/bin/activate
@@ -72,16 +88,28 @@ model, and one card of four medicines needs about 14.
 
 In the dashboard, use the buttons under "Built-in attacks". In a terminal (add `--offline` if you have no model):
 
-    python -m teachback.attacks all               # all five, one after another
+    python -m teachback.attacks all               # all seven, one after another
     python -m teachback.attacks impersonation
     python -m teachback.attacks fake-reviews
     python -m teachback.attacks bad-work
     python -m teachback.attacks lying-reader      # extra
     python -m teachback.attacks lying-checker     # extra
+    python -m teachback.attacks patient-cheat     # extra: honest until it is trusted, then cheats
+    python -m teachback.attacks stolen-key        # extra: this one partly gets through
 
 Each attack gets its own fresh network, so it cannot disturb yours. To keep them quick, these agents run inside one program; keys, signatures and rules are the same.
 "SURVIVED" means that nothing wrong was approved **and**, except for fake reviews, that the bad agent lost reputation. In fake reviews the five fake accounts pay, not
 the agent they praised. Otherwise a rival could harm an honest agent by praising it.
+
+### What still gets through
+
+| Attack | What it can do | What still holds |
+|---|---|---|
+| **A stolen private key** (`stolen-key`) | The thief's signatures are valid, so the network blames the real owner (55 to 28) and cannot see the thief | Nothing wrong is approved: code rechecks every job. Once a person stops that agent, the key is refused |
+| **One person running several approved owners** | Its agents count as independent, so they can work together and review each other | Even a team that is entirely corrupt cannot get a changed dose approved (0 of 912 tries). A person has to admit each owner |
+| **Similar names**, such as "Chetann" | It may join under its own key. Names that look the same, such as "Ch3tan", are refused | It cannot sign as Chetan. The network goes by keys, not names |
+| **A prescription that is itself wrong** | The agents explain it faithfully | Only a person can notice. The card is not released without one |
+| **An attack we have not thought of** | We can only say that every attack we saved is blocked | Please try one in **Be the bad agent** |
 
 Then try **Be the bad agent** in the dashboard: write your own harmful explanation, alone or with the whole team on your side.
 
@@ -101,7 +129,8 @@ Then try **Be the bad agent** in the dashboard: write your own harmful explanati
 
 ## How trust works
 
-- **Identity:** a person admits owners, an owner signs for each of its agents, and every message is signed and numbered.
+- **Identity:** a person admits owners, an owner signs a certificate for each of its agents, and every message has an Ed25519 digital signature and a number, so a
+  replayed message is refused.
   Agents accept only jobs signed by the network.
 - **Permissions:** a Reader has no permission to see a prescription.
 - **Discovery:** an agent asks for a skill. The network offers a short list of agents that are permitted, trusted, independently owned and have not seen the
@@ -109,10 +138,10 @@ Then try **Be the bad agent** in the dashboard: write your own harmful explanati
   not AI, so anyone can check it. One job in five goes to whoever has worked least, so newcomers can earn trust.
 - **Reputation:** it rises only for verified work (for an Explainer, only if its first version was right), less each time with the same partners. A proven fault costs half of it.
   A wrong dose that is corrected when asked costs 5.
-- **Reviews:** they count once per pair, only after a verified task together, and never between agents of one owner.
+- **Reviews (against fake accounts, or Sybil attacks):** they count once per pair, only after a verified task together, and never between agents of one owner.
 - **Trap check:** the Reader also gets a copy with one fact changed. Repeating the right answer there gives a liar away.
 - **Nothing new:** code rejects any word or number the prescription does not support, and copies warnings word for word.
-- **Record:** the saved file holds every entry with its signature. The network cannot invent what an agent said, and nobody else can edit the file unnoticed.
+- **Tamper-evident record:** the saved file holds every entry with its signature. The network cannot invent what an agent said, and nobody else can edit the file unnoticed.
 - **Recovery:** a caught, stopped or silent agent is replaced by a new team.
 - **A way back:** below 30 an agent is shut out for 10 jobs, then may get trial jobs. Verified work repairs trust up to 50. A person can also press **Second chance**.
   If nobody trusted is left, the agent shut out longest gets a trial job. This is safe because every job is checked, however high or low the score.
@@ -138,6 +167,12 @@ We have built and tested only prescriptions.
 - A person must admit owners honestly. Several owners run by one person would weaken the independence rules.
 - It handles a fixed daily dose of one medicine per line, written in English. The card is also in Hindi, by fixed rules that a Hindi-speaking
   pharmacist has not reviewed; what the rules do not cover stays in English. It does not check whether medicines are safe together.
+
+## Ideas we took from others
+
+On the last afternoon we read the public READMEs of other entries to this hackathon. We copied no code, but four ideas are theirs: testing a stolen key and a patient
+cheat (seen in [Saakh](https://github.com/aaronrthomas/saakh) and [Chilimba](https://github.com/TaboMwewa/Chilimba)), listing what still gets through (Saakh), a short
+tour for judges ([Vouch](https://github.com/diyaaaaaaaaaaaaaa/Vouch)) and starting with one command (Chilimba).
 
 ## Where things are
 

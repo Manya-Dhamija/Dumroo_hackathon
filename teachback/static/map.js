@@ -1,13 +1,14 @@
 // A picture of the network: the front desk on the left, then one column for each role. It only draws what the server reports.
 
 const COLUMNS = [
-  { title: "Work arrives", x: 80 },
-  { title: "Explainers", skill: "explain", x: 310 },
-  { title: "Safety Checkers", skill: "check", x: 560 },
-  { title: "Blind Readers", skill: "read back", x: 810 },
+  { title: "", note: "", x: 58 },
+  { title: "Explainers", note: "see the prescription", skill: "explain", x: 215 },
+  { title: "Safety Checkers", note: "see the prescription", skill: "check", x: 380 },
+  { title: "Blind Readers", note: "never see it", skill: "read back", x: 575 },
 ];
-const MAP_WIDTH = 890;
-const TOP = 34; // room for the column titles
+const MAP_WIDTH = 650;
+const WALL = 478; // between the agents that see the prescription and those that never do
+const TOP = 48; // room for the column titles
 const ROW = 88;
 const RADIUS = 24;
 
@@ -42,7 +43,7 @@ function agentCircle(agent, { x, y }) {
   );
 }
 
-function networkMap(network) {
+function networkMap(network, busy = false) {
   const tallest = Math.max(...COLUMNS.slice(1).map(({ skill }) => network.agents.filter((agent) => agent.skill === skill).length));
   const height = TOP + ROW * tallest;
   const spots = places(network, height);
@@ -61,8 +62,10 @@ function networkMap(network) {
   const desk = spots[network.desk];
   return shape(
     "svg",
-    { viewBox: `0 0 ${MAP_WIDTH} ${height}`, role: "img", "aria-label": summary.join(" ").trim() },
-    ...COLUMNS.map(({ title, x }) => shape("text", { x, y: 18, class: "column" }, title)),
+    { viewBox: `0 0 ${MAP_WIDTH} ${height}`, role: "img", "aria-label": summary.join(" ").trim(), class: busy ? "busy" : "" },
+    ...COLUMNS.map(({ title, x }) => shape("text", { x, y: 16, class: "column" }, title)),
+    ...COLUMNS.map(({ note, x }) => shape("text", { x, y: 34, class: "note" }, note)),
+    ...[WALL - 3, WALL + 3].map((x) => shape("path", { d: `M${x} 4V${height - 4}`, class: "wall-line" })),
     ...lines,
     shape("rect", { x: desk.x - 50, y: desk.y - 28, width: 100, height: 40, rx: 8 }),
     shape("text", { x: desk.x, y: desk.y - 3 }, "Front desk"),

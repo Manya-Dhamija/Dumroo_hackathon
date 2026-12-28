@@ -127,6 +127,13 @@ def create_app(network: Network, workers: dict, model: Model, memory: Memory | N
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
     app.mount("/static", StaticFiles(directory=STATIC))
 
+    @app.middleware("http")
+    async def always_fresh(request, call_next):
+        """Without this, a browser may mix old and new files after an update."""
+        response = await call_next(request)
+        response.headers["Cache-Control"] = "no-cache"
+        return response
+
     @app.get("/")
     def page():
         return FileResponse(STATIC / "index.html")

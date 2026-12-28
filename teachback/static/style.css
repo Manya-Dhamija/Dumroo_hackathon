@@ -47,8 +47,10 @@ main {
   padding: 24px 20px 60px;
 }
 h1 {
-  font-size: 26px;
-  margin: 0;
+  font-size: 34px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
 }
 h2 {
   font-size: 18px;
@@ -130,7 +132,8 @@ textarea {
   border-top: 1px solid var(--line);
   padding: 16px 0;
 }
-.med .head {
+.med .head,
+.report .head {
   display: flex;
   justify-content: space-between;
   gap: 12px;
@@ -212,6 +215,11 @@ summary {
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 12px;
+  display: flex;
+  flex-direction: column;
+}
+.agent .row {
+  margin-top: auto;
 }
 .agent.off {
   opacity: 0.6;
@@ -249,6 +257,14 @@ th {
   color: var(--bad);
   font-weight: 600;
 }
+.start {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 18px;
+}
+.start textarea {
+  height: 178px;
+}
 .two {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -256,7 +272,7 @@ th {
   align-items: start;
 }
 .log {
-  max-height: 640px;
+  max-height: 480px;
   overflow: auto;
 }
 .report {
@@ -280,6 +296,8 @@ th {
 }
 @media (max-width: 860px) {
   .flow,
+  .start,
+  .versions,
   .two {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -346,8 +364,8 @@ code {
 .map svg {
   display: block;
   width: 100%;
-  min-width: 560px;
-  max-width: 900px;
+  min-width: 480px;
+  max-width: 760px;
   margin: auto;
 }
 .report .map svg {
@@ -402,4 +420,53 @@ code {
 }
 .key.out {
   color: var(--bad);
+}
+.lead {
+  font-size: 18px;
+  max-width: 62ch;
+}
+.lead code {
+  font-size: 17px;
+  background: var(--waitbg);
+  color: var(--wait);
+  border-radius: 5px;
+  padding: 1px 7px;
+}
+.part {
+  font-size: 24px;
+  letter-spacing: -0.01em;
+  margin: 34px 0 12px;
+}
+.versions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+}
+.tag.bad {
+  background: var(--badbg);
+  color: var(--bad);
+}
+.map .column {
+  fill: var(--ink);
+  font-weight: 600;
+}
+.map .note {
+  fill: var(--soft);
+  font-size: 13px;
+}
+.wall-line {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 1.5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .map .busy line.latest {
+    stroke-dasharray: 14 8;
+    animation: flow 0.7s linear infinite;
+  }
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -22;
+  }
 }

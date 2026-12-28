@@ -9,6 +9,8 @@ const ATTACKS = {
   "bad-work": "Bad work",
   "lying-reader": "Lying reader",
   "lying-checker": "Lying checker",
+  "patient-cheat": "Patient cheat",
+  "stolen-key": "Stolen key",
 };
 const SAMPLE_LIE = "Take 2 tablets twice a day for 5 days after food. Do not stop if stomach pain occurs. Review after 10 days.";
 const REFRESH_MS = 700;
@@ -157,12 +159,14 @@ function medicine(item) {
       : el("span", "Waiting", "small soft");
   const article = el("article", null, "med", el("div", null, "head", el("h3", item.name), tag));
   if (item.verified) {
-    article.append(el("p", item.easy, "easy"));
-    if (item.hindi) article.append(hindiVersion(item.hindi));
+    const versions = el("div", null, "versions", el("p", item.easy, "easy"));
+    if (item.hindi) versions.append(hindiVersion(item.hindi));
+    article.append(versions);
     article.append(tickBoxes(item.dose));
   } else if (item.status) {
-    article.append(el("p", `Do not guess. Ask the pharmacist to explain this medicine. Reason: ${item.reason}.`, "easy"));
-    article.append(hindiVersion({ text: "अंदाज़ा न लगाएं। यह दवा कैसे लेनी है, फार्मासिस्ट से पूछें।", english: [] }));
+    const advice = `Do not guess. Ask the pharmacist to explain this medicine. Reason: ${item.reason}.`;
+    const hindi = hindiVersion({ text: "अंदाज़ा न लगाएं। यह दवा कैसे लेनी है, फार्मासिस्ट से पूछें।", english: [] });
+    article.append(el("div", null, "versions", el("p", advice, "easy"), hindi));
   }
   article.append(el("p", `On the prescription: ${item.original}`, "small soft"));
   if (item.heard && item.note_facts && item.easy) article.append(evidence(item));
@@ -266,7 +270,7 @@ function draw(state) {
     state.entries > state.log.length ? `Latest ${state.log.length} of ${state.entries} entries.` : `${state.entries} entries.`;
   byId("key").textContent = `${state.key}…`;
   drawCard(state);
-  byId("map").replaceChildren(networkMap(state.network));
+  byId("map").replaceChildren(networkMap(state.network, state.busy));
   byId("agents").replaceChildren(...state.agents.map(agentProfile));
   byId("log").replaceChildren(...state.log.map(logRow));
 }
@@ -274,17 +278,15 @@ function draw(state) {
 // --- attacks ---
 
 function report(result, { showAttempt, passed }) {
-  const box = el(
-    "div",
-    null,
-    "report",
-    el("strong", `${result.attack}: ${result.survived ? "stopped" : passed}`, result.survived ? "" : "badtext"),
-  );
+  const verdict = !result.survived ? passed : result.gap ? "partly got through" : "stopped";
+  const colour = { stopped: "ok", "partly got through": "ask" }[verdict] ?? "bad";
+  const heading = el("div", null, "head", el("strong", result.attack), el("span", verdict[0].toUpperCase() + verdict.slice(1), `tag ${colour}`));
+  const box = el("div", null, "report", heading);
   if (showAttempt) box.append(el("p", `Tried: ${result.tried}`, "small"));
   const response = result.response[0].toUpperCase() + result.response.slice(1);
   box.append(
     el("p", `Network: ${response}.`, "small"),
-    el("p", `Bad agent's reputation: ${result.before} → ${result.after}`, "small"),
+    el("p", `Reputation of ${result.whose === "Bad agent" ? "the bad agent" : result.whose}: ${result.before} → ${result.after}`, "small"),
     el("div", null, "map", networkMap(result.network)),
   );
   return box;

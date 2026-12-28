@@ -374,6 +374,6 @@ def _check_name(name: str, taken) -> None:
     if not re.fullmatch(r"[A-Za-z][A-Za-z0-9]*(?:[ -][A-Za-z0-9]+)*", name) or len(name) > 30:
         raise Refused(f"{name!r} is not a plain name")
     def plain(n):
-        return re.sub(r"[ -]", "", n).lower().translate(str.maketrans("01", "ol")).replace("i", "l")
+        return re.sub(r"[ -]", "", n).lower().translate(str.maketrans("013457", "oleast")).replace("i", "l")
     if plain(name) in {plain(t) for t in taken}:
         raise Refused(f"{name} looks like a name that is already taken")

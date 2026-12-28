@@ -414,3 +414,16 @@ Long run repeated on this version (old lines): **98 of 100 approved**, 0 unsafe,
 
 The dashboard now draws who chose whom, from the log. It must not change how the network behaves, so we compared before and after: 3,321 partner choices, scores and
 reasons were identical (the front desk's log entry now also names the partner it chose), and so were 3,119 saved safety decisions. All five attacks were stopped again with the real model.
+
+## Learning from other entries (28 December, 3:30 PM)
+
+We read the public READMEs of about 100 other entries to this problem, ran and copied none of their code, and tested four attack ideas on our own network:
+
+| Idea | Result |
+|---|---|
+| Patient cheat: honest for 0, 5, 15 or 40 answers, then changes the dose. 200 jobs each | 0 of 800 wrong ones approved. Caught the first time it cheated, whatever its score |
+| Fake owners: 0, 3 or 12 extra owners run by one person, 300 jobs each | No advantage: the cheat's friends raised honest agents just as much (67 and 67, 85 and 85 to 86, 100 and 100) |
+| Look-alike names: nine versions of "Chetan" | Seven refused. "Ch3tan" got in, and is now refused. "Chetann" still gets in, but it cannot sign as Chetan |
+| **Stolen private key** | 0 of 40 wrong ones approved, but **the real owner is blamed and the thief is not seen**. In one version 3 of 20 jobs did not finish. A person has to stop the agent |
+
+The stolen key and the patient cheat are now attacks that anyone can run. We changed no rule about who gets work or how scores move.
