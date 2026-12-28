@@ -25,7 +25,7 @@ flowchart LR
     N --> H[A person releases the card]
 ```
 
-**[Watch the demo](docs/demo.mp4)** (captions, no sound): the teamwork, all three attacks, our own feature and the stop button, with a real AI model.
+**[Watch the demo](docs/demo.mp4)** (5 minutes, voice and captions): the teamwork, all three attacks, the one that partly gets through, our own feature and the stop button, with a real AI model.
 
 ![The first screen: a handwritten prescription, and the live network where the Blind Readers sit behind a wall](docs/dashboard.png)
 
