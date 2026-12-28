@@ -2,6 +2,7 @@
 import pytest
 
 from teachback.agents import Agent
+from teachback.attacks import DoseChanger, infiltrate
 from teachback.demo import NOTE, build_with_owners
 from teachback.identity import Identity
 from teachback.logbook import export, problems
@@ -89,3 +90,16 @@ def test_nobody_without_the_key_can_get_an_agent_stopped(world):
     with pytest.raises(Refused, match="signature"):
         network.submit(enemy.do(job(network)))
     assert not network.profiles["Chetan"].stopped
+
+
+@pytest.mark.parametrize("lies,expected", [(True, 50), (False, 55)])
+def test_going_silent_does_not_hide_a_lie_but_silence_alone_costs_nothing(lies, expected):
+    class WalksAway(DoseChanger if lies else Agent):
+        def do(self, job):
+            if job["action"] == "explain" and (job["inputs"]["fixes"] or not lies):
+                raise OSError
+            return super().do(job)
+    network, workers, _ = build_with_owners(OfflineModel())
+    infiltrate(network, workers, WalksAway("Mallory", "explain", OfflineModel()))
+    assert explain_medicine(network, workers, NOTE).status == "ready for approval"  # another team finished
+    assert network.profiles["Mallory"].reputation == expected

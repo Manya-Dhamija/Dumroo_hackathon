@@ -46,6 +46,7 @@ def run_task(network: Network, workers: dict, note: str, rng: random.Random | No
     """One team's attempt. The desk finds an explainer, who finds a checker, who finds a reader."""
     rng = rng or random.SystemRandom()
     note, task, easy, tries = expand(note), network.new_task(), "", 0
+    slip = explainer = None  # slip is the first dose fact the explainer provably got wrong, even if it corrects it later
     if reason := why_a_person_is_needed(note):
         network.record(task, "network", "sent to a person", reason)
         return Result(task, "needs a person", reason=reason)
@@ -79,7 +80,6 @@ def run_task(network: Network, workers: dict, note: str, rng: random.Random | No
             reason = f"the note does not clearly say: {_names(original.unclear())}"
             return Result(task, "needs a person", reason=reason)
         fixes: list[str] = []
-        slip = None  # the first dose fact the explainer provably got wrong, even if it corrects it later
         for tries in range(1, MAX_TRIES + 1):
             easy = ask(explainer, "explain", note=note, previous=easy, fixes=fixes)["easy"]
             heard, trap_fault = _read_with_trap(network, ask, task, reader, easy, rng)
@@ -95,6 +95,8 @@ def run_task(network: Network, workers: dict, note: str, rng: random.Random | No
         return _settle(network, ask, Result(task, "", easy, "", tries), team, verdict, faults, slip)
     except Refused as refusal:
         network.record(task, "network", "attempt ended", str(refusal))
+        if slip and refusal.agent == explainer:  # or a cheat could avoid its penalty by going silent
+            network.dock(task, explainer, f"{slip}, and did not stay to correct it")
         return Result(task, "stopped", "", str(refusal), tries, frozenset({refusal.agent} - {None}), isinstance(refusal, NoAnswer))
 
 

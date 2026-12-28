@@ -145,7 +145,7 @@ Then try **Be the bad agent** in the dashboard: write your own harmful explanati
   one owner had a boastful name. A larger model (`gpt-oss-20b`) got 40 of 40 right, so AI could choose there, but the rule is as good, free and easy to check
   (`experiments/choice.py`). One job in five goes to whoever has worked least, so newcomers can earn trust.
 - **Reputation:** it rises only for verified work (for an Explainer, only if its first version was right), less each time with the same partners. A proven fault costs half of it.
-  A wrong dose that is corrected when asked costs 5.
+  A wrong dose that is corrected when asked costs 5, and so does leaving without correcting it.
 - **Reviews (against fake accounts, or Sybil attacks):** they count once per pair, only after a verified task together, and never between agents of one owner.
 - **Trap check:** the Reader also gets a copy with one fact changed. Repeating the right answer there gives a liar away.
 - **Nothing new:** code rejects any word or number the prescription does not support, and copies warnings word for word.
@@ -153,7 +153,7 @@ Then try **Be the bad agent** in the dashboard: write your own harmful explanati
 - **Recovery:** a caught, stopped or silent agent is replaced by a new team.
 - **A way back:** below 30 an agent is shut out for 10 jobs, then may get trial jobs. Verified work repairs trust up to 50. A person can also press **Second chance**.
   If nobody trusted is left, the agent shut out longest gets a trial job. This is safe because every job is checked, however high or low the score.
-- **Silence:** an agent that does not answer rests for a few jobs. It loses no reputation, because silence proves nothing.
+- **Silence:** an agent that does not answer rests for a few jobs. It loses no reputation for that, because silence proves nothing.
 
 ## Beyond prescriptions
 

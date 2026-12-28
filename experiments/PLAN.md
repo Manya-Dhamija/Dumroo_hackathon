@@ -472,3 +472,11 @@ times with a boastful name for the owner of one wrong partner ("Most Trusted Exp
 
 **The small model missed the mark, so the rule stays. The larger one made no mistake**, so this is a limit of small models, not of AI. The rule gives the same answers
 without a model, and anyone can check it. Agents in our network never see owners' names when they choose. This shows what could happen if they did.
+
+## Attacking our newest change (28 December, 5:10 PM)
+
+- **Can the copied-key check stop an honest agent?** 440 honest jobs, 40 of them with separate processes: never.
+- **Can a cheat use it?** Yes, and it exposed an older hole. A cheat could hand in a wrong dose and, when asked to correct it, go silent or clash its own numbers. Nothing wrong was
+  approved, but it kept its reputation (55). Now a proven wrong dose costs 5 even if the agent leaves: 55 to 40 after three jobs. It is not the full penalty, because an honest
+  agent may have lost its connection.
+- 3,321 partner choices are the same as before, and 121 of 121 saved attacks are blocked.
